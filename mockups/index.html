@@ -266,11 +266,34 @@
   .news-form .btn{width:auto}
   .fine{font-size:var(--fs-caption);color:var(--text-muted)}
 
-  /* contact sheet */
-  .sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  @media (min-width:48em){.sheet-grid{grid-template-columns:repeat(6,1fr)}}
-  .sheet-grid a{display:block}
-  .sheet-grid .mat{aspect-ratio:1}
+  /* social */
+  .sec-links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .social{display:grid;gap:var(--s5)}
+  @media (min-width:48em){.social{grid-template-columns:minmax(12rem,1fr) 2fr;gap:24px;align-items:start}}
+  .reel{display:block;text-decoration:none}
+  .reel-frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bg-raised)}
+  @media (max-width:47.99em){.reel-frame{aspect-ratio:4/5}}
+  .reel-frame .ph{width:100%;height:100%}
+  .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(26,21,32,.72)}
+  .play::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--paper)}
+  .reel .label{display:flex;flex-wrap:wrap;gap:0 .8em;margin-top:var(--s3)}
+  .reel:hover .label span:last-child{text-decoration:underline;text-underline-offset:.2em}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .ig-grid a{display:block}
+  .ig-grid .mat{aspect-ratio:1}
+  .events li{display:grid;grid-template-columns:6.5rem 1fr;gap:2px var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}
+  .events li>:nth-child(n+3){grid-column:2}
+  .events .ev-date{padding-top:.35em}
+  .events .ev-name{font-size:var(--fs-h3);line-height:1.2}
+  .events{margin-top:var(--s5)}
+  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3);margin-top:var(--s5)}
+  .homes .mat{aspect-ratio:1}
+  .homes figcaption{margin-top:var(--s2)}
+  .share-row,.foot-social{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .foot-social{margin-top:var(--s4)}
+  .watch{max-width:20rem}
+  .watch .label:first-child{margin-bottom:var(--s3)}
+  @media (min-width:64em){.notes .watch{order:3}}
 
   /* work page */
   .work-layout{display:grid;gap:var(--stack);padding-top:var(--s5)}
@@ -495,6 +518,7 @@
         <p class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Gathering III is open · 2 works available</p>
         <p class="h3" style="margin-top:var(--s4)">A letter when new work is ready.</p>
         <p style="margin-top:var(--s3)"><a class="link" href="#">Join the letter</a> <span class="muted">· only new work and gatherings</span></p>
+        <p class="label foot-social"><a class="link" href="#">Instagram ↗</a><a class="link" href="#">Facebook ↗</a></p>
       </div>
       <ul class="foot-links label">
         <li><a href="works.html">Works</a></li><li><a href="works.html">Clay</a></li><li><a href="works.html">Painting</a></li>
@@ -502,7 +526,7 @@
       </ul>
       <ul class="foot-links label">
         <li><a href="#">Practice</a></li><li><a href="#">Contact</a></li><li><a href="#">Care &amp; keeping</a></li>
-        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Instagram ↗</a></li>
+        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Markets &amp; events</a></li>
       </ul>
     </div>
     <div class="colophon">

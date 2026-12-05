@@ -266,11 +266,34 @@
   .news-form .btn{width:auto}
   .fine{font-size:var(--fs-caption);color:var(--text-muted)}
 
-  /* contact sheet */
-  .sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  @media (min-width:48em){.sheet-grid{grid-template-columns:repeat(6,1fr)}}
-  .sheet-grid a{display:block}
-  .sheet-grid .mat{aspect-ratio:1}
+  /* social */
+  .sec-links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .social{display:grid;gap:var(--s5)}
+  @media (min-width:48em){.social{grid-template-columns:minmax(12rem,1fr) 2fr;gap:24px;align-items:start}}
+  .reel{display:block;text-decoration:none}
+  .reel-frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bg-raised)}
+  @media (max-width:47.99em){.reel-frame{aspect-ratio:4/5}}
+  .reel-frame .ph{width:100%;height:100%}
+  .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(26,21,32,.72)}
+  .play::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--paper)}
+  .reel .label{display:flex;flex-wrap:wrap;gap:0 .8em;margin-top:var(--s3)}
+  .reel:hover .label span:last-child{text-decoration:underline;text-underline-offset:.2em}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .ig-grid a{display:block}
+  .ig-grid .mat{aspect-ratio:1}
+  .events li{display:grid;grid-template-columns:6.5rem 1fr;gap:2px var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}
+  .events li>:nth-child(n+3){grid-column:2}
+  .events .ev-date{padding-top:.35em}
+  .events .ev-name{font-size:var(--fs-h3);line-height:1.2}
+  .events{margin-top:var(--s5)}
+  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3);margin-top:var(--s5)}
+  .homes .mat{aspect-ratio:1}
+  .homes figcaption{margin-top:var(--s2)}
+  .share-row,.foot-social{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .foot-social{margin-top:var(--s4)}
+  .watch{max-width:20rem}
+  .watch .label:first-child{margin-bottom:var(--s3)}
+  @media (min-width:64em){.notes .watch{order:3}}
 
   /* work page */
   .work-layout{display:grid;gap:var(--stack);padding-top:var(--s5)}
@@ -465,13 +488,13 @@
         <a href="#">Contact</a>
       </nav>
       <div class="sheet-sub label"><a href="works.html">Clay</a><a href="works.html">Painting</a><a href="works.html">Textile</a><a href="works.html">Series</a></div>
-      <div class="sheet-sub label" style="margin-top:0"><a href="#">Instagram ↗</a><a href="#">Newsletter</a><a href="#">Policies</a></div>
+      <div class="sheet-sub label" style="margin-top:0"><a href="#">Instagram ↗</a><a href="#">Facebook ↗</a><a href="#">Newsletter</a><a href="#">Policies</a></div>
       <button class="menu-btn sheet-close" type="button" data-close style="display:block;margin-left:auto">Close</button>
     </div>
   </div>
 </dialog>
 <main>
-<h1 class="visually-hidden">Chani Ford: clay, painting and sewing from a homestead in Maine</h1>
+<h1 class="visually-hidden">Chani Ford: polymer clay figures, paintings and plushies from Maine</h1>
 
 <section data-room="paper" class="section" style="padding-top:var(--stack)">
   <div class="wrap">
@@ -489,41 +512,66 @@
   <path class="cf tw" d="M60 8.5 Q60.7 11.3 63.5 12 Q60.7 12.7 60 15.5 Q59.3 12.7 56.5 12 Q59.3 11.3 60 8.5 Z"/>
 </svg></div>
           <a href="work.html" class="mat" style="display:block"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v1" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v1)"/><ellipse cx="200" cy="402" rx="112" ry="12" fill="#000" opacity=".16"/>
-    <path d="M150 250 C112 258 96 290 96 324 C96 366 116 396 150 400 L250 400 C284 396 304 366 304 324 C304 290 288 258 250 250 Z" fill="#5B4A66"/>
-    <path d="M156 252 L156 234 L244 234 L244 252 Z" fill="#3E3149"/>
-    <path d="M146 234 C146 219 254 219 254 234 Z" fill="#5B4A66"/><path d="M188 222 C188 206 212 206 212 222 Z" fill="#3E3149"/>
-    <path d="M102 300 C150 286 250 286 298 300" fill="none" stroke="#3E3149" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/><path d="M98 336 C150 322 250 322 302 336" fill="none" stroke="#3E3149" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
-    <path d="M200 296 C204 305 204 314 198 322" fill="none" stroke="#3E3149" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/><path d="M150 300 C156 308 156 316 150 324" fill="none" stroke="#3E3149" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/><path d="M250 300 C246 308 246 316 252 324" fill="none" stroke="#3E3149" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-    <path d="M118 300 C110 330 116 362 132 382" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/><path d="M140 400 C150 392 250 392 260 400" fill="none" stroke="#8C7A98" stroke-opacity=".5" stroke-width="3"/></svg></a>
+  <defs><radialGradient id="v1" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v1)"/><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+    <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
+    <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
+    <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 334 L300 250 M287 334 L312 256 M293 336 L323 266" fill="none" stroke="#CDBFA6" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 326 L297 334" fill="none" stroke="#8C3B2E" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 362 C140 300 150 240 200 230 C250 240 260 300 250 362 C238 374 162 374 150 362 Z" fill="#4A3A33"/>
+    <path d="M166 300 l8 10 M186 280 l6 12 M214 285 l-6 12 M234 305 l-8 10 M176 336 l7 10 M224 336 l-7 10" fill="none" stroke="#2E231F" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 300 C185 314 215 314 240 300" fill="none" stroke="#C9A646" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="320" r="7" fill="#C9A646"/>
+    <path d="M178 178 C160 150 150 128 162 106 C165 132 178 150 193 168 Z M222 178 C240 150 250 128 238 106 C235 132 222 150 207 168 Z" fill="#D8C8A6"/>
+    <path d="M164 198 L138 188 L162 208 Z M236 198 L262 188 L238 208 Z" fill="#6B4A40"/>
+    <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
+    <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
+    <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></svg></a>
         </div>
-        <p class="caption plate-caption"><span class="label">Pl. 1</span>Three-quarter view, north light</p>
+        <p class="caption plate-caption"><span class="label">Pl. 1</span>Front</p>
         <div class="details">
           <div><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v2" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v2)"/><ellipse cx="200" cy="402" rx="112" ry="12" fill="#000" opacity=".16"/>
-    <path d="M150 250 C112 258 96 290 96 324 C96 366 116 396 150 400 L250 400 C284 396 304 366 304 324 C304 290 288 258 250 250 Z" fill="#5B4A66"/>
-    <path d="M156 252 L156 234 L244 234 L244 252 Z" fill="#3E3149"/>
-    <path d="M146 234 C146 219 254 219 254 234 Z" fill="#5B4A66"/><path d="M188 222 C188 206 212 206 212 222 Z" fill="#3E3149"/>
-    <path d="M102 300 C150 286 250 286 298 300" fill="none" stroke="#3E3149" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/><path d="M98 336 C150 322 250 322 302 336" fill="none" stroke="#3E3149" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
-    <path d="M200 296 C204 305 204 314 198 322" fill="none" stroke="#3E3149" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/><path d="M150 300 C156 308 156 316 150 324" fill="none" stroke="#3E3149" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/><path d="M250 300 C246 308 246 316 252 324" fill="none" stroke="#3E3149" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-    <path d="M118 300 C110 330 116 362 132 382" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/><path d="M140 400 C150 392 250 392 260 400" fill="none" stroke="#8C7A98" stroke-opacity=".5" stroke-width="3"/></svg></div><p class="caption plate-caption"><span class="label">Pl. 2</span>Profile</p></div>
+  <rect width="400" height="500" fill="url(#v2)"/><g transform="translate(200 0) scale(.8 1) translate(-200 0)"><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+    <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
+    <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
+    <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 334 L300 250 M287 334 L312 256 M293 336 L323 266" fill="none" stroke="#CDBFA6" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 326 L297 334" fill="none" stroke="#8C3B2E" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 362 C140 300 150 240 200 230 C250 240 260 300 250 362 C238 374 162 374 150 362 Z" fill="#4A3A33"/>
+    <path d="M166 300 l8 10 M186 280 l6 12 M214 285 l-6 12 M234 305 l-8 10 M176 336 l7 10 M224 336 l-7 10" fill="none" stroke="#2E231F" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 300 C185 314 215 314 240 300" fill="none" stroke="#C9A646" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="320" r="7" fill="#C9A646"/>
+    <path d="M178 178 C160 150 150 128 162 106 C165 132 178 150 193 168 Z M222 178 C240 150 250 128 238 106 C235 132 222 150 207 168 Z" fill="#D8C8A6"/>
+    <path d="M164 198 L138 188 L162 208 Z M236 198 L262 188 L238 208 Z" fill="#6B4A40"/>
+    <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
+    <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
+    <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></g></svg></div><p class="caption plate-caption"><span class="label">Pl. 2</span>Side</p></div>
           <div><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v3" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v3)"/><rect width="400" height="500" fill="#5B4A66"/>
-    <path d="M-20 80 C60 50 140 110 220 80 S380 50 440 80" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 140 C60 110 140 170 220 140 S380 110 440 140" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 200 C60 170 140 230 220 200 S380 170 440 200" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 260 C60 230 140 290 220 260 S380 230 440 260" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 320 C60 290 140 350 220 320 S380 290 440 320" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 380 C60 350 140 410 220 380 S380 350 440 380" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 440 C60 410 140 470 220 440 S380 410 440 440" fill="none" stroke="#3E3149" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="1" fill="#8C7A98" opacity=".5"/><circle cx="97" cy="61" r="2" fill="#8C7A98" opacity=".5"/><circle cx="194" cy="122" r="3" fill="#8C7A98" opacity=".5"/><circle cx="291" cy="183" r="1" fill="#8C7A98" opacity=".5"/><circle cx="388" cy="244" r="2" fill="#8C7A98" opacity=".5"/><circle cx="85" cy="305" r="3" fill="#8C7A98" opacity=".5"/><circle cx="182" cy="366" r="1" fill="#8C7A98" opacity=".5"/><circle cx="279" cy="427" r="2" fill="#8C7A98" opacity=".5"/><circle cx="376" cy="488" r="3" fill="#8C7A98" opacity=".5"/><circle cx="73" cy="49" r="1" fill="#8C7A98" opacity=".5"/><circle cx="170" cy="110" r="2" fill="#8C7A98" opacity=".5"/><circle cx="267" cy="171" r="3" fill="#8C7A98" opacity=".5"/><circle cx="364" cy="232" r="1" fill="#8C7A98" opacity=".5"/><circle cx="61" cy="293" r="2" fill="#8C7A98" opacity=".5"/><circle cx="158" cy="354" r="3" fill="#8C7A98" opacity=".5"/><circle cx="255" cy="415" r="1" fill="#8C7A98" opacity=".5"/><circle cx="352" cy="476" r="2" fill="#8C7A98" opacity=".5"/><circle cx="49" cy="37" r="3" fill="#8C7A98" opacity=".5"/><circle cx="146" cy="98" r="1" fill="#8C7A98" opacity=".5"/><circle cx="243" cy="159" r="2" fill="#8C7A98" opacity=".5"/><circle cx="340" cy="220" r="3" fill="#8C7A98" opacity=".5"/><circle cx="37" cy="281" r="1" fill="#8C7A98" opacity=".5"/><circle cx="134" cy="342" r="2" fill="#8C7A98" opacity=".5"/><circle cx="231" cy="403" r="3" fill="#8C7A98" opacity=".5"/><circle cx="328" cy="464" r="1" fill="#8C7A98" opacity=".5"/><circle cx="25" cy="25" r="2" fill="#8C7A98" opacity=".5"/><circle cx="122" cy="86" r="3" fill="#8C7A98" opacity=".5"/><circle cx="219" cy="147" r="1" fill="#8C7A98" opacity=".5"/><circle cx="316" cy="208" r="2" fill="#8C7A98" opacity=".5"/><circle cx="13" cy="269" r="3" fill="#8C7A98" opacity=".5"/><circle cx="110" cy="330" r="1" fill="#8C7A98" opacity=".5"/><circle cx="207" cy="391" r="2" fill="#8C7A98" opacity=".5"/><circle cx="304" cy="452" r="3" fill="#8C7A98" opacity=".5"/><circle cx="1" cy="13" r="1" fill="#8C7A98" opacity=".5"/><circle cx="98" cy="74" r="2" fill="#8C7A98" opacity=".5"/><circle cx="195" cy="135" r="3" fill="#8C7A98" opacity=".5"/><circle cx="292" cy="196" r="1" fill="#8C7A98" opacity=".5"/><circle cx="389" cy="257" r="2" fill="#8C7A98" opacity=".5"/><circle cx="86" cy="318" r="3" fill="#8C7A98" opacity=".5"/><circle cx="183" cy="379" r="1" fill="#8C7A98" opacity=".5"/></svg></div><p class="caption plate-caption"><span class="label">Pl. 5</span>Carved slip, raking light</p></div>
+  <rect width="400" height="500" fill="url(#v3)"/><g transform="translate(200 250) scale(2.1) translate(-200 -222)"><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+    <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
+    <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
+    <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 334 L300 250 M287 334 L312 256 M293 336 L323 266" fill="none" stroke="#CDBFA6" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 326 L297 334" fill="none" stroke="#8C3B2E" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 362 C140 300 150 240 200 230 C250 240 260 300 250 362 C238 374 162 374 150 362 Z" fill="#4A3A33"/>
+    <path d="M166 300 l8 10 M186 280 l6 12 M214 285 l-6 12 M234 305 l-8 10 M176 336 l7 10 M224 336 l-7 10" fill="none" stroke="#2E231F" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 300 C185 314 215 314 240 300" fill="none" stroke="#C9A646" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="320" r="7" fill="#C9A646"/>
+    <path d="M178 178 C160 150 150 128 162 106 C165 132 178 150 193 168 Z M222 178 C240 150 250 128 238 106 C235 132 222 150 207 168 Z" fill="#D8C8A6"/>
+    <path d="M164 198 L138 188 L162 208 Z M236 198 L262 188 L238 208 Z" fill="#6B4A40"/>
+    <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
+    <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
+    <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></g></svg></div><p class="caption plate-caption"><span class="label">Pl. 3</span>Face, up close</p></div>
         </div>
       </div>
       <div class="text-col">
         <div>
           <p class="numeral">I.</p>
-          <h2 class="h1">Lidded Jar in Elderberry Ash</h2>
+          <h2 class="h1">Krampus Figure</h2>
           <div class="meta label"><span>No. 041</span><span class="muted">Clay · One of one</span></div>
         </div>
-        <p class="lede">Thrown in March, carved through the slip at leather-hard, fired to cone&nbsp;6. The ash glaze pooled darkest where the carving runs deep.</p>
-        <a class="btn" href="work.html"><span>Purchase · $185</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="lede">Seven inches of fur, horns and bad intentions, sculpted over a wire armature and painted by hand. He comes with his own bundle of birch switches.</p>
+        <a class="btn" href="work.html"><span>Purchase · $95</span><span class="arrow" aria-hidden="true">→</span></a>
         <p class="subactions label muted"><a class="link" href="work.html">Inspect the work</a><a class="link" href="#">Add to order</a></p>
 
         <div class="apoth">
@@ -549,14 +597,14 @@
           <div class="apoth-in">
             <div class="apoth-head">
               <p class="label">No. 041 · Chani Ford</p>
-              <p class="apoth-title">Lidded Jar in Elderberry Ash</p>
+              <p class="apoth-title">Krampus Figure</p>
               <p class="apoth-sub">from the apothecary of clay &amp; curiosities</p>
             </div>
             <dl>
-              <div class="row"><dt class="label">Ingredients</dt><dd>Stoneware, carved slip, elderberry ash glaze</dd></div>
-              <div class="row"><dt class="label">Size</dt><dd><span class="data">6 × 4 × 4&nbsp;in · 24&nbsp;oz</span></dd></div>
+              <div class="row"><dt class="label">Ingredients</dt><dd>Polymer clay over a wire armature, acrylic paint, matte varnish</dd></div>
+              <div class="row"><dt class="label">Size</dt><dd><span class="data">7 × 3 × 3&nbsp;in · 6&nbsp;oz</span></dd></div>
               <div class="row"><dt class="label">Dose</dt><dd>One of one</dd></div>
-              <div class="row"><dt class="label">Status</dt><dd><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available · <span class="price">$185</span></span></dd></div>
+              <div class="row"><dt class="label">Status</dt><dd><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available · <span class="price">$95</span></span></dd></div>
             </dl>
             <p class="apoth-foot">Kept on the studio shelf until it finds its home.</p>
           </div>
@@ -573,22 +621,23 @@
         <a href="work.html" class="mat" style="display:block"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v4" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
   <rect width="400" height="500" fill="url(#v4)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
-    <rect x="88" y="88" width="224" height="294" fill="#4A3A2C"/>
-    <rect x="104" y="104" width="192" height="262" fill="#3F3A55"/>
-    <circle cx="242" cy="164" r="20" fill="#DDB866"/>
-    <path d="M104 290 C150 262 196 272 230 256 C260 244 284 252 296 248 L296 366 L104 366 Z" fill="#2E2838"/>
-    <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#1F1A26"/>
-    <path d="M140 312 L140 288 M134 300 L140 290 L146 300 M160 318 L160 298 M155 308 L160 300 L165 308" stroke="#1F1A26" stroke-width="3" fill="none"/></svg></a>
+    <rect x="88" y="88" width="224" height="294" fill="#3A2E26"/>
+    <rect x="104" y="104" width="192" height="262" fill="#2B2747"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
+      <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#3B3150"/>
+      <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#241E2D"/>
+      <path d="M134 330 L134 286 L162 266 L190 286 L190 330 Z" fill="#7E3B33"/><path d="M152 330 L152 304 L172 304 L172 330 Z" fill="#2A1E1C"/><rect x="156" y="282" width="12" height="10" fill="#E9C46A"/>
+           <path d="M232 300 C232 284 252 284 252 300 L252 318 L247 314 L242 318 L237 314 L232 318 Z" fill="#EDE9F2" opacity=".85"/>
+           <rect x="104" y="318" width="192" height="10" fill="#C9C2D9" opacity=".25"/></svg></a>
         <p class="caption plate-caption"><span class="label">Pl. 1</span>The whole painting, straight on</p>
       </div>
       <div class="text-col">
         <div>
           <p class="numeral">II.</p>
-          <h2 class="h1">Bog Myrtle at Dusk</h2>
+          <h2 class="h1">Haunted Barn at Night</h2>
           <div class="meta label"><span>No. 040</span><span class="muted">Painting · One of one</span></div>
         </div>
-        <p class="lede">The bog at the bottom of the back field, the evening the first frost came. Painted the next morning from memory and a smudged sketch.</p>
-        <a class="btn" href="work.html"><span>Purchase · $240</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="lede">The old barn down the road on a foggy October night, plus a resident who doesn’t pay rent. Painted on stretched canvas, wired and ready to hang.</p>
+        <a class="btn" href="work.html"><span>Purchase · $140</span><span class="arrow" aria-hidden="true">→</span></a>
         <p class="subactions label muted"><a class="link" href="work.html">Inspect the work</a><a class="link" href="#">Add to order</a></p>
 
         <div class="apoth">
@@ -614,16 +663,16 @@
           <div class="apoth-in">
             <div class="apoth-head">
               <p class="label">No. 040 · Chani Ford</p>
-              <p class="apoth-title">Bog Myrtle at Dusk</p>
+              <p class="apoth-title">Haunted Barn at Night</p>
               <p class="apoth-sub">from the apothecary of clay &amp; curiosities</p>
             </div>
             <dl>
-              <div class="row"><dt class="label">Ingredients</dt><dd>Oil on birch panel, ash frame</dd></div>
-              <div class="row"><dt class="label">Size</dt><dd><span class="data">10 × 8&nbsp;in</span><span class="cm data">framed 13 × 11&nbsp;in</span></dd></div>
+              <div class="row"><dt class="label">Ingredients</dt><dd>Acrylic on stretched canvas</dd></div>
+              <div class="row"><dt class="label">Size</dt><dd><span class="data">11 × 14&nbsp;in</span><span class="cm data">28 × 36&nbsp;cm, painted edges</span></dd></div>
               <div class="row"><dt class="label">Dose</dt><dd>One of one, ready to hang</dd></div>
-              <div class="row"><dt class="label">Status</dt><dd><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available · <span class="price">$240</span></span></dd></div>
+              <div class="row"><dt class="label">Status</dt><dd><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available · <span class="price">140</span></span></dd></div>
             </dl>
-            <p class="apoth-foot">Hung by the kitchen door until it finds its home.</p>
+            <p class="apoth-foot">Ships in a padded box with corner guards.</p>
           </div>
         </div>
       </div>
@@ -637,73 +686,99 @@
     <ul class="works-grid three">
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v5" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v5)"/><ellipse cx="200" cy="400" rx="118" ry="12" fill="#000" opacity=".16"/>
-    <path d="M86 318 C92 372 138 398 200 398 C262 398 308 372 314 318 Z" fill="#AA9CC0"/>
-    <path d="M86 318 C86 302 314 302 314 318 C314 334 86 334 86 318 Z" fill="#8A7BA3"/>
-    <path d="M98 318 C98 308 302 308 302 318 C302 328 98 328 98 318 Z" fill="#C9BEDA" opacity=".55"/>
-    <path d="M168 398 L170 406 L230 406 L232 398" fill="#8A7BA3"/><path d="M112 336 C120 360 138 378 160 388" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div>
+  <defs><radialGradient id="v5" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v5)"/><ellipse cx="200" cy="402" rx="62" ry="11" fill="#000" opacity=".16"/>
+    <path d="M182 400 L185 316 L215 316 L218 400 Z" fill="#6F9A5B"/>
+    <path d="M185 344 C160 334 146 344 140 360 C158 362 172 356 185 352 Z M215 344 C240 334 254 344 260 360 C242 362 228 356 215 352 Z" fill="#7FAE68"/>
+    <ellipse cx="190" cy="401" rx="12" ry="5" fill="#4E7340"/><ellipse cx="210" cy="401" rx="12" ry="5" fill="#4E7340"/>
+    <ellipse cx="200" cy="168" rx="20" ry="34" fill="#E8A23B" transform="rotate(0 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E35D6A" transform="rotate(36 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#F2D35B" transform="rotate(72 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#8C6BC9" transform="rotate(108 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#5DA9E9" transform="rotate(144 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E8A23B" transform="rotate(180 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E35D6A" transform="rotate(216 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#F2D35B" transform="rotate(252 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#8C6BC9" transform="rotate(288 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#5DA9E9" transform="rotate(324 200 228)"/>
+    <circle cx="200" cy="228" r="46" fill="#FFF4DF"/>
+    <ellipse cx="184" cy="216" rx="4.800000000000001" ry="6" fill="#221E26"/><ellipse cx="216" cy="216" rx="4.800000000000001" ry="6" fill="#221E26"/><circle cx="185.2" cy="214.4" r="1.3" fill="#fff"/><circle cx="217.2" cy="214.4" r="1.3" fill="#fff"/>
+    <path d="M172 236 Q200 274 228 236 Q200 250 172 236 Z" fill="#221E26"/><path d="M182 242 Q200 252 218 242 L216 246 Q200 256 184 246 Z" fill="#fff"/>
+    <ellipse cx="170" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="230" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/></svg></div>
           <span class="label wc-no">No. 039</span>
-          <span class="wc-title">Small Bowl, Lavender Crawl</span>
+          <span class="wc-title">Dandy's World - Dandy</span>
           <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Clay · Collected · Nov 2026</span>
         </a></li>
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v6" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v6)"/><rect x="92" y="102" width="228" height="280" fill="#000" opacity=".14"/><rect x="86" y="96" width="38" height="40" fill="#B9C7B0"/><rect x="124" y="96" width="38" height="40" fill="#7D8F6C"/><rect x="162" y="96" width="38" height="40" fill="#B9C7B0"/><rect x="200" y="96" width="38" height="40" fill="#7D8F6C"/><rect x="238" y="96" width="38" height="40" fill="#B9C7B0"/><rect x="276" y="96" width="38" height="40" fill="#7D8F6C"/><rect x="86" y="136" width="38" height="40" fill="#A99BBE"/><rect x="124" y="136" width="38" height="40" fill="#4B3F5F"/><rect x="162" y="136" width="38" height="40" fill="#A99BBE"/><rect x="200" y="136" width="38" height="40" fill="#4B3F5F"/><rect x="238" y="136" width="38" height="40" fill="#A99BBE"/><rect x="276" y="136" width="38" height="40" fill="#4B3F5F"/><rect x="86" y="176" width="38" height="40" fill="#A99BBE"/><rect x="124" y="176" width="38" height="40" fill="#4B3F5F"/><rect x="162" y="176" width="38" height="40" fill="#A99BBE"/><rect x="200" y="176" width="38" height="40" fill="#4B3F5F"/><rect x="238" y="176" width="38" height="40" fill="#A99BBE"/><rect x="276" y="176" width="38" height="40" fill="#4B3F5F"/><rect x="86" y="216" width="38" height="40" fill="#D9CFBE"/><rect x="124" y="216" width="38" height="40" fill="#E8DFD0"/><rect x="162" y="216" width="38" height="40" fill="#D9CFBE"/><rect x="200" y="216" width="38" height="40" fill="#E8DFD0"/><rect x="238" y="216" width="38" height="40" fill="#D9CFBE"/><rect x="276" y="216" width="38" height="40" fill="#E8DFD0"/><rect x="86" y="256" width="38" height="40" fill="#D9CFBE"/><rect x="124" y="256" width="38" height="40" fill="#E8DFD0"/><rect x="162" y="256" width="38" height="40" fill="#D9CFBE"/><rect x="200" y="256" width="38" height="40" fill="#E8DFD0"/><rect x="238" y="256" width="38" height="40" fill="#D9CFBE"/><rect x="276" y="256" width="38" height="40" fill="#E8DFD0"/><rect x="86" y="296" width="38" height="40" fill="#B9C7B0"/><rect x="124" y="296" width="38" height="40" fill="#7D8F6C"/><rect x="162" y="296" width="38" height="40" fill="#B9C7B0"/><rect x="200" y="296" width="38" height="40" fill="#7D8F6C"/><rect x="238" y="296" width="38" height="40" fill="#B9C7B0"/><rect x="276" y="296" width="38" height="40" fill="#7D8F6C"/><rect x="86" y="336" width="38" height="40" fill="#B9C7B0"/><rect x="124" y="336" width="38" height="40" fill="#7D8F6C"/><rect x="162" y="336" width="38" height="40" fill="#B9C7B0"/><rect x="200" y="336" width="38" height="40" fill="#7D8F6C"/><rect x="238" y="336" width="38" height="40" fill="#B9C7B0"/><rect x="276" y="336" width="38" height="40" fill="#7D8F6C"/>
-    <path d="M86 96 L314 96 L314 376 L86 376 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 5"/>
-    <path d="M70 92 L330 92" stroke="#6B5640" stroke-width="7" stroke-linecap="round"/></svg></div>
+  <rect width="400" height="500" fill="url(#v6)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
+    <path d="M150 300 C110 260 70 262 46 290 C66 296 74 310 70 326 C92 316 110 322 118 338 C130 324 144 322 156 330 Z M250 300 C290 260 330 262 354 290 C334 296 326 310 330 326 C308 316 290 322 282 338 C270 324 256 322 244 330 Z" fill="#3B3640"/>
+    <path d="M60 296 C90 300 120 312 150 318 M340 296 C310 300 280 312 250 318" fill="none" stroke="#5A5361" stroke-width="2" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="200" cy="318" rx="66" ry="70" fill="#2D2A31"/>
+    <path d="M150 268 L156 214 L182 252 Z M250 268 L244 214 L218 252 Z" fill="#2D2A31"/><path d="M158 258 L160 228 L174 250 Z M242 258 L240 228 L226 250 Z" fill="#E7A9B6"/>
+    <circle cx="178" cy="304" r="9" fill="#111"/><circle cx="222" cy="304" r="9" fill="#111"/><circle cx="181" cy="301" r="2.6" fill="#fff"/><circle cx="225" cy="301" r="2.6" fill="#fff"/>
+    <path d="M190 330 L194 340 L198 330 Z M202 330 L206 340 L210 330 Z" fill="#fff"/><ellipse cx="166" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="234" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/>
+    <path d="M138 318 C138 258 262 258 262 318" fill="none" stroke="#4A4452" stroke-width="2" stroke-dasharray="5 5"/></svg></div>
           <span class="label wc-no">No. 038</span>
-          <span class="wc-title">Field Quilt No. 3</span>
+          <span class="wc-title">Bat Plushie</span>
           <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Textile · Studio collection</span>
         </a></li>
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v7" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v7)"/><ellipse cx="200" cy="402" rx="80" ry="12" fill="#000" opacity=".16"/>
-    <path d="M200 402 C130 402 118 342 130 302 C140 270 176 258 182 232 L182 172 C182 162 176 158 176 150 L224 150 C224 158 218 162 218 172 L218 232 C224 258 260 270 270 302 C282 342 270 402 200 402 Z" fill="#E9DCC5"/>
-    <path d="M176 150 C176 144 224 144 224 150 C224 155 176 155 176 150 Z" fill="#CDBBA0"/>
-    <path d="M134 318 C170 306 230 306 266 318" fill="none" stroke="#CDBBA0" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/><path d="M148 300 C140 330 146 362 160 382" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div>
+  <defs><radialGradient id="v7" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v7)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <ellipse cx="183" cy="401" rx="15" ry="6" fill="#D9CDB3"/><ellipse cx="217" cy="401" rx="15" ry="6" fill="#D9CDB3"/>
+    <path d="M166 400 C160 360 168 322 176 302 L224 302 C232 322 240 360 234 400 Z" fill="#EADFC8"/>
+    <path d="M168 346 C156 352 150 362 152 372 M232 346 C244 352 250 362 248 372" fill="none" stroke="#EADFC8" stroke-width="12" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M110 304 C110 206 290 206 290 304 C250 320 150 320 110 304 Z" fill="#B6493C"/>
+    <path d="M132 306 C170 318 230 318 268 306" fill="none" stroke="#D9C3A5" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="268" r="11" fill="#F4ECDD"/><circle cx="196" cy="242" r="13" fill="#F4ECDD"/><circle cx="246" cy="266" r="10" fill="#F4ECDD"/><circle cx="222" cy="292" r="6" fill="#F4ECDD"/><circle cx="170" cy="294" r="5" fill="#F4ECDD"/>
+    <ellipse cx="186" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><ellipse cx="214" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><circle cx="187.2" cy="340.4" r="1.3" fill="#fff"/><circle cx="215.2" cy="340.4" r="1.3" fill="#fff"/><ellipse cx="176" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="224" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M193 356 Q200 362.3 207 356" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="label wc-no">No. 037</span>
-          <span class="wc-title">Moon Vase</span>
+          <span class="wc-title">Mushroom Guy</span>
           <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Clay · Collected · Oct 2026</span>
         </a></li>
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v8" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v8)"/><ellipse cx="200" cy="402" rx="78" ry="12" fill="#000" opacity=".16"/>
-    <path d="M262 292 C306 290 308 362 262 366" fill="none" stroke="#3C302A" stroke-width="16" stroke-linecap="round"/>
-    <path d="M140 262 L140 384 C140 398 152 404 166 404 L234 404 C248 404 260 398 260 384 L260 262 Z" fill="#3C302A"/>
-    <path d="M140 262 C140 251 260 251 260 262 C260 273 140 273 140 262 Z" fill="#2A201B"/>
-    <path d="M140 300 C170 308 230 308 260 300 L260 312 C230 320 170 320 140 312 Z" fill="#6A5446" opacity=".35"/><path d="M154 286 C150 320 152 356 160 380" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div>
+  <defs><radialGradient id="v8" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v8)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
+    <g transform="translate(130 330) scale(0.62)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(200 300) scale(0.9)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(272 340) scale(0.55)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></div>
           <span class="label wc-no">No. 036</span>
-          <span class="wc-title">Tenmoku Mugs, a Pair</span>
-          <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Clay · Available · <span class="price">$64</span></span>
+          <span class="wc-title">Little Ghosts, Set of 3</span>
+          <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Clay · Available · <span class="price">$30</span></span>
         </a></li>
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v9" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
   <rect width="400" height="500" fill="url(#v9)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
-    <rect x="88" y="88" width="224" height="294" fill="#8C6E4E"/>
-    <rect x="104" y="104" width="192" height="262" fill="#C9D3D6"/>
-    <circle cx="242" cy="164" r="20" fill="#F3EFE4"/>
-    <path d="M104 290 C150 262 196 272 230 256 C260 244 284 252 296 248 L296 366 L104 366 Z" fill="#9DB08F"/>
-    <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#7F946F"/>
-    <path d="M140 312 L140 288 M134 300 L140 290 L146 300 M160 318 L160 298 M155 308 L160 300 L165 308" stroke="#7F946F" stroke-width="3" fill="none"/></svg></div>
+    <rect x="88" y="88" width="224" height="294" fill="#5A4632"/>
+    <rect x="104" y="104" width="192" height="262" fill="#C9B7A0"/><path d="M150 366 C150 300 170 268 200 268 C230 268 250 300 250 366 Z" fill="#C9813E"/>
+      <path d="M156 236 L160 186 L184 214 Z M244 236 L240 186 L216 214 Z" fill="#C9813E"/>
+      <ellipse cx="200" cy="244" rx="48" ry="40" fill="#C9813E"/>
+      <path d="M170 226 l10 4 M168 240 l12 2 M230 226 l-10 4 M232 240 l-12 2" fill="none" stroke="#9A5F2A" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="183" cy="244" rx="7" ry="8" fill="#6E8B3D"/><ellipse cx="217" cy="244" rx="7" ry="8" fill="#6E8B3D"/>
+      <ellipse cx="183" cy="244" rx="2" ry="6" fill="#111"/><ellipse cx="217" cy="244" rx="2" ry="6" fill="#111"/>
+      <path d="M195 258 L205 258 L200 264 Z" fill="#D9837A"/></svg></div>
           <span class="label wc-no">No. 035</span>
-          <span class="wc-title">Hen at the Gate</span>
+          <span class="wc-title">Barn Cat Portrait</span>
           <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Painting · Collected · Dec 2025</span>
         </a></li>
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v10" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v10)"/><ellipse cx="200" cy="398" rx="140" ry="12" fill="#000" opacity=".16"/>
-    <path d="M60 368 C60 346 340 346 340 368 C340 394 60 394 60 368 Z" fill="#8A847D"/>
-    <path d="M70 364 C70 344 330 344 330 364 C330 384 70 384 70 364 Z" fill="#A9A39B"/>
-    <path d="M110 364 C110 352 290 352 290 364 C290 376 110 376 110 364 Z" fill="#CAC4BB" opacity=".4"/>
-    <path d="M140 364 C170 356 230 372 260 362" fill="none" stroke="#8A847D" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <defs><radialGradient id="v10" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v10)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <path d="M160 402 C164 370 172 340 180 318 L220 318 C228 340 236 370 240 402 Z" fill="#E8DCC8"/>
+    <path d="M168 402 C176 388 186 396 194 386 C202 396 212 388 220 398 C226 392 232 396 236 402" fill="none" stroke="#D2C2A8" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 318 C112 228 288 228 282 318 C246 332 154 332 118 318 Z" fill="#8C6BA8"/>
+    <circle cx="162" cy="282" r="10" fill="#F1E8F4"/><circle cx="214" cy="262" r="12" fill="#F1E8F4"/><circle cx="252" cy="292" r="8" fill="#F1E8F4"/>
+    <path d="M150 320 C140 340 142 360 150 372 M250 320 C260 340 258 360 250 372" fill="none" stroke="#8C6BA8" stroke-width="6" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="188" cy="350" rx="3.2" ry="4" fill="#221E26"/><ellipse cx="212" cy="350" rx="3.2" ry="4" fill="#221E26"/><circle cx="189.2" cy="348.4" r="1.3" fill="#fff"/><circle cx="213.2" cy="348.4" r="1.3" fill="#fff"/><ellipse cx="178" cy="361" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="222" cy="361" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M194 362 Q200 367.4 206 362" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="label wc-no">No. 034</span>
-          <span class="wc-title">Ash Platter</span>
+          <span class="wc-title">Mushroom Lady</span>
           <span class="label wc-meta"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Clay · Studio collection</span>
         </a></li>
     </ul>
@@ -728,16 +803,21 @@
           <li><a href="works.html"><span class="name">Painting</span><span class="leader"></span><span class="label">3 works →</span></a></li>
           <li><a href="works.html"><span class="name">Textile</span><span class="leader"></span><span class="label">2 works →</span></a></li>
         </ul>
-        <p class="series-line"><span class="label muted">Series:</span> <a href="works.html">Wood ash vessels</a> · <a href="works.html">Night paintings</a> · <a href="works.html">Field quilts</a></p>
+        <p class="series-line"><span class="label muted">Series:</span> <a href="works.html">Mushroom folk</a> · <a href="works.html">Christmas creatures</a> · <a href="works.html">Dandy’s World</a></p>
       </div>
       <div class="c-plate">
         <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v11" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v11)"/><ellipse cx="200" cy="402" rx="100" ry="12" fill="#000" opacity=".16"/>
-    <circle cx="200" cy="306" r="98" fill="#34362F"/><path d="M168 212 L168 200 L232 200 L232 212 Z" fill="#232520"/>
-    <path d="M130 280 L160 300 L150 330 M170 250 L190 272 L214 262 M240 300 L262 330 L250 360 M196 330 L220 352" fill="none" stroke="#6B6E64" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M128 270 C118 300 122 338 140 362" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div>
-        <p class="caption plate-caption"><span class="label">No. 030</span>Raku Moon Jar · studio collection</p>
+  <defs><radialGradient id="v11" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v11)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <path d="M200 236 C150 196 80 196 60 240 C80 270 120 300 168 312 C130 330 110 360 116 384 C150 370 178 344 192 318 Z" fill="#3A3540"/>
+    <path d="M200 236 C250 196 320 196 340 240 C320 270 280 300 232 312 C270 330 290 360 284 384 C250 370 222 344 208 318 Z" fill="#3A3540"/>
+    <path d="M84 238 C120 236 160 252 196 276 M316 238 C280 236 240 252 204 276" fill="none" stroke="#4D4756" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M180 400 L184 300 C184 270 216 270 216 300 L220 400 Z" fill="#2B2730"/>
+    <ellipse cx="200" cy="244" rx="26" ry="32" fill="#2B2730"/>
+    <path d="M190 214 C182 196 176 186 166 180 M210 214 C218 196 224 186 234 180" fill="none" stroke="#2B2730" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="189" cy="242" rx="8" ry="10" fill="#D9443C"/><ellipse cx="211" cy="242" rx="8" ry="10" fill="#D9443C"/>
+    <circle cx="191" cy="239" r="2.4" fill="#FFD0C2"/><circle cx="213" cy="239" r="2.4" fill="#FFD0C2"/></svg></div>
+        <p class="caption plate-caption"><span class="label">No. 030</span>Mothman Figure · not for sale</p>
       </div>
     </div>
   </div>
@@ -768,7 +848,7 @@
 </svg></div>
     <div class="band-text">
       <p class="label">A note from the studio</p>
-      <p class="lede measure">The kiln is still warm as I write this. Gathering III is two pieces I couldn’t stop picking up: a lidded jar from the March firing, and a small painting of the bog the night the frost came. The hens have opinions about both.</p>
+      <p class="lede measure">Krampus took three tries. The first two cracked in the oven, so this one has a proper wire skeleton. He’s up this week with a painting of the barn down the road, and a few more sets of little ghosts. The hens remain unimpressed.</p>
       <p class="signature">— Chani</p>
     </div>
   </div>
@@ -812,41 +892,159 @@
 
 <section data-room="paper" class="section">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2">From the field</h2><a class="label link" href="#">Instagram ↗</a></div>
-    <div class="sheet-grid"><a href="#" aria-label="Instagram post"><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v12" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v12)"/><ellipse cx="200" cy="402" rx="80" ry="12" fill="#000" opacity=".16"/>
-    <path d="M200 402 C130 402 118 342 130 302 C140 270 176 258 182 232 L182 172 C182 162 176 158 176 150 L224 150 C224 158 218 162 218 172 L218 232 C224 258 260 270 270 302 C282 342 270 402 200 402 Z" fill="#5B4A66"/>
-    <path d="M176 150 C176 144 224 144 224 150 C224 155 176 155 176 150 Z" fill="#3E3149"/>
-    <path d="M134 318 C170 306 230 306 266 318" fill="none" stroke="#3E3149" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/><path d="M148 300 C140 330 146 362 160 382" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div></a><a href="#" aria-label="Instagram post"><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v13" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v13)"/><rect x="92" y="102" width="228" height="280" fill="#000" opacity=".14"/><rect x="86" y="96" width="38" height="40" fill="#2E4A36"/><rect x="124" y="96" width="38" height="40" fill="#1A1520"/><rect x="162" y="96" width="38" height="40" fill="#2E4A36"/><rect x="200" y="96" width="38" height="40" fill="#1A1520"/><rect x="238" y="96" width="38" height="40" fill="#2E4A36"/><rect x="276" y="96" width="38" height="40" fill="#1A1520"/><rect x="86" y="136" width="38" height="40" fill="#D9B3BF"/><rect x="124" y="136" width="38" height="40" fill="#DDB866"/><rect x="162" y="136" width="38" height="40" fill="#D9B3BF"/><rect x="200" y="136" width="38" height="40" fill="#DDB866"/><rect x="238" y="136" width="38" height="40" fill="#D9B3BF"/><rect x="276" y="136" width="38" height="40" fill="#DDB866"/><rect x="86" y="176" width="38" height="40" fill="#D9B3BF"/><rect x="124" y="176" width="38" height="40" fill="#DDB866"/><rect x="162" y="176" width="38" height="40" fill="#D9B3BF"/><rect x="200" y="176" width="38" height="40" fill="#DDB866"/><rect x="238" y="176" width="38" height="40" fill="#D9B3BF"/><rect x="276" y="176" width="38" height="40" fill="#DDB866"/><rect x="86" y="216" width="38" height="40" fill="#B7AACB"/><rect x="124" y="216" width="38" height="40" fill="#4B3F5F"/><rect x="162" y="216" width="38" height="40" fill="#B7AACB"/><rect x="200" y="216" width="38" height="40" fill="#4B3F5F"/><rect x="238" y="216" width="38" height="40" fill="#B7AACB"/><rect x="276" y="216" width="38" height="40" fill="#4B3F5F"/><rect x="86" y="256" width="38" height="40" fill="#B7AACB"/><rect x="124" y="256" width="38" height="40" fill="#4B3F5F"/><rect x="162" y="256" width="38" height="40" fill="#B7AACB"/><rect x="200" y="256" width="38" height="40" fill="#4B3F5F"/><rect x="238" y="256" width="38" height="40" fill="#B7AACB"/><rect x="276" y="256" width="38" height="40" fill="#4B3F5F"/><rect x="86" y="296" width="38" height="40" fill="#2E4A36"/><rect x="124" y="296" width="38" height="40" fill="#1A1520"/><rect x="162" y="296" width="38" height="40" fill="#2E4A36"/><rect x="200" y="296" width="38" height="40" fill="#1A1520"/><rect x="238" y="296" width="38" height="40" fill="#2E4A36"/><rect x="276" y="296" width="38" height="40" fill="#1A1520"/><rect x="86" y="336" width="38" height="40" fill="#2E4A36"/><rect x="124" y="336" width="38" height="40" fill="#1A1520"/><rect x="162" y="336" width="38" height="40" fill="#2E4A36"/><rect x="200" y="336" width="38" height="40" fill="#1A1520"/><rect x="238" y="336" width="38" height="40" fill="#2E4A36"/><rect x="276" y="336" width="38" height="40" fill="#1A1520"/>
-    <path d="M86 96 L314 96 L314 376 L86 376 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 5"/>
-    <path d="M70 92 L330 92" stroke="#6B5640" stroke-width="7" stroke-linecap="round"/></svg></div></a><a href="#" aria-label="Instagram post"><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v14" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v14)"/><rect width="400" height="500" fill="#AA9CC0"/>
-    <path d="M-20 80 C60 50 140 110 220 80 S380 50 440 80" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 140 C60 110 140 170 220 140 S380 110 440 140" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 200 C60 170 140 230 220 200 S380 170 440 200" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 260 C60 230 140 290 220 260 S380 230 440 260" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 320 C60 290 140 350 220 320 S380 290 440 320" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 380 C60 350 140 410 220 380 S380 350 440 380" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><path d="M-20 440 C60 410 140 470 220 440 S380 410 440 440" fill="none" stroke="#8A7BA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="97" cy="61" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="194" cy="122" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="291" cy="183" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="388" cy="244" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="85" cy="305" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="182" cy="366" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="279" cy="427" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="376" cy="488" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="73" cy="49" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="170" cy="110" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="267" cy="171" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="364" cy="232" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="61" cy="293" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="158" cy="354" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="255" cy="415" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="352" cy="476" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="49" cy="37" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="146" cy="98" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="243" cy="159" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="340" cy="220" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="37" cy="281" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="134" cy="342" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="231" cy="403" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="328" cy="464" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="25" cy="25" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="122" cy="86" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="219" cy="147" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="316" cy="208" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="13" cy="269" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="110" cy="330" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="207" cy="391" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="304" cy="452" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="1" cy="13" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="98" cy="74" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="195" cy="135" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="292" cy="196" r="1" fill="#C9BEDA" opacity=".5"/><circle cx="389" cy="257" r="2" fill="#C9BEDA" opacity=".5"/><circle cx="86" cy="318" r="3" fill="#C9BEDA" opacity=".5"/><circle cx="183" cy="379" r="1" fill="#C9BEDA" opacity=".5"/></svg></div></a><a href="#" aria-label="Instagram post"><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <div class="sec-head"><h2 class="h2">Follow along</h2><p class="label sec-links"><a class="link" href="#">Instagram ↗</a><a class="link" href="#">Facebook ↗</a></p></div>
+    <div class="social">
+      <a class="reel" href="#" aria-label="Reel on Instagram: Krampus, start to finish">
+        <div class="reel-frame"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v12" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v12)"/><g transform="translate(200 250) scale(2.1) translate(-200 -222)"><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+    <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
+    <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
+    <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 334 L300 250 M287 334 L312 256 M293 336 L323 266" fill="none" stroke="#CDBFA6" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 326 L297 334" fill="none" stroke="#8C3B2E" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 362 C140 300 150 240 200 230 C250 240 260 300 250 362 C238 374 162 374 150 362 Z" fill="#4A3A33"/>
+    <path d="M166 300 l8 10 M186 280 l6 12 M214 285 l-6 12 M234 305 l-8 10 M176 336 l7 10 M224 336 l-7 10" fill="none" stroke="#2E231F" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 300 C185 314 215 314 240 300" fill="none" stroke="#C9A646" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="320" r="7" fill="#C9A646"/>
+    <path d="M178 178 C160 150 150 128 162 106 C165 132 178 150 193 168 Z M222 178 C240 150 250 128 238 106 C235 132 222 150 207 168 Z" fill="#D8C8A6"/>
+    <path d="M164 198 L138 188 L162 208 Z M236 198 L262 188 L238 208 Z" fill="#6B4A40"/>
+    <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
+    <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
+    <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></g></svg><span class="play" aria-hidden="true"></span></div>
+        <p class="label"><span>Reel · 0:58</span><span class="muted">Krampus, start to finish</span></p>
+      </a>
+      <div class="ig-grid"><a href="#" aria-label="Instagram post: The ghosts glow in the dark"><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v13" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v13)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
+    <g transform="translate(130 330) scale(0.62)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(200 300) scale(0.9)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(272 340) scale(0.55)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></div></a><a href="#" aria-label="Instagram post: Barn painting, finished"><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v14" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v14)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+    <rect x="88" y="88" width="224" height="294" fill="#3A2E26"/>
+    <rect x="104" y="104" width="192" height="262" fill="#2B2747"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
+      <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#3B3150"/>
+      <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#241E2D"/>
+      <path d="M134 330 L134 286 L162 266 L190 286 L190 330 Z" fill="#7E3B33"/><path d="M152 330 L152 304 L172 304 L172 330 Z" fill="#2A1E1C"/><rect x="156" y="282" width="12" height="10" fill="#E9C46A"/>
+           <path d="M232 300 C232 284 252 284 252 300 L252 318 L247 314 L242 318 L237 314 L232 318 Z" fill="#EDE9F2" opacity=".85"/>
+           <rect x="104" y="318" width="192" height="10" fill="#C9C2D9" opacity=".25"/></svg></div></a><a href="#" aria-label="Instagram post: Mushroom Guy, before paint"><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v15" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v15)"/><ellipse cx="200" cy="400" rx="118" ry="12" fill="#000" opacity=".16"/>
-    <path d="M86 318 C92 372 138 398 200 398 C262 398 308 372 314 318 Z" fill="#E9DCC5"/>
-    <path d="M86 318 C86 302 314 302 314 318 C314 334 86 334 86 318 Z" fill="#CDBBA0"/>
-    <path d="M98 318 C98 308 302 308 302 318 C302 328 98 328 98 318 Z" fill="#F6EEE0" opacity=".55"/>
-    <path d="M168 398 L170 406 L230 406 L232 398" fill="#CDBBA0"/><path d="M112 336 C120 360 138 378 160 388" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div></a><a href="#" aria-label="Instagram post"><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v16" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v16)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
-    <rect x="88" y="88" width="224" height="294" fill="#8C6E4E"/>
-    <rect x="104" y="104" width="192" height="262" fill="#C9D3D6"/>
-    <circle cx="242" cy="164" r="20" fill="#F3EFE4"/>
-    <path d="M104 290 C150 262 196 272 230 256 C260 244 284 252 296 248 L296 366 L104 366 Z" fill="#9DB08F"/>
-    <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#7F946F"/>
-    <path d="M140 312 L140 288 M134 300 L140 290 L146 300 M160 318 L160 298 M155 308 L160 300 L165 308" stroke="#7F946F" stroke-width="3" fill="none"/></svg></div></a><a href="#" aria-label="Instagram post"><div class="mat sq"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v17" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v17)"/><ellipse cx="200" cy="402" rx="78" ry="12" fill="#000" opacity=".16"/>
-    <path d="M262 292 C306 290 308 362 262 366" fill="none" stroke="#A9A39B" stroke-width="16" stroke-linecap="round"/>
-    <path d="M140 262 L140 384 C140 398 152 404 166 404 L234 404 C248 404 260 398 260 384 L260 262 Z" fill="#A9A39B"/>
-    <path d="M140 262 C140 251 260 251 260 262 C260 273 140 273 140 262 Z" fill="#8A847D"/>
-    <path d="M140 300 C170 308 230 308 260 300 L260 312 C230 320 170 320 140 312 Z" fill="#CAC4BB" opacity=".35"/><path d="M154 286 C150 320 152 356 160 380" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg></div></a>
+  <rect width="400" height="500" fill="url(#v15)"/><g transform="translate(200 250) scale(2.1) translate(-200 -222)"><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <ellipse cx="183" cy="401" rx="15" ry="6" fill="#D9CDB3"/><ellipse cx="217" cy="401" rx="15" ry="6" fill="#D9CDB3"/>
+    <path d="M166 400 C160 360 168 322 176 302 L224 302 C232 322 240 360 234 400 Z" fill="#EADFC8"/>
+    <path d="M168 346 C156 352 150 362 152 372 M232 346 C244 352 250 362 248 372" fill="none" stroke="#EADFC8" stroke-width="12" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M110 304 C110 206 290 206 290 304 C250 320 150 320 110 304 Z" fill="#B6493C"/>
+    <path d="M132 306 C170 318 230 318 268 306" fill="none" stroke="#D9C3A5" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="268" r="11" fill="#F4ECDD"/><circle cx="196" cy="242" r="13" fill="#F4ECDD"/><circle cx="246" cy="266" r="10" fill="#F4ECDD"/><circle cx="222" cy="292" r="6" fill="#F4ECDD"/><circle cx="170" cy="294" r="5" fill="#F4ECDD"/>
+    <ellipse cx="186" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><ellipse cx="214" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><circle cx="187.2" cy="340.4" r="1.3" fill="#fff"/><circle cx="215.2" cy="340.4" r="1.3" fill="#fff"/><ellipse cx="176" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="224" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M193 356 Q200 362.3 207 356" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></a><a href="#" aria-label="Instagram post: Frog Wizard got a new hat"><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v16" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v16)"/><ellipse cx="200" cy="402" rx="86" ry="11" fill="#000" opacity=".16"/>
+    <path d="M120 396 C108 340 140 300 200 300 C260 300 292 340 280 396 Z" fill="#7FA15E"/>
+    <path d="M128 396 C118 372 130 358 150 364 C156 380 150 392 128 396 Z M272 396 C282 372 270 358 250 364 C244 380 250 392 272 396 Z" fill="#6A8C4C"/>
+    <path d="M150 352 C176 366 224 366 250 352 C246 384 154 384 150 352 Z" fill="#E7E2B8"/>
+    <circle cx="166" cy="292" r="22" fill="#7FA15E"/><circle cx="234" cy="292" r="22" fill="#7FA15E"/>
+    <ellipse cx="166" cy="290" rx="6.4" ry="8" fill="#221E26"/><ellipse cx="234" cy="290" rx="6.4" ry="8" fill="#221E26"/><circle cx="167.2" cy="288.4" r="1.3" fill="#fff"/><circle cx="235.2" cy="288.4" r="1.3" fill="#fff"/><ellipse cx="150" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="250" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M184 326 Q200 340.4 216 326" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 266 C140 256 260 256 260 266 C260 274 140 274 140 266 Z" fill="#4B3F5F"/>
+    <path d="M160 262 C170 230 186 196 214 170 C218 166 224 170 220 176 C210 196 222 230 236 262 Z" fill="#4B3F5F"/>
+    <path d="M196 214 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 Z M214 244 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1 Z" fill="#DDB866"/>
+    <path d="M276 380 L312 300" fill="none" stroke="#8A6A4A" stroke-width="5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="314" cy="296" r="7" fill="#DDB866"/></svg></div></a><a href="#" aria-label="Instagram post: Dandy, almost done"><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v17" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v17)"/><g transform="translate(200 250) scale(2.1) translate(-200 -222)"><ellipse cx="200" cy="402" rx="62" ry="11" fill="#000" opacity=".16"/>
+    <path d="M182 400 L185 316 L215 316 L218 400 Z" fill="#6F9A5B"/>
+    <path d="M185 344 C160 334 146 344 140 360 C158 362 172 356 185 352 Z M215 344 C240 334 254 344 260 360 C242 362 228 356 215 352 Z" fill="#7FAE68"/>
+    <ellipse cx="190" cy="401" rx="12" ry="5" fill="#4E7340"/><ellipse cx="210" cy="401" rx="12" ry="5" fill="#4E7340"/>
+    <ellipse cx="200" cy="168" rx="20" ry="34" fill="#E8A23B" transform="rotate(0 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E35D6A" transform="rotate(36 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#F2D35B" transform="rotate(72 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#8C6BC9" transform="rotate(108 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#5DA9E9" transform="rotate(144 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E8A23B" transform="rotate(180 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E35D6A" transform="rotate(216 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#F2D35B" transform="rotate(252 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#8C6BC9" transform="rotate(288 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#5DA9E9" transform="rotate(324 200 228)"/>
+    <circle cx="200" cy="228" r="46" fill="#FFF4DF"/>
+    <ellipse cx="184" cy="216" rx="4.800000000000001" ry="6" fill="#221E26"/><ellipse cx="216" cy="216" rx="4.800000000000001" ry="6" fill="#221E26"/><circle cx="185.2" cy="214.4" r="1.3" fill="#fff"/><circle cx="217.2" cy="214.4" r="1.3" fill="#fff"/>
+    <path d="M172 236 Q200 274 228 236 Q200 250 172 236 Z" fill="#221E26"/><path d="M182 242 Q200 252 218 242 L216 246 Q200 256 184 246 Z" fill="#fff"/>
+    <ellipse cx="170" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="230" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/></g></svg></div></a><a href="#" aria-label="Instagram post: Bat plushie test run"><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v18" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v18)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
+    <path d="M150 300 C110 260 70 262 46 290 C66 296 74 310 70 326 C92 316 110 322 118 338 C130 324 144 322 156 330 Z M250 300 C290 260 330 262 354 290 C334 296 326 310 330 326 C308 316 290 322 282 338 C270 324 256 322 244 330 Z" fill="#3B3640"/>
+    <path d="M60 296 C90 300 120 312 150 318 M340 296 C310 300 280 312 250 318" fill="none" stroke="#5A5361" stroke-width="2" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="200" cy="318" rx="66" ry="70" fill="#2D2A31"/>
+    <path d="M150 268 L156 214 L182 252 Z M250 268 L244 214 L218 252 Z" fill="#2D2A31"/><path d="M158 258 L160 228 L174 250 Z M242 258 L240 228 L226 250 Z" fill="#E7A9B6"/>
+    <circle cx="178" cy="304" r="9" fill="#111"/><circle cx="222" cy="304" r="9" fill="#111"/><circle cx="181" cy="301" r="2.6" fill="#fff"/><circle cx="225" cy="301" r="2.6" fill="#fff"/>
+    <path d="M190 330 L194 340 L198 330 Z M202 330 L206 340 L210 330 Z" fill="#fff"/><ellipse cx="166" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="234" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/>
+    <path d="M138 318 C138 258 262 258 262 318" fill="none" stroke="#4A4452" stroke-width="2" stroke-dasharray="5 5"/></svg></div></a>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:var(--s4)">New posts show up here on their own.</p>
+  </div>
+</section>
+
+<section data-room="paper" class="section" style="padding-top:0">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="h2">Find me at a market</h2>
+      <ul class="events">
+        <li><span class="label ev-date">Sat 12 Dec</span><span class="ev-name">Holiday craft fair</span><span class="label muted">Skowhegan, ME · 9–3</span><a class="label link" href="#">Facebook event ↗</a></li>
+        <li><span class="label ev-date">Sun 20 Dec</span><span class="ev-name">Winter market</span><span class="label muted">Farmington, ME · 10–2</span><a class="label link" href="#">Facebook event ↗</a></li>
+        <li><span class="label ev-date">Sat 9 Jan</span><span class="ev-name">Makers’ market</span><span class="label muted">Madison, ME · 10–3</span><a class="label link" href="#">Facebook event ↗</a></li>
+      </ul>
+      <p class="fine" style="margin-top:var(--s4)">Market dates go up on Facebook first. <a class="link" href="#">Follow the page ↗</a></p>
+    </div>
+    <div>
+      <h2 class="h2">In their new homes</h2>
+      <div class="homes">
+        <figure><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v19" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v19)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <ellipse cx="183" cy="401" rx="15" ry="6" fill="#D9CDB3"/><ellipse cx="217" cy="401" rx="15" ry="6" fill="#D9CDB3"/>
+    <path d="M166 400 C160 360 168 322 176 302 L224 302 C232 322 240 360 234 400 Z" fill="#EADFC8"/>
+    <path d="M168 346 C156 352 150 362 152 372 M232 346 C244 352 250 362 248 372" fill="none" stroke="#EADFC8" stroke-width="12" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M110 304 C110 206 290 206 290 304 C250 320 150 320 110 304 Z" fill="#B6493C"/>
+    <path d="M132 306 C170 318 230 318 268 306" fill="none" stroke="#D9C3A5" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="268" r="11" fill="#F4ECDD"/><circle cx="196" cy="242" r="13" fill="#F4ECDD"/><circle cx="246" cy="266" r="10" fill="#F4ECDD"/><circle cx="222" cy="292" r="6" fill="#F4ECDD"/><circle cx="170" cy="294" r="5" fill="#F4ECDD"/>
+    <ellipse cx="186" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><ellipse cx="214" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><circle cx="187.2" cy="340.4" r="1.3" fill="#fff"/><circle cx="215.2" cy="340.4" r="1.3" fill="#fff"/><ellipse cx="176" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="224" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M193 356 Q200 362.3 207 356" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption class="label"><span>Mushroom Guy</span> <span class="muted">· now in Ohio</span></figcaption></figure>
+        <figure><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v20" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v20)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
+    <g transform="translate(130 330) scale(0.62)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(200 300) scale(0.9)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(272 340) scale(0.55)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></div><figcaption class="label"><span>Little Ghosts</span> <span class="muted">· now in Bangor</span></figcaption></figure>
+        <figure><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v21" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v21)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+    <rect x="88" y="88" width="224" height="294" fill="#5A4632"/>
+    <rect x="104" y="104" width="192" height="262" fill="#C9B7A0"/><path d="M150 366 C150 300 170 268 200 268 C230 268 250 300 250 366 Z" fill="#C9813E"/>
+      <path d="M156 236 L160 186 L184 214 Z M244 236 L240 186 L216 214 Z" fill="#C9813E"/>
+      <ellipse cx="200" cy="244" rx="48" ry="40" fill="#C9813E"/>
+      <path d="M170 226 l10 4 M168 240 l12 2 M230 226 l-10 4 M232 240 l-12 2" fill="none" stroke="#9A5F2A" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="183" cy="244" rx="7" ry="8" fill="#6E8B3D"/><ellipse cx="217" cy="244" rx="7" ry="8" fill="#6E8B3D"/>
+      <ellipse cx="183" cy="244" rx="2" ry="6" fill="#111"/><ellipse cx="217" cy="244" rx="2" ry="6" fill="#111"/>
+      <path d="M195 258 L205 258 L200 264 Z" fill="#D9837A"/></svg></div><figcaption class="label"><span>Barn Cat Portrait</span> <span class="muted">· now in Vermont</span></figcaption></figure>
+        <figure><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v22" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v22)"/><path d="M200 40 L200 150" fill="none" stroke="#9C8F7A" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="36" r="8" fill="none" stroke="#C9A646" stroke-width="3"/>
+    <path d="M176 182 C160 160 154 140 164 122 C166 142 176 158 190 172 Z M224 182 C240 160 246 140 236 122 C234 142 224 158 210 172 Z" fill="#D8C8A6"/>
+    <circle cx="200" cy="206" r="56" fill="#4A3A33"/>
+    <path d="M166 204 C166 178 234 178 234 204 C234 240 214 256 200 256 C186 256 166 240 166 204 Z" fill="#8E4B3F"/>
+    <circle cx="184" cy="204" r="6" fill="#E9D27A"/><circle cx="216" cy="204" r="6" fill="#E9D27A"/><circle cx="184" cy="204" r="2.4" fill="#1F1714"/><circle cx="216" cy="204" r="2.4" fill="#1F1714"/>
+    <path d="M195 236 C193 254 203 262 199 274 C209 264 209 250 205 236 Z" fill="#C2566A"/>
+    <circle cx="200" cy="296" r="11" fill="#C9A646"/><path d="M200 262 L200 286" fill="none" stroke="#C9A646" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption class="label"><span>Krampus Ornament</span> <span class="muted">· now in Portland</span></figcaption></figure>
+      </div>
+      <p class="fine" style="margin-top:var(--s4)">Post your piece and tag me on Instagram. With your OK, it might end up here.</p>
     </div>
   </div>
 </section>
@@ -919,6 +1117,7 @@
         <p class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Gathering III is open · 2 works available</p>
         <p class="h3" style="margin-top:var(--s4)">A letter when new work is ready.</p>
         <p style="margin-top:var(--s3)"><a class="link" href="#">Join the letter</a> <span class="muted">· only new work and gatherings</span></p>
+        <p class="label foot-social"><a class="link" href="#">Instagram ↗</a><a class="link" href="#">Facebook ↗</a></p>
       </div>
       <ul class="foot-links label">
         <li><a href="works.html">Works</a></li><li><a href="works.html">Clay</a></li><li><a href="works.html">Painting</a></li>
@@ -926,7 +1125,7 @@
       </ul>
       <ul class="foot-links label">
         <li><a href="#">Practice</a></li><li><a href="#">Contact</a></li><li><a href="#">Care &amp; keeping</a></li>
-        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Instagram ↗</a></li>
+        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Markets &amp; events</a></li>
       </ul>
     </div>
     <div class="colophon">
