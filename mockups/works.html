@@ -90,7 +90,6 @@
   img,svg{display:block}
   .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gutter)}
   .section{padding-block:var(--section)}
-  .section.tight{padding-block:var(--stack)}
   .label{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
   .muted{color:var(--text-muted)}
   .h1{font-family:var(--display);font-size:var(--fs-h1);font-weight:400;line-height:1.02}
@@ -138,9 +137,6 @@
 
   /* moon marks */
   .moon-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.45em}
-
-  /* gathering line */
-  .gline{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25em;padding-block:var(--s3);border-bottom:1px solid var(--rule)}
 
   /* plates & mats */
   .mat{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-raised)}
@@ -196,13 +192,10 @@
   .apoth dl{margin-top:var(--s4)}
   .apoth-foot{text-align:center;font-family:var(--display);font-style:italic;color:var(--text-muted);padding-top:var(--s3);border-top:1px solid var(--rule)}
 
-  /* ornament rule */
-  .orn-rule{display:flex;align-items:center;gap:var(--s3)}
-  .orn-rule::before,.orn-rule::after{content:"";flex:1;border-top:1px solid var(--rule)}
-  .orn-rule .illo{width:168px;flex:none}
-
   /* section heads */
-  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);margin-bottom:var(--s6)}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);padding-bottom:var(--s4);margin-bottom:var(--s6);border-bottom:1px solid var(--rule-strong)}
+  .sec-head .kicker{flex:0 0 100%;color:var(--text-muted)}
+  .sec-head+*{margin-top:0}
 
   /* works grid */
   .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s4)}
@@ -219,6 +212,7 @@
 
   /* works index rows */
   .index-list a{display:grid;grid-template-columns:48px 1fr;gap:var(--s2) var(--s4);align-items:center;padding-block:var(--s3);border-top:1px solid var(--rule);text-decoration:none}
+  .index-list a:first-child{border-top:0;padding-top:0}
   .index-list .thumb{width:48px;aspect-ratio:1;overflow:hidden}
   .index-list .thumb .ph{width:100%;height:100%}
   .index-list .lmain{display:grid;gap:2px}
@@ -226,8 +220,7 @@
   @media (min-width:48em){.index-list a{grid-template-columns:64px 5rem 1fr 1fr 4rem 13rem}.index-list .thumb{width:64px}.index-list .lmain{display:contents}}
 
   /* year heading */
-  .year{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:var(--s3);border-bottom:1px solid var(--rule);margin:var(--stack) 0 var(--s5)}
-  .year .yr{font-family:var(--display);font-size:var(--fs-h2);line-height:1}
+  .year{margin-top:var(--stack)}
 
   /* filters */
   .filters{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);padding-block:var(--s4);border-block:1px solid var(--rule);margin-top:var(--s6)}
@@ -283,10 +276,10 @@
   .ig-grid .mat{aspect-ratio:1}
   .events li{display:grid;grid-template-columns:6.5rem 1fr;gap:2px var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}
   .events li>:nth-child(n+3){grid-column:2}
+  .events li:first-child{border-top:0;padding-top:0}
   .events .ev-date{padding-top:.35em}
   .events .ev-name{font-size:var(--fs-h3);line-height:1.2}
-  .events{margin-top:var(--s5)}
-  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3);margin-top:var(--s5)}
+  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3)}
   .homes .mat{aspect-ratio:1}
   .homes figcaption{margin-top:var(--s2)}
   .share-row,.foot-social{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
@@ -296,7 +289,7 @@
   @media (min-width:64em){.notes .watch{order:3}}
 
   /* work page */
-  .work-layout{display:grid;gap:var(--stack);padding-top:var(--s5)}
+  .work-layout{display:grid;gap:var(--stack)}
   @media (min-width:64em){.work-layout{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}.work-layout .plates{grid-column:1/span 7}.work-layout .aside{grid-column:9/span 4;position:sticky;top:var(--s5)}}
   .plates>figure+figure{margin-top:var(--s6)}
   .plate-index{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--s4)}
@@ -355,20 +348,20 @@
   .sky .buybar{background:var(--paper);box-shadow:0 -1px 0 var(--fog)}
   .sky .head-wrap,.sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
   .sky .site-head{border-bottom-color:rgba(22,19,26,.14)}
-  /* panels */
-  .sky .panel{width:min(100% - 2*var(--gutter), 1440px);margin-inline:auto}
-  @media (max-width:47.99em){.sky .panel{width:calc(100% - 1.5rem)}}
-  .sky main>.panel+.panel{margin-top:var(--s5)}
 
-  /* clouds */
-  .cloud-dock{position:sticky;bottom:0;height:0;z-index:0;pointer-events:none}
-  .cl{position:absolute;bottom:-4px}
-  .cl.left{left:-30px;width:140px}
-  .cl.right{right:-26px;width:116px;bottom:2px}
-  @media (min-width:48em){.cl.left{left:-30px;width:170px;bottom:-30px}.cl.right{right:-24px;width:140px;bottom:-18px}}
-  @media (min-width:64em){.cl.left{left:-24px;width:230px;bottom:-38px}.cl.right{right:-20px;width:190px;bottom:-22px}}
-  /* clear the mobile purchase bar */
-  @media (max-width:63.99em){.has-buybar .cloud-dock{bottom:72px}}
+  /* clouds: they rest at the end of main, above the horizon. While that spot is below the
+     screen, a script pins them to the bottom edge (position:fixed), in front of the page. */
+  .sky main{position:relative;padding-bottom:clamp(40px, 6vw, 90px)}
+  .cloud-dock{position:absolute;left:0;right:0;bottom:0;height:0;z-index:3;pointer-events:none}
+  .clouds{position:absolute;left:0;right:0;bottom:0;height:0}
+  .clouds.is-pinned{position:fixed;bottom:var(--cloud-lift)}
+  body{--cloud-lift:0px}
+  @media (max-width:63.99em){.has-buybar{--cloud-lift:72px}}
+  .cl{position:absolute}
+  .cl.left{left:-28px;width:104px;bottom:-8px}
+  .cl.right{right:-22px;width:88px;bottom:-8px}
+  @media (min-width:48em){.cl.left{left:-30px;width:132px;bottom:-12px}.cl.right{right:-24px;width:110px;bottom:-8px}}
+  @media (min-width:64em){.cl.left{left:-30px;width:170px;bottom:-16px}.cl.right{right:-24px;width:140px;bottom:-10px}}
   .illo .cl-fill{fill:#FFFDF9}
   .illo .cl-shade{fill:#E6DDF0}
   .illo .cl-line{fill:none;stroke:#A99CC0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -526,7 +519,8 @@
     <p class="years-jump label muted"><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a></p>
 
     <div data-view="plates">
-      <div class="year" id="y2026"><span class="yr">2026</span><span class="label muted">6 works</span></div>
+      <div class="year" id="y2026">
+    <header class="sec-head"><h2 class="h2">2026</h2><p class="label muted">6 works</p></header></div>
       <ul class="works-grid view-plates">
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -707,7 +701,8 @@
       <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
       <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></span><span class="lmain"><span class="label">No. 036</span><span class="ltitle">Little Ghosts, Set of 3</span><span class="label muted">Clay · Glow-in-the-dark polymer clay</span><span class="label muted">2026</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available</span></span></a>
       </div>
-      <div class="year" id="y2025"><span class="yr">2025</span><span class="label muted">6 works</span></div>
+      <div class="year" id="y2025">
+    <header class="sec-head"><h2 class="h2">2025</h2><p class="label muted">6 works</p></header></div>
       <ul class="works-grid view-plates">
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -866,7 +861,8 @@
     <ellipse cx="189" cy="242" rx="8" ry="10" fill="#D9443C"/><ellipse cx="211" cy="242" rx="8" ry="10" fill="#D9443C"/>
     <circle cx="191" cy="239" r="2.4" fill="#FFD0C2"/><circle cx="213" cy="239" r="2.4" fill="#FFD0C2"/></svg></span><span class="lmain"><span class="label">No. 030</span><span class="ltitle">Mothman Figure</span><span class="label muted">Clay · Polymer clay, acrylic paint</span><span class="label muted">2025</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Studio collection</span></span></a>
       </div>
-      <div class="year" id="y2024"><span class="yr">2024</span><span class="label muted">2 works</span></div>
+      <div class="year" id="y2024">
+    <header class="sec-head"><h2 class="h2">2024</h2><p class="label muted">2 works</p></header></div>
       <ul class="works-grid view-plates">
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -918,9 +914,12 @@
            <path d="M130 300 L139 330 L121 330 Z" fill="#2A2C22"/><path d="M190 300 L199 330 L181 330 Z" fill="#2A2C22"/><path d="M214 300 L223 330 L205 330 Z" fill="#2A2C22"/><path d="M280 300 L289 330 L271 330 Z" fill="#2A2C22"/></svg></span><span class="lmain"><span class="label">No. 028</span><span class="ltitle">Mushroom Forest Painting</span><span class="label muted">Painting · Acrylic on canvas board, 9 × 12 in</span><span class="label muted">2024</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected · Feb 2025</span></span></a>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="band" style="margin-top:var(--section)">
-      <div class="band-illo" style="max-width:11rem"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+<section data-room="lavender" class="section">
+  <div class="wrap band">
+    <div class="band-illo" style="max-width:11rem"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
   <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
   <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
   <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
@@ -936,14 +935,13 @@
   <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
   <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
 </svg></div>
-      <div class="band-text">
-        <p class="h3">That’s everything so far.</p>
-        <p class="muted">New work arrives a few times a year. <a class="link" href="#">Get a letter when it does.</a></p>
-      </div>
+    <div class="band-text">
+      <p class="h3">That’s everything so far.</p>
+      <p class="muted">New work arrives a few times a year. <a class="link" href="#">Get a letter when it does.</a></p>
     </div>
   </div>
 </section>
-<div class="cloud-dock" aria-hidden="true"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+<div class="cloud-dock" aria-hidden="true"><div class="clouds"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
@@ -953,7 +951,7 @@
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/>
-</svg></div></div>
+</svg></div></div></div>
 </main></div><div class="horizon" aria-hidden="true"><svg class="illo illo-horizon" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs><linearGradient id="hz-sky" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#D3C7DF" stop-opacity="0"/><stop offset=".42" stop-color="#B1A4CA" stop-opacity=".9"/><stop offset=".72" stop-color="#7A6C99"/>
@@ -1036,6 +1034,21 @@
   </div>
 </footer>
 <script>
+  const dock = document.querySelector('.cloud-dock');
+  if (dock && 'IntersectionObserver' in window) {
+    const clouds = dock.firstElementChild;
+    let io, lift;
+    const watch = () => {
+      const l = parseFloat(getComputedStyle(document.body).getPropertyValue('--cloud-lift')) || 0;
+      if (io && l === lift) return;
+      if (io) io.disconnect();
+      lift = l;
+      io = new IntersectionObserver(([e]) => clouds.classList.toggle('is-pinned', !e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: '0px 0px -' + lift + 'px 0px' });
+      io.observe(dock);
+    };
+    watch();
+    addEventListener('resize', watch);
+  }
   const d = document.querySelector('dialog.sheet');
   document.querySelectorAll('[data-open-menu]').forEach(b => b.addEventListener('click', () => d.showModal()));
   d.querySelector('[data-close]').addEventListener('click', () => d.close());

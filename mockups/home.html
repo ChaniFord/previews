@@ -90,7 +90,6 @@
   img,svg{display:block}
   .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gutter)}
   .section{padding-block:var(--section)}
-  .section.tight{padding-block:var(--stack)}
   .label{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
   .muted{color:var(--text-muted)}
   .h1{font-family:var(--display);font-size:var(--fs-h1);font-weight:400;line-height:1.02}
@@ -138,9 +137,6 @@
 
   /* moon marks */
   .moon-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.45em}
-
-  /* gathering line */
-  .gline{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25em;padding-block:var(--s3);border-bottom:1px solid var(--rule)}
 
   /* plates & mats */
   .mat{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-raised)}
@@ -196,13 +192,10 @@
   .apoth dl{margin-top:var(--s4)}
   .apoth-foot{text-align:center;font-family:var(--display);font-style:italic;color:var(--text-muted);padding-top:var(--s3);border-top:1px solid var(--rule)}
 
-  /* ornament rule */
-  .orn-rule{display:flex;align-items:center;gap:var(--s3)}
-  .orn-rule::before,.orn-rule::after{content:"";flex:1;border-top:1px solid var(--rule)}
-  .orn-rule .illo{width:168px;flex:none}
-
   /* section heads */
-  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);margin-bottom:var(--s6)}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);padding-bottom:var(--s4);margin-bottom:var(--s6);border-bottom:1px solid var(--rule-strong)}
+  .sec-head .kicker{flex:0 0 100%;color:var(--text-muted)}
+  .sec-head+*{margin-top:0}
 
   /* works grid */
   .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s4)}
@@ -219,6 +212,7 @@
 
   /* works index rows */
   .index-list a{display:grid;grid-template-columns:48px 1fr;gap:var(--s2) var(--s4);align-items:center;padding-block:var(--s3);border-top:1px solid var(--rule);text-decoration:none}
+  .index-list a:first-child{border-top:0;padding-top:0}
   .index-list .thumb{width:48px;aspect-ratio:1;overflow:hidden}
   .index-list .thumb .ph{width:100%;height:100%}
   .index-list .lmain{display:grid;gap:2px}
@@ -226,8 +220,7 @@
   @media (min-width:48em){.index-list a{grid-template-columns:64px 5rem 1fr 1fr 4rem 13rem}.index-list .thumb{width:64px}.index-list .lmain{display:contents}}
 
   /* year heading */
-  .year{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:var(--s3);border-bottom:1px solid var(--rule);margin:var(--stack) 0 var(--s5)}
-  .year .yr{font-family:var(--display);font-size:var(--fs-h2);line-height:1}
+  .year{margin-top:var(--stack)}
 
   /* filters */
   .filters{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);padding-block:var(--s4);border-block:1px solid var(--rule);margin-top:var(--s6)}
@@ -283,10 +276,10 @@
   .ig-grid .mat{aspect-ratio:1}
   .events li{display:grid;grid-template-columns:6.5rem 1fr;gap:2px var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}
   .events li>:nth-child(n+3){grid-column:2}
+  .events li:first-child{border-top:0;padding-top:0}
   .events .ev-date{padding-top:.35em}
   .events .ev-name{font-size:var(--fs-h3);line-height:1.2}
-  .events{margin-top:var(--s5)}
-  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3);margin-top:var(--s5)}
+  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3)}
   .homes .mat{aspect-ratio:1}
   .homes figcaption{margin-top:var(--s2)}
   .share-row,.foot-social{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
@@ -296,7 +289,7 @@
   @media (min-width:64em){.notes .watch{order:3}}
 
   /* work page */
-  .work-layout{display:grid;gap:var(--stack);padding-top:var(--s5)}
+  .work-layout{display:grid;gap:var(--stack)}
   @media (min-width:64em){.work-layout{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}.work-layout .plates{grid-column:1/span 7}.work-layout .aside{grid-column:9/span 4;position:sticky;top:var(--s5)}}
   .plates>figure+figure{margin-top:var(--s6)}
   .plate-index{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--s4)}
@@ -355,20 +348,20 @@
   .sky .buybar{background:var(--paper);box-shadow:0 -1px 0 var(--fog)}
   .sky .head-wrap,.sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
   .sky .site-head{border-bottom-color:rgba(22,19,26,.14)}
-  /* panels */
-  .sky .panel{width:min(100% - 2*var(--gutter), 1440px);margin-inline:auto}
-  @media (max-width:47.99em){.sky .panel{width:calc(100% - 1.5rem)}}
-  .sky main>.panel+.panel{margin-top:var(--s5)}
 
-  /* clouds */
-  .cloud-dock{position:sticky;bottom:0;height:0;z-index:0;pointer-events:none}
-  .cl{position:absolute;bottom:-4px}
-  .cl.left{left:-30px;width:140px}
-  .cl.right{right:-26px;width:116px;bottom:2px}
-  @media (min-width:48em){.cl.left{left:-30px;width:170px;bottom:-30px}.cl.right{right:-24px;width:140px;bottom:-18px}}
-  @media (min-width:64em){.cl.left{left:-24px;width:230px;bottom:-38px}.cl.right{right:-20px;width:190px;bottom:-22px}}
-  /* clear the mobile purchase bar */
-  @media (max-width:63.99em){.has-buybar .cloud-dock{bottom:72px}}
+  /* clouds: they rest at the end of main, above the horizon. While that spot is below the
+     screen, a script pins them to the bottom edge (position:fixed), in front of the page. */
+  .sky main{position:relative;padding-bottom:clamp(40px, 6vw, 90px)}
+  .cloud-dock{position:absolute;left:0;right:0;bottom:0;height:0;z-index:3;pointer-events:none}
+  .clouds{position:absolute;left:0;right:0;bottom:0;height:0}
+  .clouds.is-pinned{position:fixed;bottom:var(--cloud-lift)}
+  body{--cloud-lift:0px}
+  @media (max-width:63.99em){.has-buybar{--cloud-lift:72px}}
+  .cl{position:absolute}
+  .cl.left{left:-28px;width:104px;bottom:-8px}
+  .cl.right{right:-22px;width:88px;bottom:-8px}
+  @media (min-width:48em){.cl.left{left:-30px;width:132px;bottom:-12px}.cl.right{right:-24px;width:110px;bottom:-8px}}
+  @media (min-width:64em){.cl.left{left:-30px;width:170px;bottom:-16px}.cl.right{right:-24px;width:140px;bottom:-10px}}
   .illo .cl-fill{fill:#FFFDF9}
   .illo .cl-shade{fill:#E6DDF0}
   .illo .cl-line{fill:none;stroke:#A99CC0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -514,7 +507,7 @@
 
 <section data-room="paper" class="section" style="padding-top:var(--stack)">
   <div class="wrap">
-    <div class="gline label"><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="c" d="M7.66 1.51 A6.5 6.5 0 1 0 14.17 10.03 A5.4 5.4 0 0 1 7.66 1.51 Z"/></svg>Gathering III</span><span class="muted">Opened 4 Dec 2026</span><span class="muted">Two works</span></div>
+    <header class="sec-head"><p class="label kicker"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="c" d="M7.66 1.51 A6.5 6.5 0 1 0 14.17 10.03 A5.4 5.4 0 0 1 7.66 1.51 Z"/></svg>Open now</p><h2 class="h2">Gathering III</h2><p class="label muted">Opened 4 Dec 2026 · Two works</p></header>
     <div class="spread">
       <div class="plate-col">
         <div class="peek-wrap">
@@ -583,7 +576,7 @@
       <div class="text-col">
         <div>
           <p class="numeral">I.</p>
-          <h2 class="h1">Krampus Figure</h2>
+          <h3 class="h1">Krampus Figure</h3>
           <div class="meta label"><span>No. 041</span><span class="muted">Clay · One of one</span></div>
         </div>
         <p class="lede">Seven inches of fur, horns and bad intentions, sculpted over a wire armature and painted by hand. He comes with his own bundle of birch switches.</p>
@@ -630,7 +623,7 @@
   </div>
 </section>
 
-<section data-room="night" class="section panel">
+<section data-room="night" class="section">
   <div class="wrap">
     <div class="spread mirror" style="margin-top:0">
       <div class="plate-col">
@@ -649,7 +642,7 @@
       <div class="text-col">
         <div>
           <p class="numeral">II.</p>
-          <h2 class="h1">Haunted Barn at Night</h2>
+          <h3 class="h1">Haunted Barn at Night</h3>
           <div class="meta label"><span>No. 040</span><span class="muted">Painting · One of one</span></div>
         </div>
         <p class="lede">The old barn down the road on a foggy October night, plus a resident who doesn’t pay rent. Painted on stretched canvas, wired and ready to hang.</p>
@@ -698,7 +691,8 @@
 
 <section data-room="paper" class="section">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2">Recent work</h2><a class="label link" href="works.html">All 14 works →</a></div>
+    
+    <header class="sec-head"><p class="label kicker">Latest</p><h2 class="h2">Recent work</h2><a class="label link" href="works.html">All 14 works →</a></header>
     <ul class="works-grid three">
         <li class="work-card"><a href="work.html">
           <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -801,20 +795,12 @@
   </div>
 </section>
 
-<section data-room="paper" class="section" style="padding-top:0">
+<section data-room="moth" class="section">
   <div class="wrap">
-    <div class="orn-rule"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
-  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
-  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
-  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
-  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
-  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
-  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
-</svg></div>
-    <div class="collection" style="margin-top:var(--stack)">
+    <header class="sec-head"><p class="label kicker">Browse</p><h2 class="h2">The collection</h2></header>
+    <div class="collection">
       <div class="c-list">
-        <p class="label muted">The collection</p>
-        <ul class="contents" style="margin-top:var(--s4)">
+        <ul class="contents">
           <li><a href="works.html"><span class="name">Clay</span><span class="leader"></span><span class="label">9 works →</span></a></li>
           <li><a href="works.html"><span class="name">Painting</span><span class="leader"></span><span class="label">3 works →</span></a></li>
           <li><a href="works.html"><span class="name">Textile</span><span class="leader"></span><span class="label">2 works →</span></a></li>
@@ -839,7 +825,7 @@
   </div>
 </section>
 
-<section data-room="moth" class="section panel">
+<section data-room="night" class="section">
   <div class="wrap band">
     <div class="band-illo"><svg class="illo illo-bunny" viewBox="0 0 150 160" aria-hidden="true" focusable="false">
   <path class="k" d="M14 150 C50 147 104 147 140 150 M24 150 L22 143 M27 150 L28 142 M31 150 L33 144 M118 150 L117 144 M121 150 L122 142"/>
@@ -870,45 +856,10 @@
   </div>
 </section>
 
-<section data-room="lavender" class="section panel">
-  <div class="wrap band">
-    <div class="band-illo"><svg class="illo illo-witch" viewBox="0 0 150 170" aria-hidden="true" focusable="false">
-  <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
-  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
-  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
-  <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
-  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
-  <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
-  <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
-  <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
-  <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
-  <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
-  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
-  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
-  <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
-  <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
-  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
-  <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
-  <path class="k" d="M52 112 L72 127 L92 112"/>
-  <circle class="a" cx="72" cy="127" r="4.2"/>
-  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
-  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
-</svg></div>
-    <div class="band-text">
-      <h2 class="h2">A letter when new work is ready.</h2>
-      <p class="measure">Only new work and the next gathering, a few times a year. Unsubscribe any time.</p>
-      <form class="news-form" onsubmit="return false">
-        <div class="field"><label class="label" for="em">Email address</label><input id="em" type="email" autocomplete="email" inputmode="email"></div>
-        <button class="btn" type="submit"><span>Join</span><span class="arrow" aria-hidden="true">→</span></button>
-      </form>
-      <p class="fine">We only use your email for the letter. <a class="link" href="#">Privacy</a></p>
-    </div>
-  </div>
-</section>
-
 <section data-room="paper" class="section">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2">Follow along</h2><p class="label sec-links"><a class="link" href="#">Instagram ↗</a><a class="link" href="#">Facebook ↗</a></p></div>
+    
+    <header class="sec-head"><p class="label kicker">Works in progress</p><h2 class="h2">Follow along</h2><p class="label sec-links"><a class="link" href="#">Instagram ↗</a><a class="link" href="#">Facebook ↗</a></p></header>
     <div class="social">
       <a class="reel" href="#" aria-label="Reel on Instagram: Krampus, start to finish">
         <div class="reel-frame"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -999,10 +950,46 @@
   </div>
 </section>
 
-<section data-room="paper" class="section" style="padding-top:0">
+<section data-room="lavender" class="section">
+  <div class="wrap band">
+    <div class="band-illo"><svg class="illo illo-witch" viewBox="0 0 150 170" aria-hidden="true" focusable="false">
+  <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
+  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
+  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
+  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
+  <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
+  <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
+  <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
+  <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
+  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
+  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
+  <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
+  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
+  <path class="k" d="M52 112 L72 127 L92 112"/>
+  <circle class="a" cx="72" cy="127" r="4.2"/>
+  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+</svg></div>
+    <div class="band-text">
+      <h2 class="h2">A letter when new work is ready.</h2>
+      <p class="measure">Only new work and the next gathering, a few times a year. Unsubscribe any time.</p>
+      <form class="news-form" onsubmit="return false">
+        <div class="field"><label class="label" for="em">Email address</label><input id="em" type="email" autocomplete="email" inputmode="email"></div>
+        <button class="btn" type="submit"><span>Join</span><span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+      <p class="fine">We only use your email for the letter. <a class="link" href="#">Privacy</a></p>
+    </div>
+  </div>
+</section>
+
+<section data-room="paper" class="section">
   <div class="wrap two-col">
     <div>
-      <h2 class="h2">Find me at a market</h2>
+    <header class="sec-head"><p class="label kicker">Upcoming</p><h2 class="h2">Find me at a market</h2></header>
       <ul class="events">
         <li><span class="label ev-date">Sat 12 Dec</span><span class="ev-name">Holiday craft fair</span><span class="label muted">Skowhegan, ME · 9–3</span><a class="label link" href="#">Facebook event ↗</a></li>
         <li><span class="label ev-date">Sun 20 Dec</span><span class="ev-name">Winter market</span><span class="label muted">Farmington, ME · 10–2</span><a class="label link" href="#">Facebook event ↗</a></li>
@@ -1011,7 +998,7 @@
       <p class="fine" style="margin-top:var(--s4)">Market dates go up on Facebook first. <a class="link" href="#">Follow the page ↗</a></p>
     </div>
     <div>
-      <h2 class="h2">In their new homes</h2>
+    <header class="sec-head"><p class="label kicker">From buyers</p><h2 class="h2">In their new homes</h2></header>
       <div class="homes">
         <figure><div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v19" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
@@ -1064,7 +1051,7 @@
     </div>
   </div>
 </section>
-<div class="cloud-dock" aria-hidden="true"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+<div class="cloud-dock" aria-hidden="true"><div class="clouds"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
@@ -1074,7 +1061,7 @@
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/>
-</svg></div></div>
+</svg></div></div></div>
 </main></div><div class="horizon" aria-hidden="true"><svg class="illo illo-horizon" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs><linearGradient id="hz-sky" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#D3C7DF" stop-opacity="0"/><stop offset=".42" stop-color="#B1A4CA" stop-opacity=".9"/><stop offset=".72" stop-color="#7A6C99"/>
@@ -1157,6 +1144,21 @@
   </div>
 </footer>
 <script>
+  const dock = document.querySelector('.cloud-dock');
+  if (dock && 'IntersectionObserver' in window) {
+    const clouds = dock.firstElementChild;
+    let io, lift;
+    const watch = () => {
+      const l = parseFloat(getComputedStyle(document.body).getPropertyValue('--cloud-lift')) || 0;
+      if (io && l === lift) return;
+      if (io) io.disconnect();
+      lift = l;
+      io = new IntersectionObserver(([e]) => clouds.classList.toggle('is-pinned', !e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: '0px 0px -' + lift + 'px 0px' });
+      io.observe(dock);
+    };
+    watch();
+    addEventListener('resize', watch);
+  }
   const d = document.querySelector('dialog.sheet');
   document.querySelectorAll('[data-open-menu]').forEach(b => b.addEventListener('click', () => d.showModal()));
   d.querySelector('[data-close]').addEventListener('click', () => d.close());
