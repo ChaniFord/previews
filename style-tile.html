@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style tile v0.4 — chaniford.com (planning preview)</title>
+<!-- Preview only: fonts load from Google here; the theme self-hosts them. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+<style>
+  /* primitives */
+  :root{
+    --paper:#F6F5F1; --vellum:#ECEAE3; --fog:#D9D6D9; --ash:#9C97A1; --slate:#56515C;
+    --charcoal:#2D2A31; --ink:#16131A; --black:#0D0B10;
+    --nightshade:#1A1520; --dusk:#292130; --bruise:#3D3347; --smoke:#ABA2B6;
+    --heather:#4B3F5F; --thistle:#7E7096; --lavender:#B7AACB; --lavender-mist:#EAE5F0;
+    --moth:#EFE5E6; --rose:#D9B3BF; --beeswax:#DDB866;
+    --moss:#2E4A36; --fern:#557560; --lichen:#A9BBA8; --sage-mist:#DFE5DB;
+
+    --display:'IM Fell English', 'Newsreader', Georgia, serif;
+    --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+    --mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --fs-display:clamp(4rem, 2.3333rem + 7.4074vw, 9rem);
+    --fs-h1:clamp(2.5rem, 1.8333rem + 2.963vw, 4.5rem);
+    --fs-h2:clamp(1.75rem, 1.4167rem + 1.4815vw, 2.75rem);
+    --fs-h3:clamp(1.375rem, 1.25rem + 0.5556vw, 1.75rem);
+    --fs-lede:clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);
+    --fs-body:clamp(1.0625rem, 1.0208rem + 0.1852vw, 1.1875rem);
+    --fs-caption:clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem);
+    --fs-label:clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);
+
+    --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem;
+    --gutter:clamp(1.25rem, 0.8333rem + 1.8519vw, 2.5rem);
+    --section:clamp(4rem, 2.3333rem + 7.4074vw, 9rem);
+    --stack:clamp(2rem, 1.3333rem + 2.963vw, 4rem);
+
+    --dur-quick:160ms; --ease-settle:cubic-bezier(.2,.7,.1,1);
+  }
+  /* rooms */
+  :root,[data-room="paper"]{--bg:var(--paper);--bg-raised:var(--vellum);--text:var(--ink);--text-muted:var(--slate);--rule:var(--fog);--rule-strong:var(--ink);--accent:var(--heather);--action-bg:var(--nightshade);--action-text:var(--paper);--focus:var(--heather);--select-bg:var(--lavender-mist);--select-text:var(--ink)}
+  [data-room="night"]{--bg:var(--nightshade);--bg-raised:var(--dusk);--text:var(--paper);--text-muted:var(--smoke);--rule:var(--bruise);--rule-strong:var(--smoke);--accent:var(--lavender);--action-bg:var(--paper);--action-text:var(--nightshade);--focus:var(--lavender);--select-bg:var(--lavender);--select-text:var(--nightshade)}
+  [data-room="lavender"]{--bg:var(--lavender-mist);--bg-raised:var(--paper);--text:var(--ink);--text-muted:var(--slate);--rule:#D6CFE0;--rule-strong:var(--ink);--accent:var(--heather);--action-bg:var(--nightshade);--action-text:var(--paper);--focus:var(--heather)}
+  [data-room="moth"]{--bg:var(--moth);--bg-raised:var(--paper);--text:var(--ink);--text-muted:var(--slate);--rule:#DDCDD1;--rule-strong:var(--ink);--accent:var(--heather);--action-bg:var(--nightshade);--action-text:var(--paper);--focus:var(--heather)}
+  [data-room="sage"]{--bg:var(--sage-mist);--bg-raised:var(--paper);--text:var(--ink);--text-muted:var(--slate);--rule:#C9D2C4;--rule-strong:var(--ink);--accent:var(--moss);--action-bg:var(--moss);--action-text:var(--paper);--focus:var(--heather)}
+  [data-room="inspection"]{--bg:var(--black);--text:var(--paper);--text-muted:var(--ash);--rule:#2A2730;--accent:var(--lavender);--focus:var(--lavender)}
+
+  /* illustration colours per room */
+  :root,[data-room="paper"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#CDC3DD;--illo-b:#BACBB6;--illo-c:#DDB866;--illo-r:#EBC9D2;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
+  [data-room="night"]{--illo-ink:#E9E4EC;--illo-w:#292130;--illo-a:#7E7096;--illo-b:#3B4A40;--illo-c:#DDB866;--illo-r:#7C4F63;--illo-hat:#4B3F5F;--illo-hi:#1A1520;--illo-eye:#DDB866}
+  [data-room="lavender"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#B7AACB;--illo-b:#BACBB6;--illo-c:#DDB866;--illo-r:#EBC9D2;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
+  [data-room="moth"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#CDC3DD;--illo-b:#BACBB6;--illo-c:#DDB866;--illo-r:#E3B7C4;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
+  [data-room="sage"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#CDC3DD;--illo-b:#A9BBA8;--illo-c:#DDB866;--illo-r:#EBC9D2;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
+  .illo{display:block;width:100%;height:auto;overflow:visible}
+  .illo *{vector-effect:non-scaling-stroke}
+  .illo .k{fill:none;stroke:var(--illo-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .illo .w,.illo .a,.illo .b,.illo .c,.illo .h{stroke:var(--illo-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .illo .w{fill:var(--illo-w)} .illo .a{fill:var(--illo-a)} .illo .b{fill:var(--illo-b)} .illo .c{fill:var(--illo-c)} .illo .h{fill:var(--illo-hat)}
+  .illo .i{fill:var(--illo-eye)} .illo .hi{fill:var(--illo-hi)} .illo .nm{fill:var(--illo-ink)}
+  .illo .af{fill:var(--illo-a)} .illo .bf{fill:var(--illo-b)} .illo .cf{fill:var(--illo-c)} .illo .wf{fill:var(--illo-w)} .illo .rf{fill:var(--illo-r)}
+  .illo .glow{fill:var(--illo-c);opacity:.22}
+  .illo .web{stroke-width:.8;opacity:.5}
+
+  /* animation, motion-safe only */
+  @media (prefers-reduced-motion: no-preference){
+    .illo .blink{transform-box:fill-box;transform-origin:center;animation:illo-blink 7s infinite}
+    .illo-jar .blink{animation-delay:.8s} .illo-witch .blink{animation-delay:2.6s} .illo-bunny .blink{animation-delay:4.1s}
+    .illo-hen .blink{animation-delay:5.3s} .illo-peek .blink{animation-delay:3.4s}
+    .illo .tw{transform-box:fill-box;transform-origin:center;animation:illo-twinkle 3.6s ease-in-out infinite alternate}
+    .illo .tw:nth-of-type(2n){animation-delay:-1.2s} .illo .tw:nth-of-type(3n){animation-delay:-2.4s}
+    .illo .zz1,.illo .zz2{animation:illo-z 3.2s ease-in-out infinite} .illo .zz2{animation-delay:-1.6s}
+    .illo .flame{transform-box:fill-box;transform-origin:50% 100%;animation:illo-flame 1.6s ease-in-out infinite alternate}
+    .illo .glow{animation:illo-glow 1.6s ease-in-out infinite alternate}
+    .illo .tail{transform-box:fill-box;transform-origin:50% 0;animation:illo-tail 4.5s ease-in-out infinite alternate}
+    .illo .sp-thread{transform-box:fill-box;transform-origin:50% 0;animation:sp-thread 3.4s ease-in-out infinite alternate}
+    .illo .sp-body{animation:sp-body 3.4s ease-in-out infinite alternate}
+  }
+  @keyframes illo-blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+  @keyframes illo-twinkle{from{opacity:1;transform:scale(1)}to{opacity:.5;transform:scale(.78)}}
+  @keyframes illo-z{0%{opacity:0;transform:translate(0,3px)}30%{opacity:1}100%{opacity:0;transform:translate(3px,-6px)}}
+  @keyframes illo-flame{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.94,1.07) skewX(2deg)}}
+  @keyframes illo-glow{from{opacity:.16}to{opacity:.28}}
+  @keyframes sp-thread{from{transform:scaleY(1)}to{transform:scaleY(1.2)}}
+  @keyframes sp-body{from{transform:translateY(0)}to{transform:translateY(4.2px)}}
+  @keyframes illo-tail{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--serif);font-size:var(--fs-body);line-height:1.55;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums;background:var(--bg);color:var(--text)}
+  [data-room]{background:var(--bg);color:var(--text)}
+  ::selection{background:var(--select-bg);color:var(--select-text)}
+  h1,h2,h3,p,figure{margin:0}
+  .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gutter)}
+  .section{padding-block:var(--section)}
+  .stack>*+*{margin-top:var(--s4)}
+
+  .label{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+  .muted{color:var(--text-muted)}
+  .rule{border:0;border-top:1px solid var(--rule);margin:0}
+  .h1{font-family:var(--display);font-size:var(--fs-h1);font-weight:400;line-height:1.02;letter-spacing:-.005em}
+  .h2{font-family:var(--display);font-size:var(--fs-h2);font-weight:400;line-height:1.1}
+  .h3{font-size:var(--fs-h3);font-weight:400;line-height:1.25}
+  .fell-i{font-family:var(--display);font-style:italic}
+  .lede{font-size:var(--fs-lede);font-weight:350;line-height:1.4}
+  .caption{font-size:var(--fs-caption);font-style:italic;line-height:1.45;color:var(--text-muted)}
+  .caption .label{font-style:normal;margin-right:.5em;color:var(--text)}
+  .measure{max-width:65ch}
+
+  a.link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--rule-strong);transition:text-decoration-color var(--dur-quick)}
+  a.link:hover{text-decoration-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+  .banner{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between;padding-block:var(--s3);border-bottom:1px solid var(--rule)}
+
+  /* header */
+  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding-block:var(--s4);border-bottom:1px solid var(--rule)}
+  .wordmark{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-family:var(--display);font-style:italic;font-size:clamp(1.65rem, 1.25rem + 1.6vw, 2.5rem);line-height:1}
+  .wordmark .mark{display:block;width:clamp(40px, 32px + 1.6vw, 52px)}
+  .nav{display:none;gap:1.75rem}
+  .nav a{color:inherit;text-decoration:none}
+  .menu-word{display:inline}
+  @media (min-width:64em){.nav{display:flex}.menu-word{display:none}}
+
+  .gline{padding-block:var(--s3);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25em}
+  .moon-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.45em}
+
+  .spread{display:grid;gap:var(--stack);margin-top:var(--stack)}
+  @media (min-width:64em){
+    .spread{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+    .spread .plate-col{grid-column:1 / span 7}
+    .spread .text-col{grid-column:9 / span 4}
+    .spread.mirror .plate-col{grid-column:6 / span 7;grid-row:1}
+    .spread.mirror .text-col{grid-column:1 / span 4;grid-row:1}
+  }
+  .plate{aspect-ratio:4/5;background:var(--bg-raised);border:1px solid var(--rule);display:grid;place-items:center;text-align:center;color:var(--text-muted)}
+  .plate-wrap{position:relative}
+  .peek{position:absolute;right:12%;top:0;width:clamp(60px, 48px + 2vw, 84px);transform:translateY(calc(-100% + 5px))}
+  .first-plate{margin-top:clamp(2.5rem, 2rem + 2vw, 3.75rem)}
+  .plate-caption{margin-top:var(--s3)}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s5)}
+  .details .plate{aspect-ratio:1}
+
+  .numeral{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;color:var(--text-muted)}
+  .meta{display:flex;flex-wrap:wrap;gap:0 1em;margin-top:var(--s3)}
+  .text-col>*+*{margin-top:var(--s5)}
+
+  .btn{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:48px;width:100%;padding:0 var(--s5);background:var(--action-bg);color:var(--action-text);border:0;border-radius:0;font-family:var(--mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .btn .arrow{display:inline-block;transition:transform var(--dur-quick) var(--ease-settle)}
+  .btn:hover .arrow{transform:translateX(3px)}
+  .btn[aria-disabled="true"]{background:transparent;color:var(--text);border:1px solid var(--rule-strong);cursor:default}
+  .btn.is-focus{outline:2px solid var(--focus);outline-offset:3px}
+
+  /* specimen label */
+  .specimen{border:1px solid var(--rule-strong);padding:3px;background:var(--bg-raised);container-type:inline-size}
+  .specimen-inner{border:1px solid var(--rule-strong);padding:var(--s4) var(--s4) var(--s2)}
+  .specimen-head{display:flex;justify-content:space-between;gap:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule-strong)}
+  dl{margin:0} dd{margin:0}
+  .row{display:grid;grid-template-columns:1fr;gap:var(--s1);padding-block:var(--s2);border-top:1px solid var(--rule)}
+  @container (min-width:22rem){.row{grid-template-columns:8.5rem 1fr;gap:var(--s4);align-items:baseline}}
+  .row dt{color:var(--text-muted)}
+  .price{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+  .data{font-family:var(--mono);font-size:clamp(0.8125rem, 0.7708rem + 0.1852vw, 0.9375rem);font-variant-numeric:tabular-nums lining-nums}
+
+  /* apothecary label */
+  .apoth{--cut:18px;position:relative;isolation:isolate;padding:4px;container-type:inline-size}
+  .text-col>.apoth{margin-top:var(--s7)}
+  .apoth::before,.apoth::after,.apoth-in::before,.apoth-in::after{content:"";position:absolute;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+  .apoth::before{--c:var(--cut);inset:0;background:var(--rule-strong);z-index:-4}
+  .apoth::after{--c:calc(var(--cut) - .6px);inset:1px;background:var(--bg-raised);z-index:-3}
+  .apoth-in{position:relative;padding:var(--s6) var(--s5) var(--s4)}
+  .apoth-in::before{--c:calc(var(--cut) - 2.3px);inset:0;background:var(--rule-strong);z-index:-2}
+  .apoth-in::after{--c:calc(var(--cut) - 2.9px);inset:1px;background:var(--bg-raised);z-index:-1}
+  .apoth-crest{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);width:150px;padding-inline:8px;background:var(--bg)}
+  .apoth-web{position:absolute;top:6px;right:6px;width:64px;pointer-events:none}
+  .apoth-head{text-align:center}
+  .apoth-title{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem, 1.4rem + .8vw, 2.1rem);line-height:1.1;margin-top:var(--s2)}
+  .apoth-sub{font-family:var(--display);font-style:italic;color:var(--text-muted);margin-top:var(--s1)}
+  .apoth dl{margin-top:var(--s4)}
+  .apoth-foot{text-align:center;font-family:var(--display);font-style:italic;color:var(--text-muted);padding-top:var(--s3);border-top:1px solid var(--rule)}
+
+  /* ornament rule */
+  .orn-rule{display:flex;align-items:center;gap:var(--s3)}
+  .orn-rule::before,.orn-rule::after{content:"";flex:1;border-top:1px solid var(--rule)}
+  .orn-rule .illo{width:168px;flex:none}
+
+  /* illustrations */
+  .illo-grid{display:grid;gap:var(--s7) 24px;margin-top:var(--s7);grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
+  .stage{height:210px;display:flex;align-items:flex-end;justify-content:center}
+  .stage .illo{height:100%;width:auto;max-width:100%}
+  .illo-card figcaption{margin-top:var(--s4)}
+  .illo-card figcaption .label{display:block;margin-bottom:var(--s1)}
+  .night-strip{margin-top:var(--stack);padding:var(--s7) var(--s5);display:grid;gap:var(--s6) 24px;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+  .night-strip .stage{height:180px}
+  .how{display:grid;gap:var(--s6);margin-top:var(--stack)}
+  @media (min-width:64em){.how{grid-template-columns:repeat(3,1fr)}}
+  .how.two{margin-top:var(--s7)}
+  @media (min-width:64em){.how.two{grid-template-columns:repeat(2,1fr)}}
+  .how ul{margin:var(--s3) 0 0;padding-left:1.1em}
+  .how li+li{margin-top:var(--s2)}
+  .mini{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);margin-top:var(--s4);align-items:center}
+  .mini .moon-ico{width:1.4em;height:1.4em}
+
+  .swatch-group{margin-top:var(--s6)}
+  .swatch-group+.swatch-group{margin-top:var(--stack)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:var(--s5) 24px;margin-top:var(--s5)}
+  .chip{height:5.5rem;border:1px solid var(--fog)}
+  .swatch p{margin-top:var(--s2)}
+  .swatch .name{font-size:1.0625rem;line-height:1.2}
+  .swatch .small{font-size:var(--fs-caption);line-height:1.4;color:var(--text-muted)}
+
+  .rooms{display:grid;gap:24px;margin-top:var(--s6)}
+  @media (min-width:48em){.rooms{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:80em){.rooms{grid-template-columns:repeat(4,1fr)}}
+  .room{padding:var(--s6) var(--s5);border:1px solid var(--rule)}
+  .room>*+*{margin-top:var(--s4)}
+  .room-illo{height:120px;display:flex;align-items:flex-end}
+  .room-illo .illo{height:100%;width:auto;max-width:100%}
+
+  .scale-row{display:grid;gap:var(--s2);padding-block:var(--s5);border-top:1px solid var(--rule)}
+  @media (min-width:48em){.scale-row{grid-template-columns:11rem 1fr;gap:var(--s5);align-items:baseline}}
+
+  .ledger{margin-top:var(--stack)}
+  .ledger a{display:grid;grid-template-columns:48px 1fr;gap:var(--s2) var(--s4);align-items:center;padding-block:var(--s3);border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+  .ledger a:hover .ltitle{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .ledger .thumb{width:48px;aspect-ratio:1;background:var(--bg-raised);border:1px solid var(--rule)}
+  .ledger .lmain{display:grid;gap:2px}
+  @media (min-width:48em){.ledger a{grid-template-columns:64px 5rem 1fr 1fr 12rem}.ledger .thumb{width:64px}.ledger .lmain{display:contents}}
+  .status-list{display:grid;gap:var(--s3);margin-top:var(--s5)}
+
+  .shelf-wrap{max-width:920px;margin-inline:auto}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- banner -->
+<div data-room="paper">
+  <div class="wrap banner">
+    <span class="label">chaniford.com — style tile v0.4</span>
+    <span class="label muted">Planning preview · sample content · placeholder drawings</span>
+  </div>
+</div>
+
+<!-- header -->
+<div data-room="paper">
+  <header class="wrap site-head">
+    <a class="wordmark" href="#" onclick="return false"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
+  
+  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
+  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
+  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
+  <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
+  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
+  <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
+  <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
+  <path class="c" d="M70.66 100.41 A4.6 4.6 0 1 0 75.49 106.01 A3.7 3.7 0 0 1 70.66 100.41 Z"/>
+  <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
+  <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
+    <path class="k" d="M58 148 C59 152 83 152 84 148"/>
+  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  
+</svg></span><span>Chani Ford</span></a>
+    <nav class="nav label" aria-label="Sample navigation"><a href="#" onclick="return false">Works</a><a href="#" onclick="return false">Available 2</a><a href="#" onclick="return false">Practice</a><a href="#" onclick="return false">Contact</a></nav>
+    <span class="label menu-word">Menu</span>
+  </header>
+</div>
+
+<!-- work: paper -->
+<section data-room="paper" class="section" style="padding-top:var(--stack)">
+  <div class="wrap">
+    <div class="gline label"><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="c" d="M7.66 1.51 A6.5 6.5 0 1 0 14.17 10.03 A5.4 5.4 0 0 1 7.66 1.51 Z"/></svg>Gathering III</span><span class="muted">Opened 4 Dec 2026</span><span class="muted">Two works</span></div>
+
+    <div class="spread">
+      <div class="plate-col">
+        <div class="plate-wrap first-plate">
+          <div class="peek"><svg class="illo illo-peek" viewBox="0 0 70 44" aria-hidden="true" focusable="false">
+  <path class="w" d="M10 44 C9 30 12 23 15 20 L13 6 C18 8 22 12 24 15 C28 14 33 14 37 15 C39 12 43 8 48 6 L46 20 C49 23 52 30 51 44 Z"/>
+  <path class="rf" d="M15 18 L14.2 10 C17 11.5 19.6 14 21 16 Z"/><path class="rf" d="M46 18 L46.8 10 C44 11.5 41.4 14 40 16 Z"/>
+  <g class="blink"><circle class="i" cx="24.5" cy="29" r="2.6"/><circle class="hi" cx="25.44" cy="28.06" r="0.86"/></g><g class="blink"><circle class="i" cx="36.5" cy="29" r="2.6"/><circle class="hi" cx="37.44" cy="28.06" r="0.86"/></g>
+  <path class="a" d="M29 33.5 L32 33.5 L30.5 35.2 Z"/>
+  <ellipse class="rf" cx="20" cy="35" rx="2.8" ry="1.6"/><ellipse class="rf" cx="41" cy="35" rx="2.8" ry="1.6"/>
+  <path class="w" d="M13 44 C12 37.5 22 37 23 43.5 Z"/><path class="w" d="M38 43.5 C39 37 49 37.5 48 44 Z"/>
+  <path class="cf tw" d="M60 8.5 Q60.7 11.3 63.5 12 Q60.7 12.7 60 15.5 Q59.3 12.7 56.5 12 Q59.3 11.3 60 8.5 Z"/>
+</svg></div>
+          <div class="plate"><span class="label">Plate I<br>photograph · 4:5</span></div>
+        </div>
+        <p class="caption plate-caption"><span class="label">Pl. 1</span>Front, north light</p>
+        <div class="details">
+          <div><div class="plate"><span class="label">Pl. 2</span></div><p class="caption plate-caption"><span class="label">Pl. 2</span>Glaze surface, raking light</p></div>
+          <div><div class="plate"><span class="label">Pl. 3</span></div><p class="caption plate-caption"><span class="label">Pl. 3</span>In hand, for scale</p></div>
+        </div>
+      </div>
+
+      <div class="text-col">
+        <div>
+          <p class="numeral">I.</p>
+          <h1 class="h1">Lidded Jar in Elderberry Ash</h1>
+          <div class="meta label"><span>No. 014</span><span class="muted">Clay · One of one</span></div>
+        </div>
+        <p class="lede">Thrown in March, carved through the slip at leather-hard, fired to cone&nbsp;6. The ash glaze pooled darkest where the carving runs deep.</p>
+        <a class="btn" href="#" onclick="return false"><span>Purchase · $185</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="label muted">Add to order · Ships in 3–5 days · <a class="link" href="#" onclick="return false">Shipping</a></p>
+
+        <div class="apoth">
+          <div class="apoth-crest"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+          <div class="apoth-web"><svg class="illo illo-web" viewBox="0 0 64 92" aria-hidden="true" focusable="false">
+  <path class="k web" d="M57.5 6.5 L10 0.6 M57.5 6.5 L20 20 M57.5 6.5 L33 36 M57.5 6.5 L48 47 M57.5 6.5 L63.4 54 M43.25 4.73 Q46.79 7.46 46.25 10.55 Q49.69 11.92 50.15 15.35 Q53.22 15.32 54.65 18.65 Q57.05 17.59 59.27 20.75 M30.9 3.2 Q37.51 8.29 36.5 14.06 Q42.92 16.61 43.78 23.02 Q49.5 22.96 52.18 29.18 Q56.65 27.2 60.8 33.1 M18.55 1.66 Q28.23 9.12 26.75 17.57 Q36.15 21.31 37.41 30.69 Q45.79 30.61 49.71 39.71 Q56.26 36.81 62.34 45.45 "/>
+  <path class="k web sp-thread" d="M37.41 30.69 L37.41 68"/>
+  <g transform="translate(37.41 73) scale(1.3)"><g class="sp-body">
+    <path class="k" d="M-3.4 -1.6 L-6.6 -4.6 L-8.6 -2.4 M3.4 -1.6 L6.6 -4.6 L8.6 -2.4 M-4 0 L-7.6 -1.2 L-9.4 1.4 M4 0 L7.6 -1.2 L9.4 1.4 M-3.8 1.4 L-7.2 2.8 L-8.4 5.4 M3.8 1.4 L7.2 2.8 L8.4 5.4 M-2.8 2.8 L-5.2 5.6 L-5.8 8.2 M2.8 2.8 L5.2 5.6 L5.8 8.2"/>
+    <circle class="nm" cx="0" cy="1" r="4.6"/><circle class="nm" cx="0" cy="-3.4" r="2.2"/>
+    <circle class="hi" cx="-1.6" cy="0" r="1.3"/><circle class="hi" cx="1.6" cy="0" r="1.3"/>
+    <circle class="i" cx="-1.4" cy=".2" r=".62"/><circle class="i" cx="1.8" cy=".2" r=".62"/>
+    <ellipse class="rf" cx="-2.7" cy="2.3" rx="1" ry=".55"/><ellipse class="rf" cx="2.7" cy="2.3" rx="1" ry=".55"/>
+  </g></g>
+</svg></div>
+          <div class="apoth-in">
+            <div class="apoth-head">
+              <p class="label">No. 014 · Chani Ford</p>
+              <p class="apoth-title">Lidded Jar in Elderberry Ash</p>
+              <p class="apoth-sub">from the apothecary of clay &amp; curiosities</p>
+            </div>
+            <dl>
+              <div class="row"><dt class="label">Ingredients</dt><dd>Stoneware, carved slip, elderberry ash glaze</dd></div>
+              <div class="row"><dt class="label">Prepared</dt><dd>Wheel-thrown; fired to cone 6</dd></div>
+              <div class="row"><dt class="label">Size</dt><dd class="data">6 × 4 × 4&nbsp;in · 24&nbsp;oz</dd></div>
+              <div class="row"><dt class="label">Directions</dt><dd>Food safe. Hand wash; keep from open flame.</dd></div>
+              <div class="row"><dt class="label">Dose</dt><dd>One of one</dd></div>
+              <div class="row"><dt class="label">Status</dt><dd class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available · <span class="price">$185</span></dd></div>
+            </dl>
+            <p class="apoth-foot">Kept on the studio shelf until it finds its home.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- work: night -->
+<section data-room="night" class="section">
+  <div class="wrap">
+    <div class="spread mirror" style="margin-top:0">
+      <div class="plate-col">
+        <div class="plate"><span class="label">Plate I<br>photograph · 4:5<br>(painting: shown whole, never cropped)</span></div>
+        <p class="caption plate-caption"><span class="label">Pl. 1</span>Full work, straight on</p>
+      </div>
+      <div class="text-col">
+        <div>
+          <p class="numeral">II.</p>
+          <h2 class="h1">Bog Myrtle at Dusk</h2>
+          <div class="meta label"><span>No. 015</span><span class="muted">Painting · One of one</span></div>
+        </div>
+        <p class="lede">The second work sits in the Night room because its photographs were shot on a dark ground.</p>
+        <a class="btn" href="#" onclick="return false"><span>Purchase · $240</span><span class="arrow" aria-hidden="true">→</span></a>
+        <div class="specimen">
+          <div class="specimen-inner">
+            <div class="specimen-head label"><span>Chani Ford — Specimen</span><span>No. 015</span></div>
+            <dl>
+              <div class="row"><dt class="label">Medium</dt><dd>Oil on birch panel</dd></div>
+              <div class="row"><dt class="label">Framing</dt><dd>Ash frame, ready to hang</dd></div>
+              <div class="row"><dt class="label">Status</dt><dd class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="caption">↑ The plainer specimen label, to compare with the apothecary label above. One of the two becomes the standard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- illustrations -->
+<section data-room="paper" class="section">
+  <div class="wrap">
+    <div class="orn-rule"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+    <p class="label muted" style="margin-top:var(--stack)">02 §10</p>
+    <h2 class="h2" style="margin-top:var(--s3)">Illustration &amp; ornament</h2>
+    <p class="lede measure" style="margin-top:var(--s4)">A small cast for a witch’s homestead: cats, a bunny, a hen in a hat, moons, herbs and the apothecary shelf. One ink line, soft fills from the palette, a little beeswax gold.</p>
+    <p class="measure muted" style="margin-top:var(--s3)">These are placeholder drawings to show what’s possible. The final set would be drawn by Chani herself or by an illustrator she chooses, following the same rules.</p>
+
+    <div class="illo-grid">
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-jar" viewBox="0 0 160 160" role="img" aria-label="A cat peeking out of a lidded jar">
+  <path class="cf tw" d="M26 36 Q27.2 40.8 32 42 Q27.2 43.2 26 48 Q24.8 43.2 20 42 Q24.8 40.8 26 36 Z"/><path class="cf tw" d="M134 25 Q135 29 139 30 Q135 31 134 35 Q133 31 129 30 Q133 29 134 25 Z"/><path class="cf tw" d="M142 64.5 Q142.7 67.3 145.5 68 Q142.7 68.7 142 71.5 Q141.3 68.7 138.5 68 Q141.3 67.3 142 64.5 Z"/>
+  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
+  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
+  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
+  <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
+  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
+  <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
+  <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
+  <path class="c" d="M70.66 100.41 A4.6 4.6 0 1 0 75.49 106.01 A3.7 3.7 0 0 1 70.66 100.41 Z"/>
+  <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
+  <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
+    <path class="k" d="M58 148 C59 152 83 152 84 148"/>
+  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
+</svg></div><figcaption><span class="label">The jar cat</span><span class="caption">Site mark, favicon and header. Clay and cats in one drawing.</span></figcaption></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-witch" viewBox="0 0 150 170" role="img" aria-label="A cat in a witch hat holding a letter">
+  <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
+  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
+  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
+  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
+  <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
+  <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
+  <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
+  <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
+  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
+  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
+  <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
+  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
+  <path class="k" d="M52 112 L72 127 L92 112"/>
+  <circle class="a" cx="72" cy="127" r="4.2"/>
+  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+</svg></div><figcaption><span class="label">The letter cat</span><span class="caption">Newsletter sign-up: a letter when new work is ready.</span></figcaption></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-bunny" viewBox="0 0 150 160" role="img" aria-label="A bunny holding a sprig of lavender">
+  <path class="k" d="M14 150 C50 147 104 147 140 150 M24 150 L22 143 M27 150 L28 142 M31 150 L33 144 M118 150 L117 144 M121 150 L122 142"/>
+  <path class="w" d="M120 150 L121 139 L129 139 L130 150 Z"/>
+  <path class="a" d="M114 140 C114 128 136 128 136 140 C130 142 120 142 114 140 Z"/>
+  <circle class="wf" cx="121" cy="134" r="1.6"/><circle class="wf" cx="129" cy="135" r="1.3"/>
+  <circle class="w" cx="112" cy="121" r="9"/>
+  <path class="w" d="M55 48 C46 28 48 9 56 7 C64 7 66 27 62 46 Z"/><path class="rf" d="M56.5 42 C52 28 53 15 56 13 C59 15 60 28 59 42 Z"/>
+  <path class="w" d="M71 46 C77 30 89 24 97 28 C103 32 97 42 77 52 Z"/><path class="rf" d="M75 46 C81 36 89 32 93 33 C95 36 89 42 77 49 Z"/>
+  <path class="w" d="M41 122 C37 98 53 82 75 82 C99 82 113 100 111 122 C109 140 45 142 41 122 Z"/>
+  <path class="w" d="M44 137 C44 131 60 131 62 137 C60 141 46 141 44 137 Z"/>
+  <path class="k" d="M80 134 C78 116 80 100 85.5 82"/>
+  <path class="b" transform="translate(80 120) rotate(200)" d="M0 0 C2.7 -3.42 6.75 -3.42 9 0 C6.75 3.42 2.7 3.42 0 0 Z"/><path class="b" transform="translate(80.5 112) rotate(-25)" d="M0 0 C2.4 -3.04 6 -3.04 8 0 C6 3.04 2.4 3.04 0 0 Z"/>
+  <ellipse class="a" cx="85.6" cy="80.5" rx="1.9" ry="3.1" transform="rotate(-28 85.6 80.5)"/><ellipse class="a" cx="83.2" cy="85.5" rx="1.9" ry="3.1" transform="rotate(28 83.2 85.5)"/><ellipse class="a" cx="88.2" cy="86" rx="1.9" ry="3.1" transform="rotate(-28 88.2 86)"/><ellipse class="a" cx="82.4" cy="91" rx="1.9" ry="3.1" transform="rotate(28 82.4 91)"/><ellipse class="a" cx="87.4" cy="91.5" rx="1.9" ry="3.1" transform="rotate(-28 87.4 91.5)"/><ellipse class="a" cx="83.2" cy="96.5" rx="1.9" ry="3.1" transform="rotate(28 83.2 96.5)"/><ellipse class="a" cx="86.8" cy="97" rx="1.9" ry="3.1" transform="rotate(-28 86.8 97)"/>
+  <ellipse class="w" cx="77.5" cy="111" rx="4.6" ry="3.6"/><ellipse class="w" cx="84.5" cy="113" rx="4.6" ry="3.6"/>
+  <circle class="w" cx="63" cy="66" r="22"/>
+  <g class="blink"><circle class="i" cx="56" cy="64" r="2.8"/><circle class="hi" cx="57.01" cy="62.99" r="0.92"/></g><g class="blink"><circle class="i" cx="70" cy="64" r="2.8"/><circle class="hi" cx="71.01" cy="62.99" r="0.92"/></g>
+  <path class="a" d="M61.2 70 L64.8 70 L63 72.2 Z"/>
+  <path class="k" d="M60 74 C61 75.8 62.4 75.8 63 74.2 C63.6 75.8 65 75.8 66 74"/>
+  <ellipse class="rf" cx="51" cy="71" rx="3.6" ry="2"/><ellipse class="rf" cx="75" cy="71" rx="3.6" ry="2"/>
+  <path class="cf tw" d="M28 55.5 Q28.9 59.1 32.5 60 Q28.9 60.9 28 64.5 Q27.1 60.9 23.5 60 Q27.1 59.1 28 55.5 Z"/><path class="cf tw" d="M122 66.5 Q122.7 69.3 125.5 70 Q122.7 70.7 122 73.5 Q121.3 70.7 118.5 70 Q121.3 69.3 122 66.5 Z"/>
+</svg></div><figcaption><span class="label">The lavender bunny</span><span class="caption">Studio notes and the Practice page.</span></figcaption></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-hen" viewBox="0 0 160 140" role="img" aria-label="A hen in a witch hat beside her egg">
+  <path class="k" d="M10 130 C50 127 110 127 150 130"/>
+  <circle class="i" cx="24" cy="126" r="1.1"/><circle class="i" cx="31" cy="124.5" r="1.1"/><circle class="i" cx="117" cy="125.5" r="1.1"/>
+  <ellipse class="w" cx="134" cy="119" rx="7.5" ry="9.5"/><circle class="af" cx="131.5" cy="116" r="1.3"/><circle class="af" cx="136" cy="121.5" r="1.1"/>
+  <path class="k" d="M70 111 L70 124 M65 127 L70 124 L75 127 M88 110 L88 124 M83 127 L88 124 L93 127"/>
+  <path class="w" d="M44 86 C44 66 62 58 84 60 C96 60 106 52 112 42 C116 36 124 38 124 46 C126 58 124 72 120 82 C116 102 100 112 80 112 C58 112 44 102 44 86 Z"/>
+  <path class="k" d="M112 46 C116 54 118 62 118 70 M118 44 C122 54 123 64 121 74"/>
+  <path class="b" d="M70 80 C78 72 100 72 106 82 C102 94 84 98 74 92 Z"/>
+  <path class="k" d="M78 90 C81 93.5 84.5 93.5 86.5 90 C89 93.5 92.5 93.5 95 89.5 C97 92 99.5 92 101 88.5"/>
+  <circle class="w" cx="52" cy="56" r="15"/>
+  <path class="c" d="M38 55.5 L30 59.5 L38 63 Z"/>
+  <path class="a" d="M39.5 63.5 C36.5 70 44 71 43 64.5 Z"/>
+  <g class="blink"><circle class="i" cx="46" cy="53.5" r="2.5"/><circle class="hi" cx="46.9" cy="52.6" r="0.83"/></g><ellipse class="rf" cx="51" cy="61" rx="3.2" ry="1.8"/>
+  <path class="h" d="M35 45 C33.5 40 65 34.5 67 39.5 C68.5 44.5 37 50 35 45 Z"/>
+  <path class="h" d="M44 42.5 C47 33 51 23 59 16 C61 14.5 63.5 16 62 18.5 C58.5 25 59 33 61 40 Z"/>
+  <path class="cf tw" d="M54 27 Q54.6 29.4 57 30 Q54.6 30.6 54 33 Q53.4 30.6 51 30 Q53.4 29.4 54 27 Z"/><path class="cf tw" d="M20 31.5 Q20.9 35.1 24.5 36 Q20.9 36.9 20 40.5 Q19.1 36.9 15.5 36 Q19.1 35.1 20 31.5 Z"/><path class="cf tw" d="M140 22 Q140.8 25.2 144 26 Q140.8 26.8 140 30 Q139.2 26.8 136 26 Q139.2 25.2 140 22 Z"/>
+</svg></div><figcaption><span class="label">The hen in a hat</span><span class="caption">The homestead: Practice, Care and the order page.</span></figcaption></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-moon" viewBox="0 0 200 150" role="img" aria-label="A cat asleep on the crescent moon">
+  <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
+  <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
+  <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
+  <path class="w" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
+  <path class="k" d="M120 79 C121 82 121 84 119 87 M128 78.5 C129.5 81.5 129.5 84 128 87 M136 80.5 C137.5 83 137.5 85.5 136 88"/>
+  <path class="w" d="M141 99 C153 105 147 115 129 113 C115 112 105 109 99 105 C105 105.5 117 107 129 107.5 C138 107.5 143 103.5 141 99 Z"/>
+  <path class="w" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
+  <path class="w" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 C111 97.5 87 97.5 86 90 Z"/>
+  <path class="rf" d="M89.5 75 L89 70 C91.5 71.3 93.5 73 94.6 74.6 Z"/><path class="rf" d="M109.5 75 L110 70 C107.5 71.3 105.5 73 104.4 74.6 Z"/>
+  <path class="k" d="M91 86 C92.5 88 95 88 96.5 86 M101.5 86 C103 88 105.5 88 107 86"/>
+  <path class="a" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
+  <path class="k" d="M96.8 92.2 C97.6 93.5 98.6 93.5 99 92.4 C99.4 93.5 100.4 93.5 101.2 92.2"/>
+  <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
+  <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
+</svg></div><figcaption><span class="label">The moon cat</span><span class="caption">Nothing for sale just now, and the 404 page.</span></figcaption></figure>
+    </div>
+
+    <div class="night-strip" data-room="night">
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+  <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
+  <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
+  <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
+  <path class="w" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
+  <path class="k" d="M120 79 C121 82 121 84 119 87 M128 78.5 C129.5 81.5 129.5 84 128 87 M136 80.5 C137.5 83 137.5 85.5 136 88"/>
+  <path class="w" d="M141 99 C153 105 147 115 129 113 C115 112 105 109 99 105 C105 105.5 117 107 129 107.5 C138 107.5 143 103.5 141 99 Z"/>
+  <path class="w" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
+  <path class="w" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 C111 97.5 87 97.5 86 90 Z"/>
+  <path class="rf" d="M89.5 75 L89 70 C91.5 71.3 93.5 73 94.6 74.6 Z"/><path class="rf" d="M109.5 75 L110 70 C107.5 71.3 105.5 73 104.4 74.6 Z"/>
+  <path class="k" d="M91 86 C92.5 88 95 88 96.5 86 M101.5 86 C103 88 105.5 88 107 86"/>
+  <path class="a" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
+  <path class="k" d="M96.8 92.2 C97.6 93.5 98.6 93.5 99 92.4 C99.4 93.5 100.4 93.5 101.2 92.2"/>
+  <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
+  <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
+</svg></div></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-jar" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+  <path class="cf tw" d="M26 36 Q27.2 40.8 32 42 Q27.2 43.2 26 48 Q24.8 43.2 20 42 Q24.8 40.8 26 36 Z"/><path class="cf tw" d="M134 25 Q135 29 139 30 Q135 31 134 35 Q133 31 129 30 Q133 29 134 25 Z"/><path class="cf tw" d="M142 64.5 Q142.7 67.3 145.5 68 Q142.7 68.7 142 71.5 Q141.3 68.7 138.5 68 Q141.3 67.3 142 64.5 Z"/>
+  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
+  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
+  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
+  <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
+  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
+  <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
+  <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
+  <path class="c" d="M70.66 100.41 A4.6 4.6 0 1 0 75.49 106.01 A3.7 3.7 0 0 1 70.66 100.41 Z"/>
+  <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
+  <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
+    <path class="k" d="M58 148 C59 152 83 152 84 148"/>
+  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
+</svg></div></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-witch" viewBox="0 0 150 170" aria-hidden="true" focusable="false">
+  <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
+  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
+  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
+  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
+  <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
+  <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
+  <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
+  <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
+  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
+  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
+  <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
+  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
+  <path class="k" d="M52 112 L72 127 L92 112"/>
+  <circle class="a" cx="72" cy="127" r="4.2"/>
+  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+</svg></div></figure>
+    </div>
+    <p class="caption" style="margin-top:var(--s3)">In the Night room the same drawings become black cats with beeswax eyes. Nothing is redrawn: the colours come from the room.</p>
+
+    <div class="how two">
+      <div>
+        <p class="label">A little life</p>
+        <p class="measure" style="margin-top:var(--s3)">The cats blink now and then, the moon cat’s z’s drift up, the candle flickers, the shelf cat’s tail sways and the stars twinkle. It’s all slow and small, and it switches off completely for anyone whose phone or computer is set to reduce motion.</p>
+      </div>
+      <div>
+        <p class="label">Chani’s own drawings</p>
+        <p class="measure" style="margin-top:var(--s3)">Every drawing is a slot. In Shopify’s theme editor, Chani uploads her own drawing (scanned from paper or drawn on an iPad, saved as a see-through PNG) and it replaces the placeholder. Empty slots keep these. No code, no help needed.</p>
+      </div>
+    </div>
+
+    <div class="how">
+      <div>
+        <p class="label">Small marks</p>
+        <div class="mini label">
+          <span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M5.01 13.2 A6 6 0 1 0 5.01 2.8 A5.2 5.2 0 0 1 5.01 13.2 Z"/></svg>Opens</span><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available</span><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Studio collection</span>
+        </div>
+        <p class="caption" style="margin-top:var(--s3)">Status marks become moon phases. The words always stay.</p>
+        <div class="orn-rule" style="margin-top:var(--s5)"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+        <p class="caption" style="margin-top:var(--s3)">Herb-and-moon rule between sections, and as the crest on the apothecary label.</p>
+      </div>
+      <div>
+        <p class="label">Where drawings go</p>
+        <ul class="measure">
+          <li>In margins, bands, dividers and quiet moments: the header, the newsletter, studio notes, the label’s cobweb, the horizon.</li>
+          <li>A cat may peek over the edge of a photo’s mat, never across the photo itself.</li>
+          <li>At most one large drawing per screen. The work is still the star.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">House rules for the drawings</p>
+        <ul class="measure">
+          <li>One hand, one line weight, round ends. Soft fills from the palette; gold only for moons, flames and stars.</li>
+          <li>Round faces, big eyes, a rosy blush. Cute, with a little creep: a spider on a thread, bats at the moon, eyes in the hedge. Never gory, never loud.</li>
+          <li>Decorative only: hidden from screen readers, never carrying meaning on their own.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- palette -->
+<section data-room="paper" class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="orn-rule"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+    <p class="label muted" style="margin-top:var(--stack)">02 §2.1</p>
+    <h2 class="h2" style="margin-top:var(--s3)">Palette</h2>
+    <p class="measure muted" style="margin-top:var(--s4)">Contrast ratios are measured (WCAG relative luminance). AA needs 4.5 for body text and 3.0 for large text and UI marks.</p>
+
+    <div class="swatch-group">
+      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Neutrals — the black &amp; white</p>
+      <div class="swatches"><div class="swatch"><div class="chip" style="background:#F6F5F1"></div><p class="name">paper</p><p class="label">#F6F5F1</p><p class="small">Primary light surface · ink 16.85</p></div><div class="swatch"><div class="chip" style="background:#ECEAE3"></div><p class="name">vellum</p><p class="label">#ECEAE3</p><p class="small">Raised light · mats, labels · ink 15.27</p></div><div class="swatch"><div class="chip" style="background:#D9D6D9"></div><p class="name">fog</p><p class="label">#D9D6D9</p><p class="small">Hairlines only · never text</p></div><div class="swatch"><div class="chip" style="background:#9C97A1"></div><p class="name">ash</p><p class="label">#9C97A1</p><p class="small">Muted text on dark · 6.28 on nightshade</p></div><div class="swatch"><div class="chip" style="background:#56515C"></div><p class="name">slate</p><p class="label">#56515C</p><p class="small">Secondary text on light · 7.06 · 4.77 on the deepest sky</p></div><div class="swatch"><div class="chip" style="background:#2D2A31"></div><p class="name">charcoal</p><p class="label">#2D2A31</p><p class="small">Soft black · drawing ink · paper on it 12.94</p></div><div class="swatch"><div class="chip" style="background:#16131A"></div><p class="name">ink</p><p class="label">#16131A</p><p class="small">Primary text on light</p></div><div class="swatch"><div class="chip" style="background:#0D0B10"></div><p class="name">black</p><p class="label">#0D0B10</p><p class="small">Inspection view only</p></div></div>
+    </div>
+    <div class="swatch-group">
+      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Nightshade — the darks</p>
+      <div class="swatches"><div class="swatch"><div class="chip" style="background:#1A1520"></div><p class="name">nightshade</p><p class="label">#1A1520</p><p class="small">Night surface, footer, buttons · paper on it 16.42</p></div><div class="swatch"><div class="chip" style="background:#292130"></div><p class="name">dusk</p><p class="label">#292130</p><p class="small">Raised night · black-cat fur · paper 14.21</p></div><div class="swatch"><div class="chip" style="background:#3D3347"></div><p class="name">bruise</p><p class="label">#3D3347</p><p class="small">Hairlines on night · plum hills</p></div><div class="swatch"><div class="chip" style="background:#ABA2B6"></div><p class="name">smoke</p><p class="label">#ABA2B6</p><p class="small">Muted text on night · 7.32</p></div></div>
+    </div>
+    <div class="swatch-group">
+      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Dusty lavenders &amp; moth</p>
+      <div class="swatches"><div class="swatch"><div class="chip" style="background:#4B3F5F"></div><p class="name">heather</p><p class="label">#4B3F5F</p><p class="small">Accent &amp; focus on light · witch hats · 8.85</p></div><div class="swatch"><div class="chip" style="background:#7E7096"></div><p class="name">thistle</p><p class="label">#7E7096</p><p class="small">Ornament / large only · 4.14</p></div><div class="swatch"><div class="chip" style="background:#B7AACB"></div><p class="name">lavender</p><p class="label">#B7AACB</p><p class="small">Accent &amp; focus on dark · 8.21</p></div><div class="swatch"><div class="chip" style="background:#EAE5F0"></div><p class="name">lavender-mist</p><p class="label">#EAE5F0</p><p class="small">Pale band · heather 7.80</p></div><div class="swatch"><div class="chip" style="background:#EFE5E6"></div><p class="name">moth</p><p class="label">#EFE5E6</p><p class="small">Pale band, dried-rose · heather 7.82</p></div></div>
+    </div>
+    <div class="swatch-group">
+      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Greens — accents now, not the brand</p>
+      <div class="swatches"><div class="swatch"><div class="chip" style="background:#2E4A36"></div><p class="name">moss</p><p class="label">#2E4A36</p><p class="small">Sage room actions only · 8.96</p></div><div class="swatch"><div class="chip" style="background:#557560"></div><p class="name">fern</p><p class="label">#557560</p><p class="small">Large text &amp; UI marks only · 4.70</p></div><div class="swatch"><div class="chip" style="background:#A9BBA8"></div><p class="name">lichen</p><p class="label">#A9BBA8</p><p class="small">Rarely used</p></div><div class="swatch"><div class="chip" style="background:#DFE5DB"></div><p class="name">sage-mist</p><p class="label">#DFE5DB</p><p class="small">Optional Sage band · moss 7.62</p></div></div>
+    </div>
+    <div class="swatch-group">
+      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Drawing colours — illustration only, never text</p>
+      <div class="swatches"><div class="swatch"><div class="chip" style="background:#DDB866"></div><p class="name">beeswax</p><p class="label">#DDB866</p><p class="small">Moons, flames, stars, lanterns, glowing eyes</p></div><div class="swatch"><div class="chip" style="background:#CDC3DD"></div><p class="name">lavender tint</p><p class="label">#CDC3DD</p><p class="small">The jar, lavender buds, shade</p></div><div class="swatch"><div class="chip" style="background:#EBC9D2"></div><p class="name">rose tint</p><p class="label">#EBC9D2</p><p class="small">Blush, inner ears</p></div><div class="swatch"><div class="chip" style="background:#BACBB6"></div><p class="name">sage tint</p><p class="label">#BACBB6</p><p class="small">Leaves and sprigs</p></div><div class="swatch"><div class="chip" style="background:#FFFDF9"></div><p class="name">cream</p><p class="label">#FFFDF9</p><p class="small">White fur, labels, eggs</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- rooms -->
+<section data-room="paper" class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="orn-rule"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+    <p class="label muted" style="margin-top:var(--stack)">02 §2.2</p>
+    <h2 class="h2" style="margin-top:var(--s3)">Rooms</h2>
+    <div class="rooms">
+      <div class="room" data-room="paper">
+        <div class="room-illo"><svg class="illo illo-jar" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+  <path class="cf tw" d="M26 36 Q27.2 40.8 32 42 Q27.2 43.2 26 48 Q24.8 43.2 20 42 Q24.8 40.8 26 36 Z"/><path class="cf tw" d="M134 25 Q135 29 139 30 Q135 31 134 35 Q133 31 129 30 Q133 29 134 25 Z"/><path class="cf tw" d="M142 64.5 Q142.7 67.3 145.5 68 Q142.7 68.7 142 71.5 Q141.3 68.7 138.5 68 Q141.3 67.3 142 64.5 Z"/>
+  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
+  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
+  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
+  <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
+  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
+  <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
+  <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
+  <path class="c" d="M70.66 100.41 A4.6 4.6 0 1 0 75.49 106.01 A3.7 3.7 0 0 1 70.66 100.41 Z"/>
+  <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
+  <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
+    <path class="k" d="M58 148 C59 152 83 152 84 148"/>
+  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
+</svg></div>
+        <p class="label">Paper · default</p>
+        <p class="h3">Studio notes</p>
+        <p>Body text in ink. <span class="muted">Muted text in slate.</span> <a class="link" href="#" onclick="return false">A link</a>.</p>
+        <hr class="rule">
+        <a class="btn is-focus" href="#" onclick="return false"><span>Purchase · $185</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="label muted">↑ focus ring shown</p>
+      </div>
+      <div class="room" data-room="night">
+        <div class="room-illo"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+  <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
+  <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
+  <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
+  <path class="w" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
+  <path class="k" d="M120 79 C121 82 121 84 119 87 M128 78.5 C129.5 81.5 129.5 84 128 87 M136 80.5 C137.5 83 137.5 85.5 136 88"/>
+  <path class="w" d="M141 99 C153 105 147 115 129 113 C115 112 105 109 99 105 C105 105.5 117 107 129 107.5 C138 107.5 143 103.5 141 99 Z"/>
+  <path class="w" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
+  <path class="w" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 C111 97.5 87 97.5 86 90 Z"/>
+  <path class="rf" d="M89.5 75 L89 70 C91.5 71.3 93.5 73 94.6 74.6 Z"/><path class="rf" d="M109.5 75 L110 70 C107.5 71.3 105.5 73 104.4 74.6 Z"/>
+  <path class="k" d="M91 86 C92.5 88 95 88 96.5 86 M101.5 86 C103 88 105.5 88 107 86"/>
+  <path class="a" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
+  <path class="k" d="M96.8 92.2 C97.6 93.5 98.6 93.5 99 92.4 C99.4 93.5 100.4 93.5 101.2 92.2"/>
+  <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
+  <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
+</svg></div>
+        <p class="label">Night</p>
+        <p class="h3">Nothing for sale just now</p>
+        <p>Body text in paper. <span class="muted">Muted text in smoke.</span> <a class="link" href="#" onclick="return false">A link</a>.</p>
+        <hr class="rule">
+        <a class="btn is-focus" href="#" onclick="return false"><span>Notify me</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="label muted">↑ focus ring shown</p>
+      </div>
+      <div class="room" data-room="lavender">
+        <div class="room-illo"><svg class="illo illo-witch" viewBox="0 0 150 170" aria-hidden="true" focusable="false">
+  <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
+  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
+  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
+  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
+  <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
+  <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
+  <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
+  <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
+  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
+  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
+  <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
+  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
+  <path class="k" d="M52 112 L72 127 L92 112"/>
+  <circle class="a" cx="72" cy="127" r="4.2"/>
+  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+</svg></div>
+        <p class="label">Lavender band</p>
+        <p class="h3">A letter when new work is ready.</p>
+        <p>Newsletter band. <span class="muted">Muted text in slate.</span></p>
+        <hr class="rule">
+        <a class="btn" href="#" onclick="return false"><span>Join</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="room" data-room="moth">
+        <div class="room-illo"><svg class="illo illo-bunny" viewBox="0 0 150 160" aria-hidden="true" focusable="false">
+  <path class="k" d="M14 150 C50 147 104 147 140 150 M24 150 L22 143 M27 150 L28 142 M31 150 L33 144 M118 150 L117 144 M121 150 L122 142"/>
+  <path class="w" d="M120 150 L121 139 L129 139 L130 150 Z"/>
+  <path class="a" d="M114 140 C114 128 136 128 136 140 C130 142 120 142 114 140 Z"/>
+  <circle class="wf" cx="121" cy="134" r="1.6"/><circle class="wf" cx="129" cy="135" r="1.3"/>
+  <circle class="w" cx="112" cy="121" r="9"/>
+  <path class="w" d="M55 48 C46 28 48 9 56 7 C64 7 66 27 62 46 Z"/><path class="rf" d="M56.5 42 C52 28 53 15 56 13 C59 15 60 28 59 42 Z"/>
+  <path class="w" d="M71 46 C77 30 89 24 97 28 C103 32 97 42 77 52 Z"/><path class="rf" d="M75 46 C81 36 89 32 93 33 C95 36 89 42 77 49 Z"/>
+  <path class="w" d="M41 122 C37 98 53 82 75 82 C99 82 113 100 111 122 C109 140 45 142 41 122 Z"/>
+  <path class="w" d="M44 137 C44 131 60 131 62 137 C60 141 46 141 44 137 Z"/>
+  <path class="k" d="M80 134 C78 116 80 100 85.5 82"/>
+  <path class="b" transform="translate(80 120) rotate(200)" d="M0 0 C2.7 -3.42 6.75 -3.42 9 0 C6.75 3.42 2.7 3.42 0 0 Z"/><path class="b" transform="translate(80.5 112) rotate(-25)" d="M0 0 C2.4 -3.04 6 -3.04 8 0 C6 3.04 2.4 3.04 0 0 Z"/>
+  <ellipse class="a" cx="85.6" cy="80.5" rx="1.9" ry="3.1" transform="rotate(-28 85.6 80.5)"/><ellipse class="a" cx="83.2" cy="85.5" rx="1.9" ry="3.1" transform="rotate(28 83.2 85.5)"/><ellipse class="a" cx="88.2" cy="86" rx="1.9" ry="3.1" transform="rotate(-28 88.2 86)"/><ellipse class="a" cx="82.4" cy="91" rx="1.9" ry="3.1" transform="rotate(28 82.4 91)"/><ellipse class="a" cx="87.4" cy="91.5" rx="1.9" ry="3.1" transform="rotate(-28 87.4 91.5)"/><ellipse class="a" cx="83.2" cy="96.5" rx="1.9" ry="3.1" transform="rotate(28 83.2 96.5)"/><ellipse class="a" cx="86.8" cy="97" rx="1.9" ry="3.1" transform="rotate(-28 86.8 97)"/>
+  <ellipse class="w" cx="77.5" cy="111" rx="4.6" ry="3.6"/><ellipse class="w" cx="84.5" cy="113" rx="4.6" ry="3.6"/>
+  <circle class="w" cx="63" cy="66" r="22"/>
+  <g class="blink"><circle class="i" cx="56" cy="64" r="2.8"/><circle class="hi" cx="57.01" cy="62.99" r="0.92"/></g><g class="blink"><circle class="i" cx="70" cy="64" r="2.8"/><circle class="hi" cx="71.01" cy="62.99" r="0.92"/></g>
+  <path class="a" d="M61.2 70 L64.8 70 L63 72.2 Z"/>
+  <path class="k" d="M60 74 C61 75.8 62.4 75.8 63 74.2 C63.6 75.8 65 75.8 66 74"/>
+  <ellipse class="rf" cx="51" cy="71" rx="3.6" ry="2"/><ellipse class="rf" cx="75" cy="71" rx="3.6" ry="2"/>
+  <path class="cf tw" d="M28 55.5 Q28.9 59.1 32.5 60 Q28.9 60.9 28 64.5 Q27.1 60.9 23.5 60 Q27.1 59.1 28 55.5 Z"/><path class="cf tw" d="M122 66.5 Q122.7 69.3 125.5 70 Q122.7 70.7 122 73.5 Q121.3 70.7 118.5 70 Q121.3 69.3 122 66.5 Z"/>
+</svg></div>
+        <p class="label">Moth band</p>
+        <p class="h3">A note from the studio</p>
+        <p>Occasional band for notes. <span class="muted">Muted text in slate.</span> Sage stays available as an option.</p>
+        <hr class="rule">
+        <a class="btn" href="#" aria-disabled="true" onclick="return false"><span>Collected</span></a>
+        <p class="label muted">↑ an unavailable state, written out</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- type -->
+<section data-room="paper" class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="orn-rule"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+    <p class="label muted" style="margin-top:var(--stack)">02 §3</p>
+    <h2 class="h2" style="margin-top:var(--s3)">Type: IM Fell English, Newsreader &amp; IBM Plex Mono</h2>
+    <p class="measure muted" style="margin-top:var(--s4)">IM Fell is cut from 17th-century types, the letterpress of old herbals. It sets the titles; Newsreader carries the reading; Plex Mono types the labels.</p>
+    <div style="margin-top:var(--s5)">
+      <div class="scale-row"><span class="label muted">Display · Fell · 64→144</span><span style="font-family:var(--display);font-size:var(--fs-display);line-height:.95">III</span></div>
+      <div class="scale-row"><span class="label muted">H1 · Fell · 40→72</span><span class="h1">Lidded Jar in Elderberry Ash</span></div>
+      <div class="scale-row"><span class="label muted">H2 · Fell · 28→44</span><span class="h2">From Gathering III</span></div>
+      <div class="scale-row"><span class="label muted">Accent · Fell italic</span><span class="fell-i" style="font-size:var(--fs-h2);line-height:1.15">the apothecary of clay &amp; curiosities</span></div>
+      <div class="scale-row"><span class="label muted">H3 · Newsreader</span><span class="h3">The practice</span></div>
+      <div class="scale-row"><span class="label muted">Lede · 20→24</span><span class="lede measure">Thrown in March, carved at leather-hard, fired to cone&nbsp;6.</span></div>
+      <div class="scale-row"><span class="label muted">Body · 17→19</span><p class="measure">Reading text sits at sixty-five characters a line, with old-style figures in prose: thrown on 14 March, bisque-fired at cone 04, glaze-fired in 2026. Studio notes and policies never run wider than this.</p></div>
+      <div class="scale-row"><span class="label muted">Caption · italic</span><p class="caption"><span class="label">Pl. 4</span>Foot, showing the maker’s mark</p></div>
+      <div class="scale-row"><span class="label muted">Label · mono caps</span><span class="label">Gathering III · No. 014 · Collected 12 Nov 2026</span></div>
+      <div class="scale-row"><span class="label muted">Price · mono tabular</span><span class="price" style="font-size:var(--fs-lede)">$185 · $1,240 · $95</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- status, index -->
+<section data-room="paper" class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="orn-rule"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+  <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
+  <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
+  <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/></g>
+  <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
+  <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
+</svg></div>
+    <p class="label muted" style="margin-top:var(--stack)">02 §7</p>
+    <h2 class="h2" style="margin-top:var(--s3)">Status marks &amp; the works index</h2>
+    <div class="status-list">
+      <span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M5.01 13.2 A6 6 0 1 0 5.01 2.8 A5.2 5.2 0 0 1 5.01 13.2 Z"/></svg>Opens Sun 14 Dec, 10:00 ET</span>
+      <span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available</span>
+      <span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected · 12 Nov 2026</span>
+      <span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Studio collection · not for sale</span>
+    </div>
+
+    <div class="ledger">
+      <p class="label" style="padding-bottom:var(--s3)">2026 · 14 works</p>
+      <a href="#" onclick="return false"><span class="thumb"></span><span class="lmain"><span class="label">No. 015</span><span class="ltitle">Bog Myrtle at Dusk</span><span class="label muted">Painting · oil on panel</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected · 19 Dec</span></span></a>
+      <a href="#" onclick="return false"><span class="thumb"></span><span class="lmain"><span class="label">No. 014</span><span class="ltitle">Lidded Jar in Elderberry Ash</span><span class="label muted">Clay · stoneware, cone 6</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected · 12 Dec</span></span></a>
+      <p class="label" style="padding-block:var(--s5) var(--s3);border-top:1px solid var(--rule)">2025 · 31 works</p>
+      <a href="#" onclick="return false"><span class="thumb"></span><span class="lmain"><span class="label">No. 013</span><span class="ltitle">Field Quilt No. 2</span><span class="label muted">Textile · hand-sewn linen, wool</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Studio collection</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer data-room="night" class="section" style="padding-block:var(--s7)">
+  <div class="wrap stack">
+    <div class="shelf-wrap"><svg class="illo illo-shelf" viewBox="0 0 640 142" aria-hidden="true" focusable="false">
+  <path class="cf tw" d="M206 17 Q207 21 211 22 Q207 23 206 27 Q205 23 201 22 Q205 21 206 17 Z"/><path class="cf tw" d="M348 26 Q348.8 29.2 352 30 Q348.8 30.8 348 34 Q347.2 30.8 344 30 Q347.2 29.2 348 26 Z"/><path class="cf tw" d="M476 35.5 Q476.9 39.1 480.5 40 Q476.9 40.9 476 44.5 Q475.1 40.9 471.5 40 Q475.1 39.1 476 35.5 Z"/><path class="cf tw" d="M612 27 Q612.6 29.4 615 30 Q612.6 30.6 612 33 Q611.4 30.6 609 30 Q611.4 29.4 612 27 Z"/><path class="cf tw" d="M20 26.5 Q20.7 29.3 23.5 30 Q20.7 30.7 20 33.5 Q19.3 30.7 16.5 30 Q19.3 29.3 20 26.5 Z"/>
+  <path class="c" d="M30 108 L30 72 C30 63 39 59 41 54 L41 45 L51 45 L51 54 C53 59 62 63 62 72 L62 108 Z"/>
+  <path class="w" d="M40 45 L40 36 C40 34 52 34 52 36 L52 45 Z"/>
+  <path class="w" d="M34 78 L58 78 L58 96 L34 96 Z"/><path class="k" d="M38 84 L54 84 M38 89 L50 89"/>
+  <path class="w" d="M92 108 C80 106 76 96 76 88 C76 78 84 71 92 69 L92 55 L104 55 L104 69 C112 71 120 78 120 88 C120 96 116 106 104 108 Z"/>
+  <path class="bf" d="M77.6 91 C86 86 110 94 118.6 89.5 C118 98 113 105.5 104 107.2 L92 107.2 C83 105.5 78.2 99 77.6 91 Z"/>
+  <path class="k" d="M92 108 C80 106 76 96 76 88 C76 78 84 71 92 69 L92 55 L104 55 L104 69 C112 71 120 78 120 88 C120 96 116 106 104 108 Z"/>
+  <path class="k" d="M96 55 C94 44 90 36 86 30 M100 55 C101 42 104 34 109 27"/>
+  <circle class="a" cx="86" cy="30" r="2.3"/><circle class="a" cx="88" cy="35" r="2.3"/><circle class="a" cx="90" cy="40" r="2.3"/><circle class="a" cx="109" cy="27" r="2.3"/><circle class="a" cx="107" cy="32" r="2.3"/><circle class="a" cx="105" cy="37" r="2.3"/>
+  <path class="b" d="M134 108 C130 92 132 74 140 70 L172 70 C180 74 182 92 178 108 Z"/>
+  <path class="b" d="M138 70 C138 64 174 64 174 70 Z"/><path class="b" d="M151 64.5 C151 59 161 59 161 64.5 Z"/>
+  <path class="w" d="M144 82 L168 82 L168 98 L144 98 Z"/><path class="c" d="M155.88 86 A4 4 0 1 0 159.87 90.99 A3.2 3.2 0 0 1 155.88 86 Z"/>
+  <path class="w" d="M226 82 L242 52 C244 48.5 249.5 51 247.5 54.5 L232 84 Z"/>
+  <path class="b" transform="translate(206 84) rotate(-70)" d="M0 0 C2.7 -3.42 6.75 -3.42 9 0 C6.75 3.42 2.7 3.42 0 0 Z"/><path class="b" transform="translate(216 84) rotate(-110)" d="M0 0 C2.4 -3.04 6 -3.04 8 0 C6 3.04 2.4 3.04 0 0 Z"/><path class="b" transform="translate(222 84) rotate(-55)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/>
+  <path class="a" d="M196 108 C192 94 194 86 198 84 L246 84 C250 86 252 94 248 108 Z"/>
+  <path class="k" d="M197 84 C204 88.5 240 88.5 247 84"/>
+  <circle class="glow" cx="285" cy="54" r="17"/>
+  <path class="c flame" d="M285 63 C279 56 283 49 285 43 C288 50 292 56 285 63 Z"/>
+  <path class="k" d="M285 63 L285 67"/>
+  <path class="w" d="M276 108 L276 67 C276 65 294 65 294 67 L294 108 Z"/><path class="k" d="M280 67 C280 72 282 74 282 79"/>
+  <path class="a" d="M266 108 C266 101.5 304 101.5 304 108 Z"/>
+  <path class="w" d="M330 108 C326 90 340 80 360 80 C382 80 394 92 392 108 Z"/>
+  <path class="k" d="M362 82 C363 85 363 88 361 91 M371 83 C372.5 86 372.5 89 371 92 M380 86 C381.5 88.5 381 91 379.5 94"/>
+  <path class="w" d="M318 96 C317 87 320 82 323 80 L322 71 C326 73 329 76 330.5 78.5 C333 78 336 78 339 78.5 C340.5 76 343.5 73 347.5 71 L346.5 80 C349 82 351 87 350 96 C349 104 319 104 318 96 Z"/>
+  <path class="rf" d="M323.6 79 L323.2 74 C325.4 75.3 327.4 77 328.4 78.6 Z"/><path class="rf" d="M344.4 79 L344.8 74 C342.6 75.3 340.6 77 339.6 78.6 Z"/>
+  <path class="k" d="M324 92 C325.5 94 328 94 329.5 92 M338.5 92 C340 94 342.5 94 344 92"/>
+  <path class="a" d="M332.6 95.5 L335.4 95.5 L334 97.2 Z"/>
+  <ellipse class="rf" cx="323.5" cy="96.5" rx="2.4" ry="1.4"/><ellipse class="rf" cx="344.5" cy="96.5" rx="2.4" ry="1.4"/>
+  <path class="a" d="M412 108 L417 84 L423 76 L429 84 L432 108 Z"/><path class="a" d="M426 108 L434 90 L440 86 L445 93 L446 108 Z"/>
+  <path class="k" d="M423 76 L422 108 M440 86 L438 108"/><path class="cf tw" d="M454 70 Q454.8 73.2 458 74 Q454.8 74.8 454 78 Q453.2 74.8 450 74 Q453.2 73.2 454 70 Z"/>
+  <path class="a" d="M462 108 L530 108 L530 96 L462 96 Z"/><path class="k" d="M468 96 L468 108 M524 96 L524 108"/>
+  <path class="b" d="M468 96 L524 96 L524 86 L468 86 Z"/><path class="k" d="M476 86 L476 96 M516 86 L516 96"/>
+  <path class="cf" d="M495.94 87.8 A3.2 3.2 0 1 0 499.05 91.96 A2.6 2.6 0 0 1 495.94 87.8 Z"/>
+  <path class="w" d="M558 78 L558 68 L568 68 L568 78 Z"/>
+  <path class="w" d="M556.5 68 L556.5 62 C556.5 60.5 569.5 60.5 569.5 62 L569.5 68 Z"/>
+  <path class="a" d="M563 108 C551 108 547 100 547 92 C547 83 554 77 563 77 C572 77 579 83 579 92 C579 100 575 108 563 108 Z"/>
+  <path class="w" d="M563 101 C556 96 556 90 560 89.5 C562 89.3 563 91 563 92 C563 91 564 89.3 566 89.5 C570 90 570 96 563 101 Z"/>
+  <path class="b" d="M598 108 C596 100 600 94 604 92 L604 86 L612 86 L612 92 C616 94 620 100 618 108 Z"/>
+  <path class="k" d="M606 86 C604 76 600 70 596 66 M609 86 C610 76 614 70 619 64"/>
+  <path class="b" transform="translate(600 72) rotate(-140)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(614 70) rotate(-40)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(603 78) rotate(200)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/>
+  <path class="w" d="M8 108 L632 108 L632 118 L8 118 Z"/>
+  <path class="k" d="M70 118 L70 126 C70 131 76 134 84 134 M570 118 L570 126 C570 131 564 134 556 134"/>
+  <path class="w tail" d="M386 104 C392 110 393 122 389 130 C387 134 391 139 395 134.5 C399 128 399 112 392 101 Z"/>
+</svg></div>
+    <p class="label" style="margin-top:var(--s6)">Nothing for sale just now · Next gathering: early spring</p>
+    <hr class="rule">
+    <p class="caption">Set in IM Fell English, Newsreader &amp; IBM Plex Mono. Sample content throughout; nothing here is a real work. The drawings are placeholders made for this preview.</p>
+  </div>
+</footer>
+
+</body>
+</html>
