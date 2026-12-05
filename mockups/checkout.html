@@ -154,7 +154,6 @@
   .plate-caption{margin-top:var(--s3)}
   .peek-wrap{position:relative;margin-top:clamp(2.6rem,2rem + 2vw,3.8rem)}
   .peek{position:absolute;right:12%;top:0;width:clamp(58px,46px + 2vw,82px);transform:translateY(calc(-100% + 5px));z-index:1}
-  .details{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s5)}
 
   /* spreads (home gathering) */
   .spread{display:grid;gap:var(--stack);margin-top:var(--stack)}
@@ -253,7 +252,7 @@
   .series-line{margin-top:var(--s5)}
   .series-line a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--rule-strong)}
   .collection{display:grid;gap:var(--stack)}
-  @media (min-width:64em){.collection{grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}.collection .c-list{grid-column:1/span 6}.collection .c-plate{grid-column:8/span 5}}
+  @media (min-width:64em){.collection{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}.collection .c-list{grid-column:1/span 6}.collection .c-plate{grid-column:8/span 5}}
 
   /* bands */
   .band{display:grid;gap:var(--s6);align-items:center}
@@ -270,50 +269,19 @@
 
   /* social */
   .sec-links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
-  .social{display:grid;gap:var(--s5)}
-  @media (min-width:48em){.social{grid-template-columns:minmax(12rem,1fr) 2fr;gap:24px;align-items:start}}
-  .reel{display:block;text-decoration:none}
-  .reel-frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bg-raised)}
-  @media (max-width:47.99em){.reel-frame{aspect-ratio:4/5}}
-  .reel-frame .ph{width:100%;height:100%}
-  .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(26,21,32,.72)}
-  .play::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--paper)}
-  .reel .label{display:flex;flex-wrap:wrap;gap:0 .8em;margin-top:var(--s3)}
-  .reel:hover .label span:last-child{text-decoration:underline;text-underline-offset:.2em}
-  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .ig-grid a{display:block}
-  .ig-grid .mat{aspect-ratio:1}
   .events li{display:grid;grid-template-columns:6.5rem 1fr;gap:2px var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}
   .events li>:nth-child(n+3){grid-column:2}
   .events li:first-child{border-top:0;padding-top:0}
   .events .ev-date{padding-top:.35em}
   .events .ev-name{font-size:var(--fs-h3);line-height:1.2}
-  .homes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3)}
-  .homes .mat{aspect-ratio:1}
-  .homes figcaption{margin-top:var(--s2)}
   .share-row,.foot-social{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
   .foot-social{margin-top:var(--s4)}
-  .watch{max-width:20rem}
-  .watch .label:first-child{margin-bottom:var(--s3)}
-  @media (min-width:64em){.notes .watch{order:3}}
 
   /* work page */
   .work-layout{display:grid;gap:var(--stack)}
-  @media (min-width:64em){.work-layout{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}.work-layout .plates{grid-column:1/span 7}.work-layout .aside{grid-column:9/span 4;position:sticky;top:var(--s5)}}
-  .plates>figure+figure{margin-top:var(--s6)}
-  .plate-index{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--s4)}
-  .plate-index .ti{width:44px;aspect-ratio:1;overflow:hidden;border:1px solid var(--rule)}
-  .plate-index .ti .ph{width:100%;height:100%}
-  .plate-index .label{margin-left:var(--s2)}
-  @media (min-width:64em){.plate-index{display:none}.plates .more{display:block}}
-  .plates .more{display:none}
+  @media (min-width:64em){.work-layout{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}.work-layout .gallery{grid-column:1/span 7}.work-layout .aside{grid-column:9/span 4}}
   .aside>*+*{margin-top:var(--s5)}
   .status-line{display:flex;flex-wrap:wrap;gap:0 1em}
-  .notes{display:grid;gap:var(--s5)}
-  .notes p{max-width:65ch}
-  .notes .entry .label{margin-right:.6em}
-  .notes figure{margin-block:var(--s4)}
-  @media (min-width:64em){.notes{grid-template-columns:1fr 1fr;column-gap:24px}.notes>:not(figure){grid-column:1/-1}.notes figure{order:2;margin:var(--s5) 0 0}}
   .two-col{display:grid;gap:var(--s6)}
   @media (min-width:48em){.two-col{grid-template-columns:1fr 1fr;gap:var(--s7)}}
   .ticks li{padding-block:var(--s2);border-top:1px solid var(--rule)}
@@ -432,7 +400,8 @@
   .clouds{position:absolute;left:0;right:0;bottom:0;height:0}
   .clouds.is-pinned{position:fixed;bottom:var(--cloud-lift)}
   body{--cloud-lift:0px}
-  @media (max-width:63.99em){.has-buybar{--cloud-lift:72px}}
+  @media (max-width:63.99em){.buybar-shown{--cloud-lift:72px}}
+  @media (min-width:64em){.has-workbar.buybar-shown{--cloud-lift:76px}}
   .cl{position:absolute}
   .cl.left{left:-28px;width:104px;bottom:-8px}
   .cl.right{right:-22px;width:88px;bottom:-8px}
@@ -496,10 +465,263 @@
   /* crest inside the label */
   .apoth-crest{position:static;transform:none;width:150px;margin:0 auto var(--s3);padding:0;background:none}
   .apoth-in{padding-top:var(--s5)}
+
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--rule-strong)}
+  .btn.ghost:hover{background:var(--bg-raised)}
+  .btn.small{min-height:44px;padding:0 var(--s4)}
+  .ext::after{content:" ↗"}
+  a.mat{display:block}
+  h1.label,h2.label,h3.label{font-weight:400}
+  .contents.small .name{font-size:var(--fs-h3)}
+  @media (min-width:64em){body.has-workbar{padding-bottom:76px}}
+
+  /* studio lantern: a one-line notice above the header while something is happening */
+  .notice{position:relative;z-index:2;background:var(--nightshade);color:var(--paper)}
+  .notice .wrap{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding-block:var(--s2)}
+  .notice p{flex:1;font-size:var(--fs-caption);line-height:1.35}
+  .notice strong{font-weight:500}
+  .notice a{color:inherit}
+  .lantern{flex:0 0 auto;width:22px;height:30px}
+  .lantern .l-glow{fill:#DDB866;opacity:.35}
+  .lantern .l-flame{fill:#F3D98B}
+  .lantern .l-frame{fill:none;stroke:#E6DDF0;stroke-width:1.6;stroke-linejoin:round}
+  @media (prefers-reduced-motion:no-preference){
+    .lantern .l-glow{animation:l-flicker 2.2s ease-in-out infinite alternate}
+    .lantern .l-flame{transform-box:fill-box;transform-origin:50% 100%;animation:l-flame 1.1s ease-in-out infinite alternate}
+  }
+  @keyframes l-flicker{0%{opacity:.25}40%{opacity:.45}70%{opacity:.3}100%{opacity:.5}}
+  @keyframes l-flame{from{transform:scaleY(.86)}to{transform:scaleY(1.06)}}
+
+  /* phones: the four links people need most, under the header */
+  .quick{display:flex;justify-content:space-between;gap:var(--s3);border-bottom:1px solid var(--rule)}
+  .quick a,.quick button{display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .quick [aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+  @media (min-width:64em){.quick{display:none}}
+  .nav .nav-search{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:.5rem 0;cursor:pointer}
+  .mag{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.6}
+
+  /* search */
+  dialog.search{margin:0;padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--text)}
+  dialog.search::backdrop{background:rgba(26,21,32,.5)}
+  @media (min-width:64em){dialog.search{margin:8vh auto auto;width:min(760px,calc(100% - 4rem));height:auto;max-height:84vh;border:1px solid var(--rule-strong)}}
+  .search-in{display:flex;flex-direction:column;height:100%;max-height:inherit}
+  .search-bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--gutter);border-bottom:1px solid var(--rule-strong)}
+  .search-bar input{flex:1;min-width:0;font:inherit;font-family:var(--display);font-size:clamp(1.5rem,1.3rem + 1vw,2rem);padding:.4rem 0;border:0;background:none;color:var(--text)}
+  .search-bar input:focus{outline:none}
+  .search-bar:focus-within{box-shadow:inset 0 -2px 0 var(--focus)}
+  .search-body{overflow:auto;padding:var(--s4) var(--gutter) var(--s6)}
+  .search-hint{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .search-hint a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--rule-strong)}
+  .results{margin-top:var(--s4)}
+  .results a{display:grid;grid-template-columns:56px 1fr auto;gap:var(--s4);align-items:center;padding-block:var(--s3);border-top:1px solid var(--rule);text-decoration:none}
+  .results .thumb{width:56px;aspect-ratio:4/5;overflow:hidden;background:var(--bg-raised)}
+  .results .thumb .ph{width:100%;height:100%}
+  .results .r-title{display:block;font-size:var(--fs-h3);line-height:1.2}
+  .results a:hover .r-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .results mark{background:var(--select-bg);color:var(--select-text)}
+
+  /* home: first screen */
+  .intro-title{font-family:var(--display);font-size:clamp(2.1rem,1.55rem + 2.4vw,3.9rem);font-weight:400;line-height:1.06;max-width:21ch}
+  .now-next{display:flex;flex-wrap:wrap;gap:0 var(--s6);margin-top:var(--s4)}
+  .now-next a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--rule-strong)}
+  .now-next a:hover{text-decoration-color:var(--accent)}
+  .price-big{font-family:var(--mono);font-size:var(--fs-lede);font-variant-numeric:tabular-nums lining-nums}
+  .buyline{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s4)}
+
+  /* on the bench */
+  .bench{display:grid;gap:var(--s5)}
+  @media (min-width:48em){.bench{grid-template-columns:repeat(3,1fr);gap:24px}}
+  .bench-card{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--s2) var(--s4);align-content:start;padding-top:var(--s5);border-top:1px solid var(--rule)}
+  .bench-card:first-child{border-top:0;padding-top:0}
+  .bench-card .mat{aspect-ratio:1;grid-row:1/span 3}
+  .bench-card>:not(.mat){grid-column:2}
+  .bench-card>.btn,.bench-card>.notify-wrap{grid-column:1/-1;margin-top:var(--s2)}
+  .bench-card .bench-meta{display:grid;gap:2px;justify-content:start}
+  @media (min-width:48em){
+    .bench-card{grid-template-columns:1fr;gap:var(--s3);padding-top:0;border-top:0}
+    .bench-card .mat{grid-row:auto}
+    .bench-card>:not(.mat),.bench-card>.btn,.bench-card>.notify-wrap{grid-column:1;margin-top:0}
+    .bench-card .bench-meta{display:flex;justify-content:space-between}
+  }
+  @media (max-width:47.99em){.band .band-illo{max-width:8.5rem}}
+  .bench-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)}
+  .bench-card .cap{font-size:var(--fs-body)}
+  .bench-card .ig{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .wip-tag{display:inline-block;padding:.1rem .45rem;border:1px solid var(--rule-strong)}
+  .notify{display:grid;gap:var(--s2)}
+  .notify .row-in{display:flex;gap:var(--s2)}
+  .notify input{flex:1;min-width:0;font:inherit;font-size:max(16px,1rem);padding:.6rem .75rem;min-height:44px;border:1px solid var(--rule-strong);border-radius:0;background:var(--bg-raised);color:var(--text)}
+  .notify .btn{width:auto}
+
+  /* work page: gallery */
+  .gallery{min-width:0}
+  .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter))}
+  .g-track::-webkit-scrollbar{display:none}
+  .g-track figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .g-track .mat{cursor:zoom-in}
+  .g-track figcaption{padding-inline:var(--gutter)}
+  .g-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s3)}
+  .g-bar [data-g-count]{white-space:nowrap}
+  .g-thumbs{display:flex;gap:6px}
+  .g-thumbs button{flex:0 0 auto;width:40px;height:40px;padding:0;border:1px solid var(--rule);background:var(--bg-raised);overflow:hidden;cursor:pointer}
+  .g-thumbs button[aria-current="true"]{outline:2px solid var(--text);outline-offset:1px}
+  .g-thumbs .ph{width:100%;height:100%}
+  @media (min-width:64em){
+    .g-track{display:grid;gap:var(--s6);overflow:visible;margin-inline:0;scroll-snap-type:none}
+    .g-track figcaption{padding-inline:0}
+    .g-bar{display:none}
+  }
+  .peek-wrap.g-peek{margin-top:clamp(2.6rem,2rem + 2vw,3.8rem)}
+
+  /* work page: the three facts */
+  .facts{border-top:1px solid var(--rule-strong)}
+  .facts .fact{display:grid;grid-template-columns:6.5rem 1fr;gap:var(--s3);padding-block:var(--s3);border-bottom:1px solid var(--rule)}
+  .facts dt{color:var(--text-muted);padding-top:.2em}
+  .facts dd p+p{margin-top:var(--s1)}
+  .scale{display:flex;align-items:flex-end;gap:var(--s4);height:7.5rem;margin-top:var(--s3);padding-bottom:1.4rem;border-bottom:1px solid var(--rule-strong);position:relative}
+  .scale>span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:calc(var(--h) / 8 * 100%)}
+  .scale svg{height:100%;width:auto;overflow:visible}
+  .scale .s-work{fill:var(--accent)}
+  .scale .s-obj{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+  .scale .s-lab{position:absolute;top:100%;margin-top:.25rem;white-space:nowrap;font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+  .scale .s-lab.strong{color:var(--text)}
+  .scale .s-h{position:absolute;bottom:100%;margin-bottom:.15rem;font-family:var(--mono);font-size:.6875rem;color:var(--text-muted)}
+  .share-row{align-items:center}
+  .share-row .link-btn,.share-row a{min-height:32px;display:inline-flex;align-items:center}
+
+  /* found a home (collected work) */
+  .found{display:grid;gap:var(--s5);align-items:start}
+  @media (min-width:48em){.found{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);align-items:center}}
+  .found .mat{aspect-ratio:1}
+  .found blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:var(--fs-h2);line-height:1.15}
+  .found>div>*+*{margin-top:var(--s4)}
+
+  /* how it was made: a timeline */
+  .timeline{display:grid;gap:0;margin-top:var(--s6)}
+  .tl{display:grid;grid-template-columns:84px 1fr;gap:var(--s2) var(--s4);padding-block:var(--s5);border-top:1px solid var(--rule)}
+  .tl:first-child{border-top:0;padding-top:0}
+  .tl .mat{aspect-ratio:1;grid-row:1/span 3}
+  .tl .tl-date{color:var(--text-muted)}
+  .tl p{max-width:60ch}
+  .tl .ig{color:var(--text-muted)}
+  @media (min-width:48em){.tl{grid-template-columns:7rem 160px 1fr}.tl .tl-date{grid-row:1}.tl .mat{grid-column:2;grid-row:1/span 3}.tl>p,.tl>.ig{grid-column:3}.tl .tl-date{grid-column:1}}
+  .story-cta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center}
+
+  /* full-screen viewer: inspection and story */
+  dialog.viewer{margin:0;padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:#0D0B10;color:#F6F5F1}
+  dialog.viewer::backdrop{background:#0D0B10}
+  .v-in{position:relative;display:grid;grid-template-rows:auto 1fr auto;height:100%}
+  .v-top{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--gutter) 0}
+  .v-bars{flex:1;display:flex;gap:4px}
+  .v-bars span{flex:1;height:3px;background:rgba(246,245,241,.28);overflow:hidden}
+  .v-bars span i{display:block;height:100%;width:0;background:#F6F5F1}
+  .v-bars span.done i{width:100%}
+  .v-bars span.on i{width:var(--p,0%)}
+  .v-top button,.v-foot button{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:0;min-height:44px;min-width:44px;cursor:pointer}
+  .v-stage{position:relative;display:grid;place-items:center;min-height:0;padding:var(--s3) var(--gutter)}
+  .v-stage .v-img{width:min(100%,calc((100dvh - 14rem) * .8));aspect-ratio:4/5;overflow:hidden}
+  .v-stage .v-img .ph{width:100%;height:100%}
+  .v-stage .v-img.sq{aspect-ratio:1;width:min(100%,calc(100dvh - 15rem))}
+  .v-tap{position:absolute;top:0;bottom:0;background:none;border:0;cursor:pointer}
+  .v-tap.prev{left:0;width:30%}
+  .v-tap.next{right:0;width:70%}
+  .v-foot{padding:0 var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom));display:grid;gap:var(--s3);max-width:40rem;margin-inline:auto;width:100%}
+  .v-foot .v-cap{font-size:var(--fs-body);line-height:1.45}
+  .v-foot .label{color:#ABA2B6}
+  .v-foot .btn{background:#F6F5F1;color:#1A1520}
+  .v-foot .v-end[hidden]{display:none}
+
+  /* share card */
+  dialog.share{margin:auto;padding:0;border:1px solid var(--rule-strong);width:min(30rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);background:var(--bg);color:var(--text)}
+  dialog.share::backdrop{background:rgba(26,21,32,.55)}
+  .share-in{display:grid;gap:var(--s4);padding:var(--s5)}
+  .share-head{display:flex;justify-content:space-between;align-items:center}
+  .share-head .menu-btn{min-height:44px}
+  .share canvas{display:block;width:auto;height:min(52dvh,26rem);max-width:100%;margin-inline:auto;background:var(--dusk)}
+  .seg{display:flex;border:1px solid var(--rule-strong)}
+  .seg button{flex:1;font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;background:none;color:inherit;border:0;min-height:44px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+  .share-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+  .share-actions .btn{justify-content:center}
+  .share-actions .btn:first-child{grid-column:1/-1}
+
+  /* details that fold on phones */
+  details.acc{border-top:1px solid var(--rule-strong)}
+  details.acc>summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;list-style:none}
+  details.acc>summary::-webkit-details-marker{display:none}
+  details.acc>summary::after{content:"+";font-family:var(--mono);font-size:1.25rem}
+  details.acc[open]>summary::after{content:"−"}
+  details.acc .acc-body{padding-bottom:var(--s5)}
+  @media (max-width:47.99em){.acc-pair{gap:0}.acc-pair details.acc:last-child{border-bottom:1px solid var(--rule-strong)}}
+
+  /* sightings map */
+  .sight{display:grid;gap:var(--s6)}
+  @media (min-width:64em){.sight{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s7);align-items:start}}
+  .map-wrap{position:relative}
+  .us-map{display:block;width:100%;height:auto}
+  .us-map .map-land{fill:var(--bg-raised)}
+  .us-map .map-coast{fill:none;stroke:var(--rule-strong);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 0}
+  .us-map .map-grid{stroke:var(--rule);stroke-width:1;stroke-dasharray:2 6}
+  [data-room="night-sky"] .us-map .map-land,[data-room="night"] .us-map .map-land{fill:rgba(26,21,32,.55)}
+  .map-pins{position:absolute}
+  .pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+  .pin::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--beeswax);box-shadow:0 0 0 3px rgba(221,184,102,.22),0 0 12px rgba(221,184,102,.55)}
+  .pin[aria-pressed="true"]::before{inset:5px;background:var(--paper);box-shadow:0 0 0 3px var(--beeswax),0 0 16px rgba(221,184,102,.8)}
+  .pin:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (prefers-reduced-motion:no-preference){.pin::before{animation:pin-glow 3s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.37s)}}
+  @keyframes pin-glow{from{box-shadow:0 0 0 3px rgba(221,184,102,.16),0 0 8px rgba(221,184,102,.35)}to{box-shadow:0 0 0 3px rgba(221,184,102,.28),0 0 16px rgba(221,184,102,.7)}}
+  .studio-pin{position:absolute;width:30px;margin:-34px 0 0 -15px;pointer-events:none}
+  .studio-lab{position:absolute;white-space:nowrap;transform:translate(-100%,-50%);margin-left:-20px;font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+  @media (max-width:47.99em){.studio-lab{display:none}}
+  .map-note{margin-top:var(--s2)}
+  .sighting-card{display:grid;grid-template-columns:minmax(0,9rem) 1fr;gap:var(--s4);align-items:start}
+  @media (min-width:64em){.sighting-card{grid-template-columns:1fr}}
+  .sighting-card .mat{aspect-ratio:1}
+  .sighting-card blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:var(--fs-h3);line-height:1.2}
+  .sighting-card>div>*+*{margin-top:var(--s2)}
+  .sightings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5) var(--s4)}
+  @media (min-width:48em){.sightings-grid{grid-template-columns:repeat(4,1fr);gap:var(--s6) 24px}}
+  .sightings-grid .mat{aspect-ratio:1}
+  .sightings-grid figcaption{display:grid;gap:2px;margin-top:var(--s3)}
+  .sightings-grid .q{font-style:italic}
+  .tag-howto{display:grid;gap:var(--s5)}
+  @media (min-width:48em){.tag-howto{grid-template-columns:repeat(3,1fr);gap:24px}}
+  .tag-howto li{padding-top:var(--s3);border-top:1px solid var(--rule-strong)}
+  .tag-howto .label{display:block;margin-bottom:var(--s2)}
+
+  /* markets */
+  .events .ev-acts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .events .ev-acts a,.events .ev-acts button{min-height:32px;display:inline-flex;align-items:center}
+  .ev-today{display:inline-block;margin-left:.6em;padding:.05rem .45rem;background:var(--beeswax);color:var(--nightshade);vertical-align:.15em}
+
+  /* the purchase bar: appears once the main button has scrolled away */
+  .buybar.work-bar{display:none}
+  .buybar.work-bar.is-shown{display:flex}
+  .buybar .bb-thumb{display:none;width:44px;aspect-ratio:4/5;overflow:hidden;flex:0 0 auto}
+  .buybar .bb-thumb .ph{width:100%;height:100%}
+  .buybar .bb-text{flex:1;min-width:0;display:grid;gap:2px}
+  .buybar .bb-title{display:none;font-size:1.0625rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .buybar .bb-acts{display:flex;align-items:center;gap:var(--s5)}
+  .buybar .bb-acts .add-ctl{display:none}
+  @media (min-width:64em){
+    .buybar.work-bar.is-shown{display:flex;padding-inline:max(var(--gutter),calc((100% - 1360px) / 2 + var(--gutter)))}
+    .buybar .bb-thumb,.buybar .bb-title{display:block}
+    .buybar .bb-acts .add-ctl{display:inline}
+    .buybar .btn{min-width:14rem}
+  }
+
+  /* cards: shorter lines */
+  .wc-meta .price{color:var(--text)}
+
+  /* works toolbar */
+  .search-field{display:flex;align-items:center;gap:var(--s3);width:100%;max-width:28rem;min-height:48px;margin-top:var(--s6);padding:0 var(--s4);font:inherit;font-size:max(16px,1rem);text-align:left;color:var(--text-muted);background:var(--bg-raised);border:1px solid var(--rule-strong);border-radius:0;cursor:text}
 </style>
 </head>
 <body class="sky">
-<div class="mock-banner"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;width:100%"><span>Mockup · sample works &amp; words · photos are stand-ins</span><a href="index.html">← All mockups</a></div></div><div class="skybox">
+<div class="mock-banner"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;width:100%"><span>Mockup · sample works, words &amp; prices</span><span>Studio: <a href="?studio=quiet" data-studio-pick="quiet">quiet</a> · <a href="?studio=live" data-studio-pick="live">live</a> · <a href="?studio=market" data-studio-pick="market">at a market</a> · <a href="?studio=away" data-studio-pick="away">away</a></span><a href="index.html">← All mockups</a></div></div><div class="skybox">
+<div class="notice" data-studio="live" hidden><div class="wrap"><svg class="lantern" viewBox="0 0 22 30" aria-hidden="true" focusable="false"><circle class="l-glow" cx="11" cy="18" r="11"/><path class="l-frame" d="M8 3 H14 M11 1 V3 M6 8 H16 L15 11 H7 Z M7 11 V23 M15 11 V23 M6 23 H16 L17 26 H5 Z"/><path class="l-flame" d="M11 13 C13 16 13.5 18.5 11 21 C8.5 18.5 9 16 11 13 Z"/></svg><p><strong>Live on Instagram now:</strong> painting the little ghosts’ glow. <a class="link ext" href="#">Watch</a></p></div></div>
+<div class="notice" data-studio="market" hidden><div class="wrap"><svg class="lantern" viewBox="0 0 22 30" aria-hidden="true" focusable="false"><circle class="l-glow" cx="11" cy="18" r="11"/><path class="l-frame" d="M8 3 H14 M11 1 V3 M6 8 H16 L15 11 H7 Z M7 11 V23 M15 11 V23 M6 23 H16 L17 26 H5 Z"/><path class="l-flame" d="M11 13 C13 16 13.5 18.5 11 21 C8.5 18.5 9 16 11 13 Z"/></svg><p><strong>At the Skowhegan holiday craft fair today</strong> until 3 · Booth 14. Anything sold at my table comes off the site too. <a class="link ext" href="https://www.google.com/maps/search/?api=1&amp;query=Skowhegan%2C%20ME">Directions</a></p></div></div>
+<div class="notice" data-studio="away" hidden><div class="wrap"><svg class="lantern" viewBox="0 0 22 30" aria-hidden="true" focusable="false"><circle class="l-glow" cx="11" cy="18" r="11"/><path class="l-frame" d="M8 3 H14 M11 1 V3 M6 8 H16 L15 11 H7 Z M7 11 V23 M15 11 V23 M6 23 H16 L17 26 H5 Z"/><path class="l-flame" d="M11 13 C13 16 13.5 18.5 11 21 C8.5 18.5 9 16 11 13 Z"/></svg><p><strong>Away until 2 Jan.</strong> Orders placed now ship on 3 Jan.</p></div></div>
 <div data-room="paper" class="head-wrap">
   <header class="wrap site-head">
     <a class="wordmark" href="home.html"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
@@ -522,13 +744,14 @@
   <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   
 </svg></span><span>Chani Ford</span></a>
-    <nav class="nav label" aria-label="Main"><a href="works.html">Works</a><a href="works.html">Available 3</a><a href="#">Practice</a><a href="#">Contact</a><a href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a></nav>
+    <nav class="nav label" aria-label="Main"><a href="works.html">Works</a><a href="works.html#available">Available 3</a><a href="sightings.html">Sightings</a><a href="#">Practice</a><a href="#">Contact</a><button class="nav-search" type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg> Search</button><a href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a></nav>
     <div class="head-actions label"><a class="order-link" href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a><button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog">Menu</button></div>
   </header>
+  <nav class="wrap quick label" aria-label="Shortcuts"><a href="works.html">Works</a><a href="works.html#available">Available 3</a><a href="sightings.html">Sightings</a><button type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg>Search</button></nav>
 </div>
 <dialog class="sheet" data-room="paper" aria-label="Menu">
   <div class="sheet-in">
-    <div style="display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s4)">
       <span class="wordmark" style="font-size:1.6rem"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
   
   <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
@@ -549,6 +772,7 @@
   <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   
 </svg></span><span>Chani Ford</span></span>
+      <button class="menu-btn" type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg> Search</button>
     </div>
     <div>
       <div class="sheet-illo"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
@@ -569,14 +793,190 @@
 </svg></div>
       <nav class="sheet-links" aria-label="Menu">
         <a href="works.html">Works<span class="label">14 works · 2024–2026</span></a>
-        <a href="works.html">Available<span class="label">3 works</span></a>
+        <a href="works.html#available">Available<span class="label">3 works</span></a>
+        <a href="sightings.html">Sightings<span class="label">14 in their new homes</span></a>
+        <a href="home.html#markets">Markets<span class="label">Next: Sat 12 Dec, Skowhegan, ME</span></a>
         <a href="#">Practice</a>
         <a href="#">Contact</a>
         <a href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a>
       </nav>
-      <div class="sheet-sub label"><a href="works.html">Clay</a><a href="works.html">Painting</a><a href="works.html">Textile</a><a href="works.html">Series</a></div>
-      <div class="sheet-sub label" style="margin-top:0"><a href="#">Instagram ↗</a><a href="#">Facebook ↗</a><a href="#">Newsletter</a><a href="#">Policies</a></div>
+      <div class="sheet-sub label"><a href="works.html#clay">Clay</a><a href="works.html#painting">Painting</a><a href="works.html#textile">Textile</a><a href="works.html">Series</a></div>
+      <div class="sheet-sub label" style="margin-top:0"><a class="ext" href="#">Instagram</a><a class="ext" href="#">Facebook</a><a href="#">Newsletter</a><a href="#">Policies</a></div>
       <button class="menu-btn sheet-close" type="button" data-close style="display:block;margin-left:auto">Close</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="search" data-room="paper" aria-label="Search">
+  <div class="search-in">
+    <form class="search-bar" role="search" action="#">
+      <svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg><label class="visually-hidden" for="q">Search the works</label>
+      <input id="q" name="q" type="search" placeholder="Search the works" autocomplete="off" enterkeyhint="search">
+      <button class="menu-btn" type="button" data-close>Close</button>
+    </form>
+    <div class="search-body">
+      <div data-hint>
+        <p class="label muted">Try</p>
+        <p class="search-hint" style="margin-top:var(--s2)"><a href="#" data-fill="Krampus">Krampus</a><a href="#" data-fill="mushroom">mushroom</a><a href="#" data-fill="ghost">ghost</a><a href="#" data-fill="painting">painting</a><a href="#" data-fill="No. 41">No. 41</a></p>
+        <p class="label muted" style="margin-top:var(--s5)">Or browse</p>
+        <p class="search-hint label" style="margin-top:var(--s2)"><a href="works.html#available"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available 3</a><a href="works.html#clay">Clay 9</a><a href="works.html#painting">Painting 3</a><a href="works.html#textile">Textile 2</a><a href="sightings.html">Sightings</a></p>
+      </div>
+      <p class="label muted" data-count aria-live="polite"></p>
+      <ul class="results">
+        <li data-q="041 41 krampus figure clay polymer clay, acrylic paint available for sale christmas creatures" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v218" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v218)"/><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+    <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
+    <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
+    <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 334 L300 250 M287 334 L312 256 M293 336 L323 266" fill="none" stroke="#CDBFA6" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 326 L297 334" fill="none" stroke="#8C3B2E" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 362 C140 300 150 240 200 230 C250 240 260 300 250 362 C238 374 162 374 150 362 Z" fill="#4A3A33"/>
+    <path d="M166 300 l8 10 M186 280 l6 12 M214 285 l-6 12 M234 305 l-8 10 M176 336 l7 10 M224 336 l-7 10" fill="none" stroke="#2E231F" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 300 C185 314 215 314 240 300" fill="none" stroke="#C9A646" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="320" r="7" fill="#C9A646"/>
+    <path d="M178 178 C160 150 150 128 162 106 C165 132 178 150 193 168 Z M222 178 C240 150 250 128 238 106 C235 132 222 150 207 168 Z" fill="#D8C8A6"/>
+    <path d="M164 198 L138 188 L162 208 Z M236 198 L262 188 L238 208 Z" fill="#6B4A40"/>
+    <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
+    <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
+    <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></svg></span><span><span class="label muted">No. 041 · Clay</span><span class="r-title">Krampus Figure</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg><span class="price">$95</span></span></a></li>
+        <li data-q="040 40 haunted barn at night painting acrylic on canvas, 11 × 14 in available for sale " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v219" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v219)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+    <rect x="88" y="88" width="224" height="294" fill="#3A2E26"/>
+    <rect x="104" y="104" width="192" height="262" fill="#2B2747"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
+      <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#3B3150"/>
+      <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#241E2D"/>
+      <path d="M134 330 L134 286 L162 266 L190 286 L190 330 Z" fill="#7E3B33"/><path d="M152 330 L152 304 L172 304 L172 330 Z" fill="#2A1E1C"/><rect x="156" y="282" width="12" height="10" fill="#E9C46A"/>
+           <path d="M232 300 C232 284 252 284 252 300 L252 318 L247 314 L242 318 L237 314 L232 318 Z" fill="#EDE9F2" opacity=".85"/>
+           <rect x="104" y="318" width="192" height="10" fill="#C9C2D9" opacity=".25"/></svg></span><span><span class="label muted">No. 040 · Painting</span><span class="r-title">Haunted Barn at Night</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg><span class="price">$140</span></span></a></li>
+        <li data-q="039 39 dandy's world - dandy clay polymer clay, acrylic paint  dandys world" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v220" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v220)"/><ellipse cx="200" cy="402" rx="62" ry="11" fill="#000" opacity=".16"/>
+    <path d="M182 400 L185 316 L215 316 L218 400 Z" fill="#6F9A5B"/>
+    <path d="M185 344 C160 334 146 344 140 360 C158 362 172 356 185 352 Z M215 344 C240 334 254 344 260 360 C242 362 228 356 215 352 Z" fill="#7FAE68"/>
+    <ellipse cx="190" cy="401" rx="12" ry="5" fill="#4E7340"/><ellipse cx="210" cy="401" rx="12" ry="5" fill="#4E7340"/>
+    <ellipse cx="200" cy="168" rx="20" ry="34" fill="#E8A23B" transform="rotate(0 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E35D6A" transform="rotate(36 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#F2D35B" transform="rotate(72 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#8C6BC9" transform="rotate(108 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#5DA9E9" transform="rotate(144 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E8A23B" transform="rotate(180 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#E35D6A" transform="rotate(216 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#F2D35B" transform="rotate(252 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#8C6BC9" transform="rotate(288 200 228)"/><ellipse cx="200" cy="168" rx="20" ry="34" fill="#5DA9E9" transform="rotate(324 200 228)"/>
+    <circle cx="200" cy="228" r="46" fill="#FFF4DF"/>
+    <ellipse cx="184" cy="216" rx="4.800000000000001" ry="6" fill="#221E26"/><ellipse cx="216" cy="216" rx="4.800000000000001" ry="6" fill="#221E26"/><circle cx="185.2" cy="214.4" r="1.3" fill="#fff"/><circle cx="217.2" cy="214.4" r="1.3" fill="#fff"/>
+    <path d="M172 236 Q200 274 228 236 Q200 250 172 236 Z" fill="#221E26"/><path d="M182 242 Q200 252 218 242 L216 246 Q200 256 184 246 Z" fill="#fff"/>
+    <ellipse cx="170" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="230" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/></svg></span><span><span class="label muted">No. 039 · Clay</span><span class="r-title">Dandy's World - Dandy</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="038 38 bat plushie textile minky fabric, hand-sewn  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v221" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v221)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
+    <path d="M150 300 C110 260 70 262 46 290 C66 296 74 310 70 326 C92 316 110 322 118 338 C130 324 144 322 156 330 Z M250 300 C290 260 330 262 354 290 C334 296 326 310 330 326 C308 316 290 322 282 338 C270 324 256 322 244 330 Z" fill="#3B3640"/>
+    <path d="M60 296 C90 300 120 312 150 318 M340 296 C310 300 280 312 250 318" fill="none" stroke="#5A5361" stroke-width="2" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="200" cy="318" rx="66" ry="70" fill="#2D2A31"/>
+    <path d="M150 268 L156 214 L182 252 Z M250 268 L244 214 L218 252 Z" fill="#2D2A31"/><path d="M158 258 L160 228 L174 250 Z M242 258 L240 228 L226 250 Z" fill="#E7A9B6"/>
+    <circle cx="178" cy="304" r="9" fill="#111"/><circle cx="222" cy="304" r="9" fill="#111"/><circle cx="181" cy="301" r="2.6" fill="#fff"/><circle cx="225" cy="301" r="2.6" fill="#fff"/>
+    <path d="M190 330 L194 340 L198 330 Z M202 330 L206 340 L210 330 Z" fill="#fff"/><ellipse cx="166" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="234" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/>
+    <path d="M138 318 C138 258 262 258 262 318" fill="none" stroke="#4A4452" stroke-width="2" stroke-dasharray="5 5"/></svg></span><span><span class="label muted">No. 038 · Textile</span><span class="r-title">Bat Plushie</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Not for sale</span></a></li>
+        <li data-q="037 37 mushroom guy clay polymer clay, acrylic paint  mushroom folk" hidden><a href="work-sold.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v222" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v222)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <ellipse cx="183" cy="401" rx="15" ry="6" fill="#D9CDB3"/><ellipse cx="217" cy="401" rx="15" ry="6" fill="#D9CDB3"/>
+    <path d="M166 400 C160 360 168 322 176 302 L224 302 C232 322 240 360 234 400 Z" fill="#EADFC8"/>
+    <path d="M168 346 C156 352 150 362 152 372 M232 346 C244 352 250 362 248 372" fill="none" stroke="#EADFC8" stroke-width="12" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M110 304 C110 206 290 206 290 304 C250 320 150 320 110 304 Z" fill="#B6493C"/>
+    <path d="M132 306 C170 318 230 318 268 306" fill="none" stroke="#D9C3A5" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="268" r="11" fill="#F4ECDD"/><circle cx="196" cy="242" r="13" fill="#F4ECDD"/><circle cx="246" cy="266" r="10" fill="#F4ECDD"/><circle cx="222" cy="292" r="6" fill="#F4ECDD"/><circle cx="170" cy="294" r="5" fill="#F4ECDD"/>
+    <ellipse cx="186" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><ellipse cx="214" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><circle cx="187.2" cy="340.4" r="1.3" fill="#fff"/><circle cx="215.2" cy="340.4" r="1.3" fill="#fff"/><ellipse cx="176" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="224" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M193 356 Q200 362.3 207 356" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="label muted">No. 037 · Clay</span><span class="r-title">Mushroom Guy</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="036 36 little ghosts, set of 3 clay glow-in-the-dark polymer clay available for sale " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v223" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v223)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
+    <g transform="translate(130 330) scale(0.62)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(200 300) scale(0.9)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(272 340) scale(0.55)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></span><span><span class="label muted">No. 036 · Clay</span><span class="r-title">Little Ghosts, Set of 3</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg><span class="price">$30</span></span></a></li>
+        <li data-q="035 35 barn cat portrait painting acrylic on canvas, 8 × 10 in  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v224" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v224)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+    <rect x="88" y="88" width="224" height="294" fill="#5A4632"/>
+    <rect x="104" y="104" width="192" height="262" fill="#C9B7A0"/><path d="M150 366 C150 300 170 268 200 268 C230 268 250 300 250 366 Z" fill="#C9813E"/>
+      <path d="M156 236 L160 186 L184 214 Z M244 236 L240 186 L216 214 Z" fill="#C9813E"/>
+      <ellipse cx="200" cy="244" rx="48" ry="40" fill="#C9813E"/>
+      <path d="M170 226 l10 4 M168 240 l12 2 M230 226 l-10 4 M232 240 l-12 2" fill="none" stroke="#9A5F2A" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="183" cy="244" rx="7" ry="8" fill="#6E8B3D"/><ellipse cx="217" cy="244" rx="7" ry="8" fill="#6E8B3D"/>
+      <ellipse cx="183" cy="244" rx="2" ry="6" fill="#111"/><ellipse cx="217" cy="244" rx="2" ry="6" fill="#111"/>
+      <path d="M195 258 L205 258 L200 264 Z" fill="#D9837A"/></svg></span><span><span class="label muted">No. 035 · Painting</span><span class="r-title">Barn Cat Portrait</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="034 34 mushroom lady clay polymer clay, acrylic paint  mushroom folk" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v225" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v225)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <path d="M160 402 C164 370 172 340 180 318 L220 318 C228 340 236 370 240 402 Z" fill="#E8DCC8"/>
+    <path d="M168 402 C176 388 186 396 194 386 C202 396 212 388 220 398 C226 392 232 396 236 402" fill="none" stroke="#D2C2A8" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 318 C112 228 288 228 282 318 C246 332 154 332 118 318 Z" fill="#8C6BA8"/>
+    <circle cx="162" cy="282" r="10" fill="#F1E8F4"/><circle cx="214" cy="262" r="12" fill="#F1E8F4"/><circle cx="252" cy="292" r="8" fill="#F1E8F4"/>
+    <path d="M150 320 C140 340 142 360 150 372 M250 320 C260 340 258 360 250 372" fill="none" stroke="#8C6BA8" stroke-width="6" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="188" cy="350" rx="3.2" ry="4" fill="#221E26"/><ellipse cx="212" cy="350" rx="3.2" ry="4" fill="#221E26"/><circle cx="189.2" cy="348.4" r="1.3" fill="#fff"/><circle cx="213.2" cy="348.4" r="1.3" fill="#fff"/><ellipse cx="178" cy="361" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="222" cy="361" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M194 362 Q200 367.4 206 362" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="label muted">No. 034 · Clay</span><span class="r-title">Mushroom Lady</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Not for sale</span></a></li>
+        <li data-q="033 33 frog wizard clay polymer clay, acrylic paint  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v226" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v226)"/><ellipse cx="200" cy="402" rx="86" ry="11" fill="#000" opacity=".16"/>
+    <path d="M120 396 C108 340 140 300 200 300 C260 300 292 340 280 396 Z" fill="#7FA15E"/>
+    <path d="M128 396 C118 372 130 358 150 364 C156 380 150 392 128 396 Z M272 396 C282 372 270 358 250 364 C244 380 250 392 272 396 Z" fill="#6A8C4C"/>
+    <path d="M150 352 C176 366 224 366 250 352 C246 384 154 384 150 352 Z" fill="#E7E2B8"/>
+    <circle cx="166" cy="292" r="22" fill="#7FA15E"/><circle cx="234" cy="292" r="22" fill="#7FA15E"/>
+    <ellipse cx="166" cy="290" rx="6.4" ry="8" fill="#221E26"/><ellipse cx="234" cy="290" rx="6.4" ry="8" fill="#221E26"/><circle cx="167.2" cy="288.4" r="1.3" fill="#fff"/><circle cx="235.2" cy="288.4" r="1.3" fill="#fff"/><ellipse cx="150" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="250" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M184 326 Q200 340.4 216 326" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 266 C140 256 260 256 260 266 C260 274 140 274 140 266 Z" fill="#4B3F5F"/>
+    <path d="M160 262 C170 230 186 196 214 170 C218 166 224 170 220 176 C210 196 222 230 236 262 Z" fill="#4B3F5F"/>
+    <path d="M196 214 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 Z M214 244 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1 Z" fill="#DDB866"/>
+    <path d="M276 380 L312 300" fill="none" stroke="#8A6A4A" stroke-width="5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="314" cy="296" r="7" fill="#DDB866"/></svg></span><span><span class="label muted">No. 033 · Clay</span><span class="r-title">Frog Wizard</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="032 32 toadstool trinket dish clay polymer clay, resin finish  mushroom folk" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v227" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v227)"/><ellipse cx="200" cy="350" rx="150" ry="14" fill="#000" opacity=".16"/>
+    <path d="M60 300 C60 350 340 350 340 300 C340 330 60 330 60 300 Z" fill="#8F332A"/>
+    <ellipse cx="200" cy="300" rx="140" ry="44" fill="#B6493C"/>
+    <ellipse cx="200" cy="302" rx="112" ry="32" fill="#E9C9A8"/>
+    <ellipse cx="110" cy="290" rx="9" ry="5.3999999999999995" fill="#F4ECDD"/><ellipse cx="290" cy="296" rx="8" ry="4.8" fill="#F4ECDD"/><ellipse cx="160" cy="276" rx="6" ry="3.5999999999999996" fill="#F4ECDD"/><ellipse cx="246" cy="278" rx="7" ry="4.2" fill="#F4ECDD"/><ellipse cx="200" cy="330" rx="6" ry="3.5999999999999996" fill="#F4ECDD"/><ellipse cx="92" cy="312" rx="5" ry="3" fill="#F4ECDD"/><ellipse cx="312" cy="314" rx="5" ry="3" fill="#F4ECDD"/>
+    <circle cx="214" cy="300" r="14" fill="none" stroke="#C9A646" stroke-width="4"/><path d="M200 300 C192 294 180 298 176 306" fill="none" stroke="#C9A646" stroke-width="2"/></svg></span><span><span class="label muted">No. 032 · Clay</span><span class="r-title">Toadstool Trinket Dish</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="031 31 moth plush textile faux fur and felt, hand-sewn  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v228" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v228)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
+    <path d="M196 280 C150 210 80 214 70 262 C66 296 110 318 160 316 C120 330 104 362 120 384 C150 384 180 356 194 318 Z" fill="#C9B79C"/>
+    <path d="M204 280 C250 210 320 214 330 262 C334 296 290 318 240 316 C280 330 296 362 280 384 C250 384 220 356 206 318 Z" fill="#C9B79C"/>
+    <circle cx="124" cy="262" r="16" fill="#8D7A5E"/><circle cx="276" cy="262" r="16" fill="#8D7A5E"/><circle cx="124" cy="262" r="7" fill="#EDE3D0"/><circle cx="276" cy="262" r="7" fill="#EDE3D0"/>
+    <ellipse cx="200" cy="318" rx="34" ry="62" fill="#EDE3D0"/>
+    <path d="M172 300 C190 306 210 306 228 300 M170 326 C190 332 210 332 230 326 M174 352 C190 358 210 358 226 352" fill="none" stroke="#D7C8AE" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="200" cy="244" r="30" fill="#EDE3D0"/>
+    <path d="M190 218 C182 194 170 184 158 182 M210 218 C218 194 230 184 242 182" fill="none" stroke="#8D7A5E" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="188" cy="244" rx="4.800000000000001" ry="6" fill="#221E26"/><ellipse cx="212" cy="244" rx="4.800000000000001" ry="6" fill="#221E26"/><circle cx="189.2" cy="242.4" r="1.3" fill="#fff"/><circle cx="213.2" cy="242.4" r="1.3" fill="#fff"/><ellipse cx="178" cy="258" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="222" cy="258" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/></svg></span><span><span class="label muted">No. 031 · Textile</span><span class="r-title">Moth Plush</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="030 30 mothman figure clay polymer clay, acrylic paint  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v229" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v229)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+    <path d="M200 236 C150 196 80 196 60 240 C80 270 120 300 168 312 C130 330 110 360 116 384 C150 370 178 344 192 318 Z" fill="#3A3540"/>
+    <path d="M200 236 C250 196 320 196 340 240 C320 270 280 300 232 312 C270 330 290 360 284 384 C250 370 222 344 208 318 Z" fill="#3A3540"/>
+    <path d="M84 238 C120 236 160 252 196 276 M316 238 C280 236 240 252 204 276" fill="none" stroke="#4D4756" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M180 400 L184 300 C184 270 216 270 216 300 L220 400 Z" fill="#2B2730"/>
+    <ellipse cx="200" cy="244" rx="26" ry="32" fill="#2B2730"/>
+    <path d="M190 214 C182 196 176 186 166 180 M210 214 C218 196 224 186 234 180" fill="none" stroke="#2B2730" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="189" cy="242" rx="8" ry="10" fill="#D9443C"/><ellipse cx="211" cy="242" rx="8" ry="10" fill="#D9443C"/>
+    <circle cx="191" cy="239" r="2.4" fill="#FFD0C2"/><circle cx="213" cy="239" r="2.4" fill="#FFD0C2"/></svg></span><span><span class="label muted">No. 030 · Clay</span><span class="r-title">Mothman Figure</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Not for sale</span></a></li>
+        <li data-q="029 29 krampus ornament clay polymer clay, acrylic paint  christmas creatures" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v230" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v230)"/><path d="M200 40 L200 150" fill="none" stroke="#9C8F7A" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="36" r="8" fill="none" stroke="#C9A646" stroke-width="3"/>
+    <path d="M176 182 C160 160 154 140 164 122 C166 142 176 158 190 172 Z M224 182 C240 160 246 140 236 122 C234 142 224 158 210 172 Z" fill="#D8C8A6"/>
+    <circle cx="200" cy="206" r="56" fill="#4A3A33"/>
+    <path d="M166 204 C166 178 234 178 234 204 C234 240 214 256 200 256 C186 256 166 240 166 204 Z" fill="#8E4B3F"/>
+    <circle cx="184" cy="204" r="6" fill="#E9D27A"/><circle cx="216" cy="204" r="6" fill="#E9D27A"/><circle cx="184" cy="204" r="2.4" fill="#1F1714"/><circle cx="216" cy="204" r="2.4" fill="#1F1714"/>
+    <path d="M195 236 C193 254 203 262 199 274 C209 264 209 250 205 236 Z" fill="#C2566A"/>
+    <circle cx="200" cy="296" r="11" fill="#C9A646"/><path d="M200 262 L200 286" fill="none" stroke="#C9A646" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="label muted">No. 029 · Clay</span><span class="r-title">Krampus Ornament</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+        <li data-q="028 28 mushroom forest painting painting acrylic on canvas board, 9 × 12 in  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v231" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v231)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+    <rect x="88" y="88" width="224" height="294" fill="#5A4632"/>
+    <rect x="104" y="104" width="192" height="262" fill="#3E3A4E"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
+      <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#4A4538"/>
+      <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#2F2C24"/>
+      <rect x="148" y="336" width="4" height="13" fill="#E8DCC8"/><path d="M141 337 C141 327 159 327 159 337 Z" fill="#B6493C"/><rect x="174" y="344" width="4" height="10" fill="#E8DCC8"/><path d="M170 345 C170 338 182 338 182 345 Z" fill="#B6493C"/><rect x="234" y="330" width="4" height="14" fill="#E8DCC8"/><path d="M226 331 C226 320 246 320 246 331 Z" fill="#B6493C"/><rect x="260" y="342" width="4" height="10" fill="#E8DCC8"/><path d="M256 343 C256 336 268 336 268 343 Z" fill="#B6493C"/>
+           <path d="M130 300 L139 330 L121 330 Z" fill="#2A2C22"/><path d="M190 300 L199 330 L181 330 Z" fill="#2A2C22"/><path d="M214 300 L223 330 L205 330 Z" fill="#2A2C22"/><path d="M280 300 L289 330 L271 330 Z" fill="#2A2C22"/></svg></span><span><span class="label muted">No. 028 · Painting</span><span class="r-title">Mushroom Forest Painting</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
+      </ul>
+      <div data-none hidden><p class="h3">Nothing by that name yet.</p><p class="muted" style="margin-top:var(--s2)">Try a creature or a number, or <a class="link ext" href="#">ask me on Instagram</a>.</p></div>
     </div>
   </div>
 </dialog>
@@ -674,18 +1074,19 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <p class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Gathering III is open · 2 works available</p>
+        <p class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Gathering III is open · 3 works available</p>
+        <p class="label muted" style="margin-top:var(--s2)">Next market: Sat 12 Dec · Skowhegan, ME</p>
         <p class="h3" style="margin-top:var(--s4)">A letter when new work is ready.</p>
         <p style="margin-top:var(--s3)"><a class="link" href="#">Join the letter</a> <span class="muted">· only new work and gatherings</span></p>
-        <p class="label foot-social"><a class="link" href="#">Instagram ↗</a><a class="link" href="#">Facebook ↗</a></p>
+        <p class="label foot-social"><a class="link ext" href="#">Instagram</a><a class="link ext" href="#">Facebook</a></p>
       </div>
       <ul class="foot-links label">
-        <li><a href="works.html">Works</a></li><li><a href="works.html">Clay</a></li><li><a href="works.html">Painting</a></li>
-        <li><a href="works.html">Textile</a></li><li><a href="works.html">Series</a></li><li><a href="works.html">Available</a></li>
+        <li><a href="works.html">Works</a></li><li><a href="works.html#available">Available</a></li><li><a href="works.html#clay">Clay</a></li><li><a href="works.html#painting">Painting</a></li>
+        <li><a href="works.html#textile">Textile</a></li><li><a href="sightings.html">Sightings</a></li><li><a href="home.html#markets">Markets &amp; events</a></li>
       </ul>
       <ul class="foot-links label">
         <li><a href="#">Practice</a></li><li><a href="#">Contact</a></li><li><a href="#">Care &amp; keeping</a></li>
-        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Markets &amp; events</a></li>
+        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
       </ul>
     </div>
     <div class="colophon">
@@ -834,6 +1235,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
       const more = document.querySelector('[data-more]');
       if (more) more.hidden = !more.querySelector('[data-card]:not([hidden])');
       document.body.classList.toggle('has-buybar', !empty);
+      document.body.classList.toggle('buybar-shown', !empty);
       dispatchEvent(new Event('resize'));
       paintHeader();
     };
@@ -900,6 +1302,351 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
 
   paintAdds();
   paintHeader();
+})();
+
+// Browsing and social behaviour for the mockups: the studio notice, search, the photo
+// gallery, the full-screen viewer (inspection and story), share pictures, the sightings
+// map, notify forms, calendar files and the purchase bar. Each part does nothing on pages
+// that don't have its markup.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Studio status. In the theme it comes from a Studio status entry; here a sample is kept.
+  const SKEY = 'chaniford-mock-studio';
+  const params = new URLSearchParams(location.search);
+  if (params.has('studio')) {
+    try { localStorage.setItem(SKEY, params.get('studio')); } catch (e) {}
+    params.delete('studio');
+    history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+  }
+  let studio = 'quiet';
+  try { studio = localStorage.getItem(SKEY) || 'quiet'; } catch (e) {}
+  $$('[data-studio]').forEach((n) => { n.hidden = n.dataset.studio !== studio; });
+  $$('[data-studio-show]').forEach((n) => { n.hidden = !n.dataset.studioShow.split(' ').includes(studio); });
+  $$('[data-studio-hide]').forEach((n) => { n.hidden = n.dataset.studioHide.split(' ').includes(studio); });
+  $$('[data-studio-pick]').forEach((a) => { if (a.dataset.studioPick === studio) a.setAttribute('aria-current', 'true'); });
+
+  // Search: results as you type. The theme uses Shopify's predictive search instead.
+  const sd = $('dialog.search');
+  if (sd) {
+    const input = $('input', sd);
+    const items = $$('[data-q]', sd);
+    const hint = $('[data-hint]', sd);
+    const none = $('[data-none]', sd);
+    const count = $('[data-count]', sd);
+    const run = () => {
+      const v = input.value.trim().toLowerCase().replace(/^no\.?\s*/, '');
+      let n = 0;
+      items.forEach((li) => {
+        const hit = v.length > 0 && li.dataset.q.includes(v);
+        li.hidden = !hit;
+        if (hit) n++;
+      });
+      hint.hidden = v.length > 0;
+      none.hidden = !(v.length > 0 && n === 0);
+      count.textContent = v ? (n === 1 ? '1 work' : n + ' works') : '';
+    };
+    input.addEventListener('input', run);
+    $('form', sd).addEventListener('submit', (e) => e.preventDefault());
+    $$('[data-open-search]').forEach((b) => b.addEventListener('click', () => {
+      const menu = $('dialog.sheet[open]');
+      if (menu) menu.close();
+      sd.showModal();
+      input.focus();
+      run();
+    }));
+    $('[data-close]', sd).addEventListener('click', () => sd.close());
+    sd.addEventListener('click', (e) => { if (e.target === sd) sd.close(); });
+    $$('[data-fill]', sd).forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      input.value = a.dataset.fill;
+      input.focus();
+      run();
+    }));
+  }
+
+  // Full-screen viewer: inspection (manual) and the making-of story (tap through).
+  const vd = $('dialog.viewer');
+  let openViewer = () => {};
+  if (vd) {
+    const bars = $('.v-bars', vd);
+    const box = $('.v-img', vd);
+    const cap = $('[data-v-cap]', vd);
+    const meta = $('[data-v-meta]', vd);
+    const end = $('[data-v-end]', vd);
+    const pause = $('[data-v-pause]', vd);
+    const DUR = 5000;
+    let slides = [];
+    let at = 0;
+    let story = false;
+    let paused = false;
+    let t0 = 0;
+    let raf = 0;
+    const tick = (t) => {
+      if (!t0) t0 = t;
+      const p = Math.min(1, (t - t0) / DUR);
+      const on = bars.children[at];
+      if (on) on.style.setProperty('--p', p * 100 + '%');
+      if (p >= 1) { if (at < slides.length - 1) show(at + 1); else { pause.hidden = true; return; } }
+      else raf = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      cancelAnimationFrame(raf);
+      t0 = 0;
+      if (story && !reduced && !paused) raf = requestAnimationFrame(tick);
+    };
+    const show = (i) => {
+      at = Math.max(0, Math.min(slides.length - 1, i));
+      const s = slides[at];
+      box.className = 'v-img' + (s.sq ? ' sq' : '');
+      box.replaceChildren(s.img.cloneNode(true));
+      cap.textContent = s.cap;
+      meta.textContent = s.meta || (at + 1) + ' / ' + slides.length;
+      [...bars.children].forEach((b, j) => {
+        b.className = j < at ? 'done' : j === at ? 'on' : '';
+        b.style.setProperty('--p', story && (reduced || paused) && j === at ? '100%' : '0%');
+      });
+      end.hidden = !(story && at === slides.length - 1);
+      pause.hidden = !story || reduced || at === slides.length - 1;
+      run();
+    };
+    openViewer = (list, start, asStory) => {
+      slides = list;
+      story = asStory;
+      paused = false;
+      pause.textContent = 'Pause';
+      bars.replaceChildren(...list.map(() => { const s = document.createElement('span'); s.append(document.createElement('i')); return s; }));
+      bars.hidden = !asStory;
+      vd.setAttribute('aria-label', asStory ? 'How it was made' : 'Photos');
+      vd.showModal();
+      show(start);
+    };
+    $('.v-tap.prev', vd).addEventListener('click', () => show(at - 1));
+    $('.v-tap.next', vd).addEventListener('click', () => { if (at < slides.length - 1) show(at + 1); else if (!story) vd.close(); });
+    $('[data-v-close]', vd).addEventListener('click', () => vd.close());
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.textContent = paused ? 'Play' : 'Pause';
+      if (paused) cancelAnimationFrame(raf); else run();
+    });
+    vd.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      if (e.key === 'ArrowLeft') show(at - 1);
+    });
+    vd.addEventListener('close', () => cancelAnimationFrame(raf));
+  }
+
+  // Story: the timeline entries on the page
+  const tl = $('[data-story]');
+  if (tl) {
+    const list = $$('.tl', tl).map((li) => ({ img: $('.ph', li), cap: li.dataset.cap, meta: li.dataset.meta, sq: true }));
+    $$('[data-story-open]').forEach((b) => b.addEventListener('click', () => openViewer(list, 0, true)));
+  }
+
+  // Gallery: swipe on phones, thumbnails, count, tap a photo to inspect it
+  $$('[data-gallery]').forEach((g) => {
+    const track = $('.g-track', g);
+    const figs = $$('figure', track);
+    const thumbs = $$('.g-thumbs button', g);
+    const cnt = $('[data-g-count]', g);
+    const set = (i) => {
+      thumbs.forEach((t, j) => t.setAttribute('aria-current', String(i === j)));
+      if (cnt) cnt.textContent = (i + 1) + ' / ' + figs.length;
+    };
+    let pending = false;
+    track.addEventListener('scroll', () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; set(Math.round(track.scrollLeft / track.clientWidth)); });
+    });
+    thumbs.forEach((t, i) => t.addEventListener('click', () => {
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+      set(i);
+    }));
+    const list = figs.map((f) => ({ img: $('.ph', f), cap: $('figcaption', f).textContent.trim() }));
+    figs.forEach((f, i) => $('.mat', f).addEventListener('click', () => openViewer(list, i, false)));
+    set(0);
+  });
+
+  // Share pictures, drawn in the browser and sized for Instagram Stories
+  const shd = $('dialog.share');
+  if (shd) {
+    const cv = $('canvas', shd);
+    const ctx = cv.getContext('2d');
+    const d = shd.dataset;
+    const fileBtn = $('[data-share-file]', shd);
+    const copyBtn = $('[data-copy]', shd);
+    let mode = 'show';
+    let blob = null;
+    const toImage = (svg) => new Promise((res, rej) => {
+      const x = svg.cloneNode(true);
+      x.setAttribute('width', '800');
+      x.setAttribute('height', '1000');
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(x)], { type: 'image/svg+xml' }));
+      const im = new Image();
+      im.onload = () => { URL.revokeObjectURL(url); res(im); };
+      im.onerror = rej;
+      im.src = url;
+    });
+    const fit = (text, max, size, face) => {
+      let s = size;
+      do { ctx.font = face.replace('SIZE', s + 'px'); s -= 4; } while (ctx.measureText(text).width > max && s > 40);
+    };
+    const draw = async () => {
+      await Promise.all(['400 90px "IM Fell English"', 'italic 400 90px "IM Fell English"', '500 30px "IBM Plex Mono"', '400 30px "IBM Plex Mono"']
+        .map((f) => document.fonts.load(f).catch(() => {})));
+      const W = 1080;
+      const H = 1920;
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#3B3050'); g.addColorStop(0.6, '#2C2439'); g.addColorStop(1, '#1A1520');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      ctx.fillStyle = '#FFF8E6';
+      for (let i = 0; i < 90; i++) { ctx.globalAlpha = 0.2 + rnd() * 0.6; ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 0.8 + rnd() * 2.2, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#DDB866'; ctx.beginPath(); ctx.arc(900, 190, 52, 0, 7); ctx.fill();
+      ctx.fillStyle = '#3B3050'; ctx.beginPath(); ctx.arc(924, 172, 46, 0, 7); ctx.fill();
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#C4BCCE'; ctx.font = '500 30px "IBM Plex Mono"';
+      ctx.fillText(('Chani Ford · No. ' + d.no).toUpperCase(), 120, 200);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      const top = { hint: 'Hint, hint.', sighted: 'Sighted.' }[mode];
+      if (top) { ctx.fillStyle = '#F6F5F1'; ctx.font = 'italic 400 112px "IM Fell English"'; ctx.fillText(top, 116, 330); }
+      const src = $(mode === 'sighted' ? d.srcSighted : d.srcShow);
+      const y = 390;
+      ctx.fillStyle = '#F6F5F1'; ctx.fillRect(108, y - 12, 864, 1074);
+      try { ctx.drawImage(await toImage(src), 120, y, 840, 1050); } catch (e) { ctx.fillStyle = '#ECEAE3'; ctx.fillRect(120, y, 840, 1050); }
+      ctx.fillStyle = '#F6F5F1';
+      fit(d.title, 840, 96, '400 SIZE "IM Fell English"');
+      ctx.fillText(d.title, 116, 1580);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+      ctx.fillStyle = '#DDB866'; ctx.font = '500 34px "IBM Plex Mono"';
+      ctx.fillText((mode === 'sighted' ? d.sighted : d.status).toUpperCase(), 120, 1656);
+      ctx.fillStyle = '#C4BCCE'; ctx.font = '400 30px "IBM Plex Mono"';
+      ctx.fillText(mode === 'hint' ? 'ONE OF ONE · CHANIFORD.COM' : '@CHANIFORD · CHANIFORD.COM', 120, 1800);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+    };
+    const canFiles = (() => {
+      try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; }
+    })();
+    $('span', fileBtn).textContent = canFiles ? 'Share image' : 'Save image';
+    const open = (m) => {
+      mode = m;
+      $$('.seg button', shd).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      copyBtn.textContent = 'Copy link';
+      shd.showModal();
+      draw();
+    };
+    $$('[data-share]').forEach((b) => b.addEventListener('click', () => open(b.dataset.share)));
+    $$('.seg button', shd).forEach((b) => b.addEventListener('click', () => open(b.dataset.mode)));
+    $('[data-close]', shd).addEventListener('click', () => shd.close());
+    shd.addEventListener('click', (e) => { if (e.target === shd) shd.close(); });
+    fileBtn.addEventListener('click', async () => {
+      if (!blob) return;
+      const name = 'chaniford-' + d.no + '-' + mode + '.png';
+      const file = new File([blob], name, { type: 'image/png' });
+      if (canFiles) { try { await navigator.share({ files: [file], title: d.title }); } catch (e) {} return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    });
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = 'Link copied'; } catch (e) { copyBtn.textContent = 'Couldn’t copy'; }
+    });
+  }
+
+  // Sightings map: tap a moon, or step through with Previous and Next
+  $$('[data-map]').forEach((m) => {
+    const pins = $$('.pin', m);
+    const cards = $$('[data-sighting]', m);
+    const pos = $('[data-sight-pos]', m);
+    let cur = 0;
+    const pick = (i) => {
+      cur = (i + cards.length) % cards.length;
+      pins.forEach((p, j) => p.setAttribute('aria-pressed', String(cur === j)));
+      cards.forEach((c, j) => { c.hidden = cur !== j; });
+      if (pos) pos.textContent = (cur + 1) + ' of ' + cards.length;
+    };
+    pins.forEach((p, i) => p.addEventListener('click', () => pick(i)));
+    const prev = $('[data-sight-prev]', m);
+    const next = $('[data-sight-next]', m);
+    if (prev) prev.addEventListener('click', () => pick(cur - 1));
+    if (next) next.addEventListener('click', () => pick(cur + 1));
+  });
+
+  // Tell me when it's ready
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-notify-open]');
+    if (!b) return;
+    const f = b.nextElementSibling;
+    b.hidden = true;
+    f.hidden = false;
+    $('input', f).focus();
+  });
+  document.addEventListener('submit', (e) => {
+    const f = e.target.closest('[data-notify-form]');
+    if (!f) return;
+    e.preventDefault();
+    f.hidden = true;
+    f.parentElement.querySelector('[role="status"]').textContent = f.dataset.done;
+  });
+
+  // Care and shipping: folded on phones, open on wider screens
+  if (matchMedia('(min-width: 48em)').matches) $$('details.acc').forEach((x) => { x.open = true; });
+
+  // Markets: a calendar file for Apple Calendar, Outlook and Google
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ics]');
+    if (!b) return;
+    const d = b.dataset;
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//chaniford.com//markets//EN', 'BEGIN:VEVENT',
+      'UID:' + d.start + '@chaniford.com', 'DTSTAMP:20261205T120000Z', 'DTSTART;TZID=America/New_York:' + d.start,
+      'DTEND;TZID=America/New_York:' + d.end, 'SUMMARY:' + d.title, 'LOCATION:' + d.where, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'chani-ford-market.ics';
+    a.click();
+  });
+
+  // Purchase bar: only once the main Purchase button has scrolled away. A scroll check
+  // rather than an IntersectionObserver, so a jump past the button (an anchor link, a
+  // restored scroll position) still shows it.
+  const main = $('[data-main-buy]');
+  const bar = $('.work-bar');
+  if (main && bar) {
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const on = main.getBoundingClientRect().bottom < 0;
+      if (on === bar.classList.contains('is-shown')) return;
+      bar.classList.toggle('is-shown', on);
+      document.body.classList.toggle('buybar-shown', on);
+      dispatchEvent(new Event('resize'));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+    check();
+  }
+
+  // Works: filter links work in the mockup by hiding cards (the theme links to real collections)
+  const wv = $('[data-works]');
+  if (wv) {
+    const links = $$('[data-filter]');
+    const apply = () => {
+      const f = location.hash.slice(1);
+      const want = links.some((l) => l.dataset.filter === f) ? f : 'all';
+      links.forEach((l) => { if (l.dataset.filter === want) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
+      $$('[data-tags]', wv).forEach((c) => { c.hidden = want !== 'all' && !c.dataset.tags.split(' ').includes(want); });
+      $$('.year-group', wv).forEach((y) => { y.hidden = !$('[data-tags]:not([hidden])', y); });
+    };
+    addEventListener('hashchange', apply);
+    apply();
+  }
 })();
 
   const d = document.querySelector('dialog.sheet');
