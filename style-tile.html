@@ -32,8 +32,8 @@
     --fs-caption:clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem);
     --fs-label:clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);
 
-    --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem;
-    --gutter:clamp(1.25rem, 0.8333rem + 1.8519vw, 2.5rem);
+    --sp-half:.25rem; --sp-1:.5rem; --sp-2:1rem; --sp-3:1.5rem; --sp-4:2rem; --sp-5:2.5rem; --sp-6:3rem; --sp-8:4rem; --sp-10:5rem; --sp-12:6rem; --sp-16:8rem; --control:3rem; --control-s:2.5rem;
+    --gutter:clamp(1rem, .5rem + 2.2222vw, 2.5rem);
     --section:clamp(4rem, 2.3333rem + 7.4074vw, 9rem);
     --stack:clamp(2rem, 1.3333rem + 2.963vw, 4rem);
 
@@ -94,7 +94,7 @@
   h1,h2,h3,p,figure{margin:0}
   .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gutter)}
   .section{padding-block:var(--section)}
-  .stack>*+*{margin-top:var(--s4)}
+  .stack>*+*{margin-top:var(--sp-2)}
 
   .label{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
   .muted{color:var(--text-muted)}
@@ -112,10 +112,10 @@
   a.link:hover{text-decoration-color:var(--accent)}
   :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
-  .banner{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between;padding-block:var(--s3);border-bottom:1px solid var(--rule)}
+  .banner{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);justify-content:space-between;padding-block:var(--sp-2);border-bottom:1px solid var(--rule)}
 
   /* header */
-  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding-block:var(--s4);border-bottom:1px solid var(--rule)}
+  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding-block:var(--sp-2);border-bottom:1px solid var(--rule)}
   .wordmark{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-family:var(--display);font-style:italic;font-size:clamp(1.65rem, 1.25rem + 1.6vw, 2.5rem);line-height:1}
   .wordmark .mark{display:block;width:clamp(40px, 32px + 1.6vw, 52px)}
   .nav{display:none;gap:1.75rem}
@@ -123,12 +123,12 @@
   .menu-word{display:inline}
   @media (min-width:64em){.nav{display:flex}.menu-word{display:none}}
 
-  .gline{padding-block:var(--s3);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25em}
+  .gline{padding-block:var(--sp-2);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25em}
   .moon-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.45em}
 
   .spread{display:grid;gap:var(--stack);margin-top:var(--stack)}
   @media (min-width:64em){
-    .spread{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+    .spread{grid-template-columns:repeat(12,1fr);gap:var(--sp-3);align-items:start}
     .spread .plate-col{grid-column:1 / span 7}
     .spread .text-col{grid-column:9 / span 4}
     .spread.mirror .plate-col{grid-column:6 / span 7;grid-row:1}
@@ -138,15 +138,15 @@
   .plate-wrap{position:relative}
   .peek{position:absolute;right:12%;top:0;width:clamp(60px, 48px + 2vw, 84px);transform:translateY(calc(-100% + 5px))}
   .first-plate{margin-top:clamp(2.5rem, 2rem + 2vw, 3.75rem)}
-  .plate-caption{margin-top:var(--s3)}
-  .details{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s5)}
+  .plate-caption{margin-top:var(--sp-2)}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-top:var(--sp-3)}
   .details .plate{aspect-ratio:1}
 
   .numeral{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;color:var(--text-muted)}
-  .meta{display:flex;flex-wrap:wrap;gap:0 1em;margin-top:var(--s3)}
-  .text-col>*+*{margin-top:var(--s5)}
+  .meta{display:flex;flex-wrap:wrap;gap:0 1em;margin-top:var(--sp-2)}
+  .text-col>*+*{margin-top:var(--sp-3)}
 
-  .btn{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:48px;width:100%;padding:0 var(--s5);background:var(--action-bg);color:var(--action-text);border:0;border-radius:0;font-family:var(--mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .btn{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:var(--control);width:100%;padding:0 var(--sp-3);background:var(--action-bg);color:var(--action-text);border:0;border-radius:0;font-family:var(--mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
   .btn .arrow{display:inline-block;transition:transform var(--dur-quick) var(--ease-settle)}
   .btn:hover .arrow{transform:translateX(3px)}
   .btn[aria-disabled="true"]{background:transparent;color:var(--text);border:1px solid var(--rule-strong);cursor:default}
@@ -154,80 +154,80 @@
 
   /* specimen label */
   .specimen{border:1px solid var(--rule-strong);padding:3px;background:var(--bg-raised);container-type:inline-size}
-  .specimen-inner{border:1px solid var(--rule-strong);padding:var(--s4) var(--s4) var(--s2)}
-  .specimen-head{display:flex;justify-content:space-between;gap:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule-strong)}
+  .specimen-inner{border:1px solid var(--rule-strong);padding:var(--sp-2) var(--sp-2) var(--sp-1)}
+  .specimen-head{display:flex;justify-content:space-between;gap:var(--sp-2);padding-bottom:var(--sp-2);border-bottom:1px solid var(--rule-strong)}
   dl{margin:0} dd{margin:0}
-  .row{display:grid;grid-template-columns:1fr;gap:var(--s1);padding-block:var(--s2);border-top:1px solid var(--rule)}
-  @container (min-width:22rem){.row{grid-template-columns:8.5rem 1fr;gap:var(--s4);align-items:baseline}}
+  .row{display:grid;grid-template-columns:1fr;gap:var(--sp-half);padding-block:var(--sp-1);border-top:1px solid var(--rule)}
+  @container (min-width:22rem){.row{grid-template-columns:8.5rem 1fr;gap:var(--sp-2);align-items:baseline}}
   .row dt{color:var(--text-muted)}
   .price{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
   .data{font-family:var(--mono);font-size:clamp(0.8125rem, 0.7708rem + 0.1852vw, 0.9375rem);font-variant-numeric:tabular-nums lining-nums}
 
   /* apothecary label */
   .apoth{--cut:18px;position:relative;isolation:isolate;padding:4px;container-type:inline-size}
-  .text-col>.apoth{margin-top:var(--s7)}
+  .text-col>.apoth{margin-top:var(--sp-6)}
   .apoth::before,.apoth::after,.apoth-in::before,.apoth-in::after{content:"";position:absolute;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
   .apoth::before{--c:var(--cut);inset:0;background:var(--rule-strong);z-index:-4}
   .apoth::after{--c:calc(var(--cut) - .6px);inset:1px;background:var(--bg-raised);z-index:-3}
-  .apoth-in{position:relative;padding:var(--s6) var(--s5) var(--s4)}
+  .apoth-in{position:relative;padding:var(--sp-4) var(--sp-3) var(--sp-2)}
   .apoth-in::before{--c:calc(var(--cut) - 2.3px);inset:0;background:var(--rule-strong);z-index:-2}
   .apoth-in::after{--c:calc(var(--cut) - 2.9px);inset:1px;background:var(--bg-raised);z-index:-1}
   .apoth-crest{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);width:150px;padding-inline:8px;background:var(--bg)}
   .apoth-web{position:absolute;top:6px;right:6px;width:64px;pointer-events:none}
   .apoth-head{text-align:center}
-  .apoth-title{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem, 1.4rem + .8vw, 2.1rem);line-height:1.1;margin-top:var(--s2)}
-  .apoth-sub{font-family:var(--display);font-style:italic;color:var(--text-muted);margin-top:var(--s1)}
-  .apoth dl{margin-top:var(--s4)}
-  .apoth-foot{text-align:center;font-family:var(--display);font-style:italic;color:var(--text-muted);padding-top:var(--s3);border-top:1px solid var(--rule)}
+  .apoth-title{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem, 1.4rem + .8vw, 2.1rem);line-height:1.1;margin-top:var(--sp-1)}
+  .apoth-sub{font-family:var(--display);font-style:italic;color:var(--text-muted);margin-top:var(--sp-half)}
+  .apoth dl{margin-top:var(--sp-2)}
+  .apoth-foot{text-align:center;font-family:var(--display);font-style:italic;color:var(--text-muted);padding-top:var(--sp-2);border-top:1px solid var(--rule)}
 
   /* ornament rule */
-  .orn-rule{display:flex;align-items:center;gap:var(--s3)}
+  .orn-rule{display:flex;align-items:center;gap:var(--sp-2)}
   .orn-rule::before,.orn-rule::after{content:"";flex:1;border-top:1px solid var(--rule)}
   .orn-rule .illo{width:168px;flex:none}
 
   /* illustrations */
-  .illo-grid{display:grid;gap:var(--s7) 24px;margin-top:var(--s7);grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
+  .illo-grid{display:grid;gap:var(--sp-6) var(--sp-3);margin-top:var(--sp-6);grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
   .stage{height:210px;display:flex;align-items:flex-end;justify-content:center}
   .stage .illo{height:100%;width:auto;max-width:100%}
-  .illo-card figcaption{margin-top:var(--s4)}
-  .illo-card figcaption .label{display:block;margin-bottom:var(--s1)}
-  .night-strip{margin-top:var(--stack);padding:var(--s7) var(--s5);display:grid;gap:var(--s6) 24px;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+  .illo-card figcaption{margin-top:var(--sp-2)}
+  .illo-card figcaption .label{display:block;margin-bottom:var(--sp-half)}
+  .night-strip{margin-top:var(--stack);padding:var(--sp-6) var(--sp-3);display:grid;gap:var(--sp-4) var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
   .night-strip .stage{height:180px}
-  .how{display:grid;gap:var(--s6);margin-top:var(--stack)}
+  .how{display:grid;gap:var(--sp-4);margin-top:var(--stack)}
   @media (min-width:64em){.how{grid-template-columns:repeat(3,1fr)}}
-  .how.two{margin-top:var(--s7)}
+  .how.two{margin-top:var(--sp-6)}
   @media (min-width:64em){.how.two{grid-template-columns:repeat(2,1fr)}}
-  .how ul{margin:var(--s3) 0 0;padding-left:1.1em}
-  .how li+li{margin-top:var(--s2)}
-  .mini{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);margin-top:var(--s4);align-items:center}
+  .how ul{margin:var(--sp-2) 0 0;padding-left:1.1em}
+  .how li+li{margin-top:var(--sp-1)}
+  .mini{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-2);align-items:center}
   .mini .moon-ico{width:1.4em;height:1.4em}
 
-  .swatch-group{margin-top:var(--s6)}
+  .swatch-group{margin-top:var(--sp-4)}
   .swatch-group+.swatch-group{margin-top:var(--stack)}
-  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:var(--s5) 24px;margin-top:var(--s5)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:var(--sp-3) var(--sp-3);margin-top:var(--sp-3)}
   .chip{height:5.5rem;border:1px solid var(--fog)}
-  .swatch p{margin-top:var(--s2)}
+  .swatch p{margin-top:var(--sp-1)}
   .swatch .name{font-size:1.0625rem;line-height:1.2}
   .swatch .small{font-size:var(--fs-caption);line-height:1.4;color:var(--text-muted)}
 
-  .rooms{display:grid;gap:24px;margin-top:var(--s6)}
+  .rooms{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
   @media (min-width:48em){.rooms{grid-template-columns:repeat(2,1fr)}}
   @media (min-width:80em){.rooms{grid-template-columns:repeat(4,1fr)}}
-  .room{padding:var(--s6) var(--s5);border:1px solid var(--rule)}
-  .room>*+*{margin-top:var(--s4)}
+  .room{padding:var(--sp-4) var(--sp-3);border:1px solid var(--rule)}
+  .room>*+*{margin-top:var(--sp-2)}
   .room-illo{height:120px;display:flex;align-items:flex-end}
   .room-illo .illo{height:100%;width:auto;max-width:100%}
 
-  .scale-row{display:grid;gap:var(--s2);padding-block:var(--s5);border-top:1px solid var(--rule)}
-  @media (min-width:48em){.scale-row{grid-template-columns:11rem 1fr;gap:var(--s5);align-items:baseline}}
+  .scale-row{display:grid;gap:var(--sp-1);padding-block:var(--sp-3);border-top:1px solid var(--rule)}
+  @media (min-width:48em){.scale-row{grid-template-columns:11rem 1fr;gap:var(--sp-3);align-items:baseline}}
 
   .ledger{margin-top:var(--stack)}
-  .ledger a{display:grid;grid-template-columns:48px 1fr;gap:var(--s2) var(--s4);align-items:center;padding-block:var(--s3);border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+  .ledger a{display:grid;grid-template-columns:48px 1fr;gap:var(--sp-1) var(--sp-2);align-items:center;padding-block:var(--sp-2);border-top:1px solid var(--rule);color:inherit;text-decoration:none}
   .ledger a:hover .ltitle{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .ledger .thumb{width:48px;aspect-ratio:1;background:var(--bg-raised);border:1px solid var(--rule)}
   .ledger .lmain{display:grid;gap:2px}
   @media (min-width:48em){.ledger a{grid-template-columns:64px 5rem 1fr 1fr 12rem}.ledger .thumb{width:64px}.ledger .lmain{display:contents}}
-  .status-list{display:grid;gap:var(--s3);margin-top:var(--s5)}
+  .status-list{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
 
   .shelf-wrap{max-width:920px;margin-inline:auto}
 
@@ -394,9 +394,9 @@
   <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
 </svg></div>
     <p class="label muted" style="margin-top:var(--stack)">02 §10</p>
-    <h2 class="h2" style="margin-top:var(--s3)">Illustration &amp; ornament</h2>
-    <p class="lede measure" style="margin-top:var(--s4)">A small cast for a witch’s homestead: cats, a bunny, a hen in a hat, moons, herbs and the apothecary shelf. One ink line, soft fills from the palette, a little beeswax gold.</p>
-    <p class="measure muted" style="margin-top:var(--s3)">These are placeholder drawings to show what’s possible. The final set would be drawn by Chani herself or by an illustrator she chooses, following the same rules.</p>
+    <h2 class="h2" style="margin-top:var(--sp-2)">Illustration &amp; ornament</h2>
+    <p class="lede measure" style="margin-top:var(--sp-2)">A small cast for a witch’s homestead: cats, a bunny, a hen in a hat, moons, herbs and the apothecary shelf. One ink line, soft fills from the palette, a little beeswax gold.</p>
+    <p class="measure muted" style="margin-top:var(--sp-2)">These are placeholder drawings to show what’s possible. The final set would be drawn by Chani herself or by an illustrator she chooses, following the same rules.</p>
 
     <div class="illo-grid">
       <figure class="illo-card"><div class="stage"><svg class="illo illo-jar" viewBox="0 0 160 160" role="img" aria-label="A cat peeking out of a lidded jar">
@@ -557,16 +557,16 @@
   <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
 </svg></div></figure>
     </div>
-    <p class="caption" style="margin-top:var(--s3)">In the Night room the same drawings become black cats with beeswax eyes. Nothing is redrawn: the colours come from the room.</p>
+    <p class="caption" style="margin-top:var(--sp-2)">In the Night room the same drawings become black cats with beeswax eyes. Nothing is redrawn: the colours come from the room.</p>
 
     <div class="how two">
       <div>
         <p class="label">A little life</p>
-        <p class="measure" style="margin-top:var(--s3)">The cats blink now and then, the moon cat’s z’s drift up, the candle flickers, the shelf cat’s tail sways and the stars twinkle. It’s all slow and small, and it switches off completely for anyone whose phone or computer is set to reduce motion.</p>
+        <p class="measure" style="margin-top:var(--sp-2)">The cats blink now and then, the moon cat’s z’s drift up, the candle flickers, the shelf cat’s tail sways and the stars twinkle. It’s all slow and small, and it switches off completely for anyone whose phone or computer is set to reduce motion.</p>
       </div>
       <div>
         <p class="label">Chani’s own drawings</p>
-        <p class="measure" style="margin-top:var(--s3)">Every drawing is a slot. In Shopify’s theme editor, Chani uploads her own drawing (scanned from paper or drawn on an iPad, saved as a see-through PNG) and it replaces the placeholder. Empty slots keep these. No code, no help needed.</p>
+        <p class="measure" style="margin-top:var(--sp-2)">Every drawing is a slot. In Shopify’s theme editor, Chani uploads her own drawing (scanned from paper or drawn on an iPad, saved as a see-through PNG) and it replaces the placeholder. Empty slots keep these. No code, no help needed.</p>
       </div>
     </div>
 
@@ -576,8 +576,8 @@
         <div class="mini label">
           <span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M5.01 13.2 A6 6 0 1 0 5.01 2.8 A5.2 5.2 0 0 1 5.01 13.2 Z"/></svg>Opens</span><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available</span><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span><span><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Studio collection</span>
         </div>
-        <p class="caption" style="margin-top:var(--s3)">Status marks become moon phases. The words always stay.</p>
-        <div class="orn-rule" style="margin-top:var(--s5)"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+        <p class="caption" style="margin-top:var(--sp-2)">Status marks become moon phases. The words always stay.</p>
+        <div class="orn-rule" style="margin-top:var(--sp-3)"><svg class="illo illo-rule" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
   <path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
   <path class="b" transform="translate(42 16.6) rotate(200)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(36 17.2) rotate(150)" d="M0 0 C1.95 -2.47 4.88 -2.47 6.5 0 C4.88 2.47 1.95 2.47 0 0 Z"/><path class="b" transform="translate(29 16.6) rotate(205)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/><path class="b" transform="translate(23 15.4) rotate(152)" d="M0 0 C1.65 -2.09 4.13 -2.09 5.5 0 C4.13 2.09 1.65 2.09 0 0 Z"/>
   <g transform="translate(120 0) scale(-1 1)"><path class="k" d="M50 15 C42 17.5 30 17.5 16 12"/>
@@ -585,7 +585,7 @@
   <path class="c" d="M59.57 7.01 A7 7 0 1 0 66.84 15.5 A5.6 5.6 0 0 1 59.57 7.01 Z"/>
   <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
 </svg></div>
-        <p class="caption" style="margin-top:var(--s3)">Herb-and-moon rule between sections, and as the crest on the apothecary label.</p>
+        <p class="caption" style="margin-top:var(--sp-2)">Herb-and-moon rule between sections, and as the crest on the apothecary label.</p>
       </div>
       <div>
         <p class="label">Where drawings go</p>
@@ -619,27 +619,27 @@
   <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
 </svg></div>
     <p class="label muted" style="margin-top:var(--stack)">02 §2.1</p>
-    <h2 class="h2" style="margin-top:var(--s3)">Palette</h2>
-    <p class="measure muted" style="margin-top:var(--s4)">Contrast ratios are measured (WCAG relative luminance). AA needs 4.5 for body text and 3.0 for large text and UI marks.</p>
+    <h2 class="h2" style="margin-top:var(--sp-2)">Palette</h2>
+    <p class="measure muted" style="margin-top:var(--sp-2)">Contrast ratios are measured (WCAG relative luminance). AA needs 4.5 for body text and 3.0 for large text and UI marks.</p>
 
     <div class="swatch-group">
-      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Neutrals — the black &amp; white</p>
+      <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Neutrals — the black &amp; white</p>
       <div class="swatches"><div class="swatch"><div class="chip" style="background:#F6F5F1"></div><p class="name">paper</p><p class="label">#F6F5F1</p><p class="small">Primary light surface · ink 16.85</p></div><div class="swatch"><div class="chip" style="background:#ECEAE3"></div><p class="name">vellum</p><p class="label">#ECEAE3</p><p class="small">Raised light · mats, labels · ink 15.27</p></div><div class="swatch"><div class="chip" style="background:#D9D6D9"></div><p class="name">fog</p><p class="label">#D9D6D9</p><p class="small">Hairlines only · never text</p></div><div class="swatch"><div class="chip" style="background:#9C97A1"></div><p class="name">ash</p><p class="label">#9C97A1</p><p class="small">Muted text on dark · 6.28 on nightshade</p></div><div class="swatch"><div class="chip" style="background:#56515C"></div><p class="name">slate</p><p class="label">#56515C</p><p class="small">Secondary text on light · 7.06 · 4.77 on the deepest sky</p></div><div class="swatch"><div class="chip" style="background:#2D2A31"></div><p class="name">charcoal</p><p class="label">#2D2A31</p><p class="small">Soft black · drawing ink · paper on it 12.94</p></div><div class="swatch"><div class="chip" style="background:#16131A"></div><p class="name">ink</p><p class="label">#16131A</p><p class="small">Primary text on light</p></div><div class="swatch"><div class="chip" style="background:#0D0B10"></div><p class="name">black</p><p class="label">#0D0B10</p><p class="small">Inspection view only</p></div></div>
     </div>
     <div class="swatch-group">
-      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Nightshade — the darks</p>
+      <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Nightshade — the darks</p>
       <div class="swatches"><div class="swatch"><div class="chip" style="background:#1A1520"></div><p class="name">nightshade</p><p class="label">#1A1520</p><p class="small">Night surface, footer, buttons · paper on it 16.42</p></div><div class="swatch"><div class="chip" style="background:#292130"></div><p class="name">dusk</p><p class="label">#292130</p><p class="small">Raised night · black-cat fur · paper 14.21</p></div><div class="swatch"><div class="chip" style="background:#3D3347"></div><p class="name">bruise</p><p class="label">#3D3347</p><p class="small">Hairlines on night · plum hills</p></div><div class="swatch"><div class="chip" style="background:#ABA2B6"></div><p class="name">smoke</p><p class="label">#ABA2B6</p><p class="small">Muted text on night · 7.32</p></div></div>
     </div>
     <div class="swatch-group">
-      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Dusty lavenders &amp; moth</p>
+      <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Dusty lavenders &amp; moth</p>
       <div class="swatches"><div class="swatch"><div class="chip" style="background:#4B3F5F"></div><p class="name">heather</p><p class="label">#4B3F5F</p><p class="small">Accent &amp; focus on light · witch hats · 8.85</p></div><div class="swatch"><div class="chip" style="background:#7E7096"></div><p class="name">thistle</p><p class="label">#7E7096</p><p class="small">Ornament / large only · 4.14</p></div><div class="swatch"><div class="chip" style="background:#B7AACB"></div><p class="name">lavender</p><p class="label">#B7AACB</p><p class="small">Accent &amp; focus on dark · 8.21</p></div><div class="swatch"><div class="chip" style="background:#EAE5F0"></div><p class="name">lavender-mist</p><p class="label">#EAE5F0</p><p class="small">Pale band · heather 7.80</p></div><div class="swatch"><div class="chip" style="background:#EFE5E6"></div><p class="name">moth</p><p class="label">#EFE5E6</p><p class="small">Pale band, dried-rose · heather 7.82</p></div></div>
     </div>
     <div class="swatch-group">
-      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Greens — accents now, not the brand</p>
+      <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Greens — accents now, not the brand</p>
       <div class="swatches"><div class="swatch"><div class="chip" style="background:#2E4A36"></div><p class="name">moss</p><p class="label">#2E4A36</p><p class="small">Sage room actions only · 8.96</p></div><div class="swatch"><div class="chip" style="background:#557560"></div><p class="name">fern</p><p class="label">#557560</p><p class="small">Large text &amp; UI marks only · 4.70</p></div><div class="swatch"><div class="chip" style="background:#A9BBA8"></div><p class="name">lichen</p><p class="label">#A9BBA8</p><p class="small">Rarely used</p></div><div class="swatch"><div class="chip" style="background:#DFE5DB"></div><p class="name">sage-mist</p><p class="label">#DFE5DB</p><p class="small">Optional Sage band · moss 7.62</p></div></div>
     </div>
     <div class="swatch-group">
-      <hr class="rule"><p class="label" style="margin-top:var(--s3)">Drawing colours — illustration only, never text</p>
+      <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Drawing colours — illustration only, never text</p>
       <div class="swatches"><div class="swatch"><div class="chip" style="background:#DDB866"></div><p class="name">beeswax</p><p class="label">#DDB866</p><p class="small">Moons, flames, stars, lanterns, glowing eyes</p></div><div class="swatch"><div class="chip" style="background:#CDC3DD"></div><p class="name">lavender tint</p><p class="label">#CDC3DD</p><p class="small">The jar, lavender buds, shade</p></div><div class="swatch"><div class="chip" style="background:#EBC9D2"></div><p class="name">rose tint</p><p class="label">#EBC9D2</p><p class="small">Blush, inner ears</p></div><div class="swatch"><div class="chip" style="background:#BACBB6"></div><p class="name">sage tint</p><p class="label">#BACBB6</p><p class="small">Leaves and sprigs</p></div><div class="swatch"><div class="chip" style="background:#FFFDF9"></div><p class="name">cream</p><p class="label">#FFFDF9</p><p class="small">White fur, labels, eggs</p></div></div>
     </div>
   </div>
@@ -657,7 +657,7 @@
   <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
 </svg></div>
     <p class="label muted" style="margin-top:var(--stack)">02 §2.2</p>
-    <h2 class="h2" style="margin-top:var(--s3)">Rooms</h2>
+    <h2 class="h2" style="margin-top:var(--sp-2)">Rooms</h2>
     <div class="rooms">
       <div class="room" data-room="paper">
         <div class="room-illo"><svg class="illo illo-jar" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
@@ -785,9 +785,9 @@
   <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
 </svg></div>
     <p class="label muted" style="margin-top:var(--stack)">02 §3</p>
-    <h2 class="h2" style="margin-top:var(--s3)">Type: IM Fell English, Newsreader &amp; IBM Plex Mono</h2>
-    <p class="measure muted" style="margin-top:var(--s4)">IM Fell is cut from 17th-century types, the letterpress of old herbals. It sets the titles; Newsreader carries the reading; Plex Mono types the labels.</p>
-    <div style="margin-top:var(--s5)">
+    <h2 class="h2" style="margin-top:var(--sp-2)">Type: IM Fell English, Newsreader &amp; IBM Plex Mono</h2>
+    <p class="measure muted" style="margin-top:var(--sp-2)">IM Fell is cut from 17th-century types, the letterpress of old herbals. It sets the titles; Newsreader carries the reading; Plex Mono types the labels.</p>
+    <div style="margin-top:var(--sp-3)">
       <div class="scale-row"><span class="label muted">Display · Fell · 64→144</span><span style="font-family:var(--display);font-size:var(--fs-display);line-height:.95">III</span></div>
       <div class="scale-row"><span class="label muted">H1 · Fell · 40→72</span><span class="h1">Krampus Figure</span></div>
       <div class="scale-row"><span class="label muted">H2 · Fell · 28→44</span><span class="h2">From Gathering III</span></div>
@@ -814,7 +814,7 @@
   <path class="cf tw" d="M8 8.4 Q8.52 10.48 10.6 11 Q8.52 11.52 8 13.6 Q7.48 11.52 5.4 11 Q7.48 10.48 8 8.4 Z"/><path class="cf tw" d="M112 8.4 Q112.52 10.48 114.6 11 Q112.52 11.52 112 13.6 Q111.48 11.52 109.4 11 Q111.48 10.48 112 8.4 Z"/>
 </svg></div>
     <p class="label muted" style="margin-top:var(--stack)">02 §7</p>
-    <h2 class="h2" style="margin-top:var(--s3)">Status marks &amp; the works index</h2>
+    <h2 class="h2" style="margin-top:var(--sp-2)">Status marks &amp; the works index</h2>
     <div class="status-list">
       <span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M5.01 13.2 A6 6 0 1 0 5.01 2.8 A5.2 5.2 0 0 1 5.01 13.2 Z"/></svg>Opens Sun 14 Dec, 10:00 ET</span>
       <span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available</span>
@@ -823,17 +823,17 @@
     </div>
 
     <div class="ledger">
-      <p class="label" style="padding-bottom:var(--s3)">2026 · 14 works</p>
+      <p class="label" style="padding-bottom:var(--sp-2)">2026 · 14 works</p>
       <a href="#" onclick="return false"><span class="thumb"></span><span class="lmain"><span class="label">No. 015</span><span class="ltitle">Haunted Barn at Night</span><span class="label muted">Painting · acrylic on canvas</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected · 19 Dec</span></span></a>
       <a href="#" onclick="return false"><span class="thumb"></span><span class="lmain"><span class="label">No. 014</span><span class="ltitle">Krampus Figure</span><span class="label muted">Clay · polymer clay, acrylic</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected · 12 Dec</span></span></a>
-      <p class="label" style="padding-block:var(--s5) var(--s3);border-top:1px solid var(--rule)">2025 · 31 works</p>
+      <p class="label" style="padding-block:var(--sp-3) var(--sp-2);border-top:1px solid var(--rule)">2025 · 31 works</p>
       <a href="#" onclick="return false"><span class="thumb"></span><span class="lmain"><span class="label">No. 013</span><span class="ltitle">Bat Plushie</span><span class="label muted">Textile · minky fabric, hand-sewn</span><span class="label muted"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Studio collection</span></span></a>
     </div>
   </div>
 </section>
 
 <!-- footer -->
-<footer data-room="night" class="section" style="padding-block:var(--s7)">
+<footer data-room="night" class="section" style="padding-block:var(--sp-6)">
   <div class="wrap stack">
     <div class="shelf-wrap"><svg class="illo illo-shelf" viewBox="0 0 640 142" aria-hidden="true" focusable="false">
   <path class="cf tw" d="M206 17 Q207 21 211 22 Q207 23 206 27 Q205 23 201 22 Q205 21 206 17 Z"/><path class="cf tw" d="M348 26 Q348.8 29.2 352 30 Q348.8 30.8 348 34 Q347.2 30.8 344 30 Q347.2 29.2 348 26 Z"/><path class="cf tw" d="M476 35.5 Q476.9 39.1 480.5 40 Q476.9 40.9 476 44.5 Q475.1 40.9 471.5 40 Q475.1 39.1 476 35.5 Z"/><path class="cf tw" d="M612 27 Q612.6 29.4 615 30 Q612.6 30.6 612 33 Q611.4 30.6 609 30 Q611.4 29.4 612 27 Z"/><path class="cf tw" d="M20 26.5 Q20.7 29.3 23.5 30 Q20.7 30.7 20 33.5 Q19.3 30.7 16.5 30 Q19.3 29.3 20 26.5 Z"/>
@@ -880,7 +880,7 @@
   <path class="k" d="M70 118 L70 126 C70 131 76 134 84 134 M570 118 L570 126 C570 131 564 134 556 134"/>
   <path class="w tail" d="M386 104 C392 110 393 122 389 130 C387 134 391 139 395 134.5 C399 128 399 112 392 101 Z"/>
 </svg></div>
-    <p class="label" style="margin-top:var(--s6)">Nothing for sale just now · Next gathering: early spring</p>
+    <p class="label" style="margin-top:var(--sp-4)">Nothing for sale just now · Next gathering: early spring</p>
     <hr class="rule">
     <p class="caption">Set in IM Fell English, Newsreader &amp; IBM Plex Mono. Sample content throughout; nothing here is a real work. The drawings are placeholders made for this preview.</p>
   </div>
