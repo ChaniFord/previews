@@ -475,10 +475,11 @@
   .sky .head-wrap,.sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
   .sky .site-head{border-bottom-color:rgba(22,19,26,.14)}
 
-  /* clouds: they rest at the end of main, above the horizon. While that spot is below the
-     screen, a script pins them to the bottom edge (position:fixed), in front of the page. */
+  /* clouds: they rest at the end of main, just above the horizon's top edge (the horizon
+     paints over anything lower). While that spot is below the screen, a script pins them to
+     the bottom edge (position:fixed), in front of the page. */
   .sky main{position:relative}
-  .cloud-dock{position:absolute;left:0;right:0;bottom:0;height:0;z-index:3;pointer-events:none}
+  .cloud-dock{position:absolute;left:0;right:0;bottom:clamp(40px, 6vw, 90px);height:0;z-index:3;pointer-events:none}
   .clouds{position:absolute;left:0;right:0;bottom:0;height:0}
   .clouds.is-pinned{position:fixed;bottom:var(--cloud-lift)}
   body{--cloud-lift:0px}
@@ -499,6 +500,60 @@
   }
   @keyframes cloud-a{from{transform:translate(0,0)}to{transform:translate(14px,-7px)}}
   @keyframes cloud-b{from{transform:translate(0,-4px)}to{transform:translate(-12px,3px)}}
+
+  /* the cloud with a face: one tap boops it, two make it giggle, three make it laugh */
+  .cloud-face{overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .cloud-face .cl-body{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
+  .illo .cl-face{display:none}
+  .cloud-face:not([data-mood]) .cl-face.rest,.cloud-face[data-mood="boop"] .cl-face.boop,
+  .cloud-face[data-mood="giggle"] .cl-face.giggle,.cloud-face[data-mood="laugh"] .cl-face.laugh{display:inline}
+  .illo .cl-eye{fill:#5E5276}
+  .illo .cl-glint{fill:#FFFFFF}
+  .illo .cl-mouth{fill:#7E5A7A}
+  .illo .cl-tongue{fill:#EBA9BC}
+  .illo .cl-squint{stroke:#8C7FA6;stroke-width:2.2}
+  .illo .cl-tear{fill:#CFE4F6;stroke:#A9C3DE;stroke-width:.8;opacity:0;transform-box:fill-box;transform-origin:50% 0}
+  .cloud-face .cl-blush{transform-box:fill-box;transform-origin:center}
+  .cloud-face[data-mood="giggle"] .cl-blush{fill:#E8BCC9;transform:scale(1.12)}
+  .cloud-face[data-mood="laugh"] .cl-blush{fill:#E5AABC;transform:scale(1.3,1.2)}
+  .cl-open{transform-box:fill-box;transform-origin:50% 0}
+  .cl-ha{position:absolute;z-index:1;font-family:var(--display);font-style:italic;font-size:calc(var(--s, 1) * clamp(16px, 11px + 1vw, 24px));line-height:1;white-space:nowrap;color:var(--heather);text-shadow:0 0 2px #FFFDF9,0 0 3px #FFFDF9,0 0 8px #FFFDF9;pointer-events:none;opacity:0;transform:translate(-50%,-14px) rotate(var(--rot));animation:cl-ha-in 1.2s ease-out forwards}
+  @keyframes cl-ha-in{10%,90%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:no-preference){
+    .cloud-face .cl-blush{transition:transform .25s var(--ease-settle),fill .25s}
+    .cloud-face[data-mood="boop"] .cl-body{animation:cl-boop .6s var(--ease-settle)}
+    .cloud-face[data-mood="giggle"] .cl-body{animation:cl-giggle .85s ease-in-out}
+    .cloud-face[data-mood="laugh"] .cl-body{animation:cl-laugh 2.4s ease-in-out}
+    .cloud-face[data-mood="laugh"] .cl-open{animation:cl-ha .3s ease-in-out 8}
+    .cloud-face[data-mood="laugh"] .cl-tear.l{animation:cl-tear-l .95s ease-out .2s 2}
+    .cloud-face[data-mood="laugh"] .cl-tear.r{animation:cl-tear-r .95s ease-out .35s 2}
+    .cl-ha{animation:cl-ha-up 1.25s var(--ease-settle) forwards}
+  }
+  @keyframes cl-boop{0%{transform:scale(1)}22%{transform:scale(1.12,.84)}50%{transform:scale(.94,1.08)}75%{transform:scale(1.03,.97)}100%{transform:scale(1)}}
+  @keyframes cl-giggle{0%{transform:rotate(0) scale(1)}15%{transform:rotate(-3deg) scale(1.06,.93)}35%{transform:rotate(3deg) scale(.97,1.04)}55%{transform:rotate(-2deg) scale(1.04,.95)}75%{transform:rotate(1deg) scale(.99,1.01)}100%{transform:rotate(0) scale(1)}}
+  @keyframes cl-laugh{
+    0%{transform:translateY(0) rotate(0) scale(1)}
+    6%{transform:translateY(0) rotate(0) scale(1.09,.88)}
+    12%{transform:translateY(-12px) rotate(-4deg) scale(.95,1.07)}
+    18%{transform:translateY(0) rotate(0) scale(1.09,.88)}
+    24%{transform:translateY(-12px) rotate(4deg) scale(.95,1.07)}
+    30%{transform:translateY(0) rotate(0) scale(1.08,.9)}
+    36%{transform:translateY(-10px) rotate(-3.5deg) scale(.96,1.06)}
+    42%{transform:translateY(0) rotate(0) scale(1.07,.91)}
+    48%{transform:translateY(-9px) rotate(3deg) scale(.96,1.05)}
+    54%{transform:translateY(0) rotate(0) scale(1.06,.93)}
+    60%{transform:translateY(-7px) rotate(-2.5deg) scale(.97,1.04)}
+    66%{transform:translateY(0) rotate(0) scale(1.05,.95)}
+    72%{transform:translateY(-5px) rotate(2deg) scale(.98,1.03)}
+    78%{transform:translateY(0) rotate(0) scale(1.04,.96)}
+    86%{transform:translateY(-2px) rotate(-1deg) scale(.99,1.01)}
+    93%{transform:translateY(0) rotate(0) scale(1.02,.98)}
+    100%{transform:translateY(0) rotate(0) scale(1)}
+  }
+  @keyframes cl-ha{0%,100%{transform:scale(1,.7)}50%{transform:scale(1.06,1.1)}}
+  @keyframes cl-tear-l{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1;transform:translate(-4px,-3px) scale(1)}100%{opacity:0;transform:translate(-12px,9px) scale(.8)}}
+  @keyframes cl-tear-r{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1;transform:translate(4px,-3px) scale(1)}100%{opacity:0;transform:translate(12px,9px) scale(.8)}}
+  @keyframes cl-ha-up{0%{opacity:0;transform:translate(-50%,0) rotate(var(--rot)) scale(.3)}18%{opacity:1;transform:translate(-50%,-12px) rotate(var(--rot)) scale(1.18)}34%{transform:translate(-50%,-16px) rotate(var(--rot)) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-46px) rotate(var(--rot)) scale(.92)}}
 
   /* horizon: the sky behind it is the page's, so it continues the lower sky's colours */
   .horizon{position:relative;z-index:1;display:block;margin-top:calc(-1 * clamp(40px, 6vw, 90px));background:var(--hz-bg);view-timeline-name:--hz}
@@ -922,18 +977,23 @@
 </svg></div>
   <div class="int-art int-crescent" data-show="evening"><svg class="illo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><radialGradient id="cr-halo"><stop offset="0" stop-color="#F3D9A8" stop-opacity=".45"/><stop offset="1" stop-color="#F3D9A8" stop-opacity="0"/></radialGradient></defs><circle class="cr-halo" cx="60" cy="60" r="60"/><path class="cr" d="M59.02 38.02 A22 22 0 1 0 81.06 66.36 A18 18 0 0 1 59.02 38.02 Z"/></svg></div>
   <div class="int-art int-sun" data-show="morning"><svg class="illo" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="sun-halo"><stop offset="0" stop-color="#FFE7B5" stop-opacity=".85"/><stop offset=".45" stop-color="#FFE7B5" stop-opacity=".28"/><stop offset="1" stop-color="#FFE7B5" stop-opacity="0"/></radialGradient></defs><circle class="sun-halo" cx="100" cy="100" r="100"/><g class="sun-rays"><path d="M140.0 100.0 L168.0 100.0"/><path d="M134.6 120.0 L148.5 128.0"/><path d="M120.0 134.6 L134.0 158.9"/><path d="M100.0 140.0 L100.0 156.0"/><path d="M80.0 134.6 L66.0 158.9"/><path d="M65.4 120.0 L51.5 128.0"/><path d="M60.0 100.0 L32.0 100.0"/><path d="M65.4 80.0 L51.5 72.0"/><path d="M80.0 65.4 L66.0 41.1"/><path d="M100.0 60.0 L100.0 44.0"/><path d="M120.0 65.4 L134.0 41.1"/><path d="M134.6 80.0 L148.5 72.0"/></g><circle class="sun-disc" cx="100" cy="100" r="30"/></svg></div>
-  <div class="int-art int-cloud c1" data-show="day"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+  <div class="int-art int-cloud c1" data-show="day"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><g class="cl-body">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
-  <path class="cl-line" d="M90 66 C92 69.5 96 69.5 98 66 M116 66 C118 69.5 122 69.5 124 66 M103 75 C105 77.5 109 77.5 111 75"/><ellipse class="cl-blush" cx="84" cy="74" rx="5.5" ry="2.8"/><ellipse class="cl-blush" cx="130" cy="74" rx="5.5" ry="2.8"/>
-</svg></div>
+  <ellipse class="cl-blush" cx="84" cy="74" rx="5.5" ry="2.8"/><ellipse class="cl-blush" cx="130" cy="74" rx="5.5" ry="2.8"/>
+  <g class="cl-face rest"><path class="cl-line" d="M90 66 C92 69.5 96 69.5 98 66 M116 66 C118 69.5 122 69.5 124 66 M103 75 C105 77.5 109 77.5 111 75"/></g>
+  <g class="cl-face boop"><circle class="cl-eye" cx="94" cy="67" r="3.2"/><circle class="cl-eye" cx="120" cy="67" r="3.2"/><circle class="cl-glint" cx="95.2" cy="65.8" r="1.1"/><circle class="cl-glint" cx="121.2" cy="65.8" r="1.1"/><ellipse class="cl-mouth" cx="107" cy="77" rx="2.2" ry="2.6"/></g>
+  <g class="cl-face giggle"><path class="cl-line" d="M90 69 C92 64.5 96 64.5 98 69 M116 69 C118 64.5 122 64.5 124 69 M101 74.5 C104 79.5 110 79.5 113 74.5"/></g>
+  <g class="cl-face laugh">
+    <path class="cl-line cl-squint" d="M90 63.5 L97.5 67 L90 70.5 M124 63.5 L116.5 67 L124 70.5"/>
+    <g class="cl-open"><path class="cl-mouth" d="M99 73 L115 73 C115 84.5 99 84.5 99 73 Z"/><ellipse class="cl-tongue" cx="107" cy="80" rx="3.6" ry="1.4"/></g>
+    <path class="cl-tear l" d="M86 64 C88 67 88 69.5 86 70 C84 69.5 84 67 86 64 Z"/><path class="cl-tear r" d="M128 64 C130 67 130 69.5 128 70 C126 69.5 126 67 128 64 Z"/>
+  </g></g></svg></div>
   <div class="int-art int-cloud c2" data-show="morning day"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
-  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
-  <path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/>
-</svg></div>
+  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/><path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/></svg></div>
   <div class="int-art int-flyer birds" data-show="morning day"><svg class="illo illo-flyer" viewBox="-14 -12 72 30" aria-hidden="true" focusable="false"><g transform="translate(0 2) scale(1.1)"><g class="bird-bob" style="animation-delay:-0s">
     <path class="hz-bird bwing-l" style="animation-delay:-0s" d="M0 0 C-2.6 -3.6 -6.6 -4.6 -11 -2.6"/>
     <path class="hz-bird bwing-r" style="animation-delay:-0s" d="M0 0 C2.6 -3.6 6.6 -4.6 11 -2.6"/></g></g><g transform="translate(24 -5) scale(0.8)"><g class="bird-bob" style="animation-delay:-0.3s">
@@ -948,17 +1008,22 @@
     <path class="hz-bat" d="M-2.2 -4 L-2 -7.6 L-.5 -5 Z M2.2 -4 L2 -7.6 L.5 -5 Z"/></g></g></svg></div>
 </div>
 <div class="nightfall"></div>
-<div class="cloud-dock" aria-hidden="true"><div class="clouds"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+<div class="cloud-dock" aria-hidden="true"><div class="clouds"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><g class="cl-body">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
-  <path class="cl-line" d="M90 66 C92 69.5 96 69.5 98 66 M116 66 C118 69.5 122 69.5 124 66 M103 75 C105 77.5 109 77.5 111 75"/><ellipse class="cl-blush" cx="84" cy="74" rx="5.5" ry="2.8"/><ellipse class="cl-blush" cx="130" cy="74" rx="5.5" ry="2.8"/>
-</svg></div><div class="cl right"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+  <ellipse class="cl-blush" cx="84" cy="74" rx="5.5" ry="2.8"/><ellipse class="cl-blush" cx="130" cy="74" rx="5.5" ry="2.8"/>
+  <g class="cl-face rest"><path class="cl-line" d="M90 66 C92 69.5 96 69.5 98 66 M116 66 C118 69.5 122 69.5 124 66 M103 75 C105 77.5 109 77.5 111 75"/></g>
+  <g class="cl-face boop"><circle class="cl-eye" cx="94" cy="67" r="3.2"/><circle class="cl-eye" cx="120" cy="67" r="3.2"/><circle class="cl-glint" cx="95.2" cy="65.8" r="1.1"/><circle class="cl-glint" cx="121.2" cy="65.8" r="1.1"/><ellipse class="cl-mouth" cx="107" cy="77" rx="2.2" ry="2.6"/></g>
+  <g class="cl-face giggle"><path class="cl-line" d="M90 69 C92 64.5 96 64.5 98 69 M116 69 C118 64.5 122 64.5 124 69 M101 74.5 C104 79.5 110 79.5 113 74.5"/></g>
+  <g class="cl-face laugh">
+    <path class="cl-line cl-squint" d="M90 63.5 L97.5 67 L90 70.5 M124 63.5 L116.5 67 L124 70.5"/>
+    <g class="cl-open"><path class="cl-mouth" d="M99 73 L115 73 C115 84.5 99 84.5 99 73 Z"/><ellipse class="cl-tongue" cx="107" cy="80" rx="3.6" ry="1.4"/></g>
+    <path class="cl-tear l" d="M86 64 C88 67 88 69.5 86 70 C84 69.5 84 67 86 64 Z"/><path class="cl-tear r" d="M128 64 C130 67 130 69.5 128 70 C126 69.5 126 67 128 64 Z"/>
+  </g></g></svg></div><div class="cl right"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
-  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
-  <path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/>
-</svg></div></div></div>
+  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/><path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/></svg></div></div></div>
 </main></div><div class="horizon" aria-hidden="true"><svg class="illo illo-horizon" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="hz-halo"><stop offset="0" class="hz-halo-0"/><stop offset=".45" class="hz-halo-1"/><stop offset="1" class="hz-halo-2"/></radialGradient></defs>
   <g class="hz-sun hz-sun-morning"><circle cx="600" cy="112" r="170" fill="url(#hz-halo)"/><g class="hz-rays"><path d="M638 112 L668 112"/><path d="M632.91 131 L646.77 139"/><path d="M619 144.91 L634 170.89"/><path d="M600 150 L600 166"/><path d="M581 144.91 L566 170.89"/><path d="M567.09 131 L553.23 139"/><path d="M562 112 L532 112"/><path d="M567.09 93 L553.23 85"/><path d="M581 79.09 L566 53.11"/><path d="M600 74 L600 58"/><path d="M619 79.09 L634 53.11"/><path d="M632.91 93 L646.77 85"/></g><circle class="hz-disc" cx="600" cy="112" r="28"/></g><g class="hz-sun hz-sun-day"><circle cx="1000" cy="50" r="110" fill="url(#hz-halo)"/><circle class="hz-disc" cx="1000" cy="50" r="18"/></g><g class="hz-sun hz-sun-evening"><circle cx="840" cy="140" r="210" fill="url(#hz-halo)"/><circle class="hz-disc" cx="840" cy="140" r="34"/></g>
