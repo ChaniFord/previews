@@ -117,33 +117,94 @@
   .mock-banner{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);justify-content:space-between;padding-block:var(--s2);font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--heather)}
   .mock-banner a{color:inherit}
 
-  /* header */
-  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding-block:var(--s3);border-bottom:1px solid var(--rule)}
-  .wordmark{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--display);font-style:italic;font-size:clamp(1.6rem,1.25rem + 1.4vw,2.3rem);line-height:1}
-  .wordmark .mark{width:clamp(38px,30px + 1.5vw,50px)}
-  .nav{display:none;gap:1.75rem}
+  /* header: one bar, the jar cat and wordmark at left, the tools at right; on desktop the
+     links sit in the middle. The dark tab is the one heavy mark at the top of the page. */
+  .skip{position:absolute;left:var(--gutter);top:-120px;z-index:60;padding:.7rem 1rem;background:var(--nightshade);color:var(--paper);font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  .skip:focus{top:8px}
+  main:focus{outline:none}
+  html{scroll-padding-top:5rem}
+  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-block:var(--s3);border-bottom:1px solid var(--rule)}
+  .wordmark{display:flex;align-items:center;gap:.55rem;min-width:0;text-decoration:none;font-family:var(--display);font-style:italic;font-size:clamp(1.4rem,1rem + 1.6vw,2.3rem);line-height:1;white-space:nowrap}
+  .wordmark .mark{flex:0 0 auto;width:clamp(32px,26px + 1.5vw,50px)}
+  .nav{display:none;gap:1.9rem}
   .nav a{text-decoration:none;padding-block:.5rem}
+  .nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.55em;text-decoration-color:var(--accent)}
   .nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.55em}
+  .head-tools{display:flex;align-items:center;gap:6px}
+  .tool{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-width:40px;min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;cursor:pointer}
+  .tool .mag{width:18px;height:18px}
+  .tool-word{display:none}
+  .tab{display:inline-flex;align-items:center;gap:.5em;min-height:40px;padding:0 .65rem;border:1px solid transparent;background:none;color:inherit;font:inherit;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
+  .tab.dark{background:var(--nightshade);border-color:var(--nightshade);color:var(--paper)}
+  .tab.dark:hover{background:var(--bruise);border-color:var(--bruise)}
+  .tab.outline{border-color:var(--rule-strong)}
+  .tab.outline:hover{background:var(--bg-raised)}
+  .tab.paper{background:var(--paper);border-color:var(--paper);color:var(--nightshade)}
+  .tab .moon-ico,.quick .moon-ico,.sheet-links .moon-ico{margin:0}
+  .count{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .35em;border-radius:1em;background:var(--beeswax);color:var(--nightshade);letter-spacing:0;font-variant-numeric:tabular-nums lining-nums}
+  .cta[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--beeswax)}
   .menu-btn{font:inherit;font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;background:none;border:0;color:inherit;min-height:44px;padding:0 .25rem;cursor:pointer}
-  .head-actions{display:flex;align-items:center;gap:var(--s4)}
-  .head-actions .order-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;letter-spacing:.08em}
-  @media (min-width:64em){.nav{display:flex}.menu-btn,.head-actions{display:none}}
+  @media (max-width:63.99em){.cta{display:none}}
+  /* small phones with something in the order: the jar cat alone stands for the name (still read out) */
+  @media (max-width:389.98px){.site-head:has(.tab.outline:not([hidden])) .wordmark>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+  @media (min-width:64em){
+    .site-head{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--s5)}
+    .site-head .nav{display:flex;justify-self:center;gap:1.25rem}
+    .head-tools{justify-self:end;gap:var(--s4)}
+    .tab{padding:0 .85rem}
+    .tool .mag{width:15px;height:15px}
+    .menu-tab{display:none}
+  }
+  /* wide screens: the links sit in the middle of the page and Search gets its word */
+  @media (min-width:90em){
+    .site-head{grid-template-columns:1fr auto 1fr}
+    .site-head .nav{gap:1.9rem}
+    .tool-word{display:inline}
+  }
+  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  .head-hold{position:relative}
+  .head-bar{position:relative}
+  .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
+  .head-bar.is-floating.is-shown{transform:none}
+  @media (prefers-reduced-motion:no-preference){.head-bar.can-slide{transition:transform .32s var(--ease-settle)}}
+  .is-floating .site-head{padding-block:6px;border-bottom:0}
+  .is-floating .wordmark{font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem)}
+  .is-floating .wordmark .mark{width:clamp(28px,24px + .9vw,36px)}
   .bump{animation:order-bump 1.4s var(--ease-settle)}
   @keyframes order-bump{0%{background:var(--select-bg);color:var(--select-text)}100%{background:transparent}}
   .running{padding-block:var(--s3);border-bottom:1px solid var(--rule)}
   .running a{text-decoration:none}
   .running a:hover{text-decoration:underline}
 
-  /* menu sheet */
+  /* menu sheet (phones and tablets): the night sky, opened from the Menu tab. Its bar matches
+     the page's, so Close sits exactly where Menu was. */
   dialog.sheet{margin:0;padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--text)}
-  dialog.sheet::backdrop{background:rgba(26,21,32,.45)}
-  .sheet-in{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s4) var(--gutter) calc(var(--s5) + env(safe-area-inset-bottom))}
-  .sheet-links a{display:block;text-decoration:none;font-family:var(--display);font-size:2.25rem;line-height:1.1;padding-top:var(--s4)}
-  .sheet-links .label{display:block;color:var(--text-muted);margin-top:.15rem}
-  .sheet-sub{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);padding-block:var(--s4);border-top:1px solid var(--rule);margin-top:var(--s5)}
+  dialog.sheet::backdrop{background:transparent}
+  .sheet-in{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(var(--s4) + env(safe-area-inset-bottom))}
+  .sheet-in>.wrap{width:100%}
+  .sheet-in .site-head{border-bottom-color:var(--rule)}
+  .sheet.from-float .site-head{padding-block:6px}
+  .sheet.from-float .wordmark{font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem)}
+  .sheet.from-float .wordmark .mark{width:clamp(28px,24px + .9vw,36px)}
+  .sheet-body{flex:1;width:100%}
+  .sheet-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:48px;margin-top:var(--s3);padding:0 0 0 .1rem;background:none;border:0;border-bottom:1px solid var(--rule-strong);color:var(--text-muted);font-family:var(--display);font-size:1.25rem;text-align:left;cursor:pointer}
+  .sheet-search .mag{width:18px;height:18px}
+  .sheet-links{margin-top:var(--s2)}
+  .sheet-links>a,.sheet-avail>a{display:block;text-decoration:none;font-family:var(--display);font-size:1.9rem;line-height:1.1;padding-top:var(--s3)}
+  .sheet-links [aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+  .sheet-links .label{display:flex;align-items:center;gap:.4em;color:var(--text-muted);margin-top:.2rem}
+  .sheet-thumbs{display:flex;gap:var(--s2);margin-top:var(--s3)}
+  .sheet-thumbs a{display:block;width:56px}
+  .sheet-thumbs .mat{display:block;aspect-ratio:1;overflow:hidden;background:var(--vellum)}
+  .sheet-thumbs svg{display:block;width:100%;height:100%;object-fit:cover}
+  .sheet-links>a.sheet-order{display:flex;align-items:center;gap:.4em}
+  .sheet-order .count{font-family:var(--mono);font-size:.9rem}
+  .sheet-sub{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);padding-block:var(--s3);border-top:1px solid var(--rule);margin-top:var(--s4)}
+  .sheet-sub+.sheet-sub{margin-top:0}
   .sheet-sub a{text-decoration:none}
-  .sheet-close{align-self:flex-end;min-height:44px}
-  .sheet-illo{width:110px;margin-top:var(--s6)}
+  .sheet-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:var(--s3)}
+  .sheet-illo{width:84px}
+  @media (min-width:64em){dialog.sheet{display:none}}
 
   /* moon marks */
   .moon-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.45em}
@@ -381,7 +442,9 @@
 
   /* the day sky: white at the top, slowly lavender */
   body.sky{background:#1F1929}
-  .skybox{position:relative;isolation:isolate;background:
+  /* not isolated: the floating header inside it has to paint above the horizon and footer.
+     Clipped sideways: the clouds tuck past the edges and mustn't widen the page on phones. */
+  .skybox{position:relative;overflow-x:clip;background:
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22g%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%20.075%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23g)%22%2F%3E%3C%2Fsvg%3E"),
     radial-gradient(60% 38% at 90% 6%, rgba(183,170,203,.5), transparent 70%),
     radial-gradient(55% 30% at 4% 40%, rgba(217,179,191,.3), transparent 70%),
@@ -390,7 +453,7 @@
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%20viewBox%3D%220%200%20480%20480%22%3E%3Ccircle%20cx%3D%220.0%22%20cy%3D%22442.0%22%20r%3D%220.89%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22350.1%22%20cy%3D%22255.7%22%20r%3D%220.93%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.79%22%2F%3E%3Ccircle%20cx%3D%22362.4%22%20cy%3D%22260.6%22%20r%3D%221.28%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%22392.0%22%20cy%3D%22116.2%22%20r%3D%220.97%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%22335.1%22%20cy%3D%2225.9%22%20r%3D%221.28%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%22442.8%22%20cy%3D%22387.6%22%20r%3D%220.72%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%22443.1%22%20cy%3D%22330.5%22%20r%3D%221.24%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.71%22%2F%3E%3Ccircle%20cx%3D%22437.8%22%20cy%3D%22436.0%22%20r%3D%220.97%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%22401.8%22%20cy%3D%22159.5%22%20r%3D%220.75%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22205.7%22%20cy%3D%22141.5%22%20r%3D%221.54%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.70%22%2F%3E%3Ccircle%20cx%3D%22350.1%22%20cy%3D%22421.4%22%20r%3D%220.66%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%22269.1%22%20cy%3D%22244.2%22%20r%3D%221.02%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22436.3%22%20cy%3D%2226.3%22%20r%3D%220.97%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%22318.9%22%20cy%3D%22443.7%22%20r%3D%221.11%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%22194.7%22%20cy%3D%22136.1%22%20r%3D%220.96%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.64%22%2F%3E%3Ccircle%20cx%3D%22159.6%22%20cy%3D%22255.2%22%20r%3D%221.21%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22435.1%22%20cy%3D%22219.8%22%20r%3D%221.46%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%22304.5%22%20cy%3D%22247.8%22%20r%3D%221.10%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.76%22%2F%3E%3Ccircle%20cx%3D%22451.0%22%20cy%3D%22190.4%22%20r%3D%221.31%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22281.7%22%20cy%3D%22168.3%22%20r%3D%220.93%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.63%22%2F%3E%3Ccircle%20cx%3D%22381.5%22%20cy%3D%22421.2%22%20r%3D%220.71%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.82%22%2F%3E%3Ccircle%20cx%3D%2237.3%22%20cy%3D%22195.3%22%20r%3D%220.75%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.49%22%2F%3E%3Ccircle%20cx%3D%22478.2%22%20cy%3D%22105.6%22%20r%3D%221.23%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22219.4%22%20cy%3D%22284.6%22%20r%3D%220.74%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.86%22%2F%3E%3Ccircle%20cx%3D%22424.6%22%20cy%3D%22427.5%22%20r%3D%221.49%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.86%22%2F%3E%3Ccircle%20cx%3D%22365.3%22%20cy%3D%22132.2%22%20r%3D%220.61%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%2236.5%22%20cy%3D%220.8%22%20r%3D%221.22%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22355.8%22%20cy%3D%22234.9%22%20r%3D%221.29%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.56%22%2F%3E%3C%2Fsvg%3E") repeat,
     linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 1.67%, rgba(254,254,254,1) 3.33%, rgba(253,252,252,1) 5%, rgba(252,251,251,1) 6.67%, rgba(251,250,250,1) 8.33%, rgba(251,250,250,1) 10%, rgba(250,249,250,1) 13%, rgba(249,247,248,1) 16%, rgba(247,245,247,1) 19%, rgba(245,243,246,1) 22%, rgba(244,241,244,1) 25%, rgba(243,240,244,1) 28%, rgba(242,239,244,1) 31.67%, rgba(240,237,242,1) 35.33%, rgba(238,233,241,1) 39%, rgba(236,230,240,1) 42.67%, rgba(234,228,238,1) 46.33%, rgba(233,227,238,1) 50%, rgba(232,226,237,1) 54.17%, rgba(230,223,236,1) 58.33%, rgba(227,219,235,1) 62.5%, rgba(224,216,233,1) 66.67%, rgba(222,213,232,1) 70.83%, rgba(221,212,231,1) 75%, rgba(220,211,230,1) 79.17%, rgba(218,209,229,1) 83.33%, rgba(216,205,227,1) 87.5%, rgba(214,202,225,1) 91.67%, rgba(212,200,224,1) 95.83%, rgba(211,199,223,1) 100%) top / 100% 7200px no-repeat,
     #D3C7DF}
-  .skybox::before,.skybox::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none}
+  .skybox::before,.skybox::after{content:"";position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none}
   .skybox::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22620%22%20height%3D%22620%22%20viewBox%3D%220%200%20620%20620%22%3E%3Ccircle%20cx%3D%220.1%22%20cy%3D%22277.1%22%20r%3D%221.37%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.47%22%2F%3E%3Ccircle%20cx%3D%22533.5%22%20cy%3D%22253.3%22%20r%3D%221.62%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%22292.8%22%20cy%3D%22174.6%22%20r%3D%221.26%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%2287.2%22%20cy%3D%22235.8%22%20r%3D%221.71%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.82%22%2F%3E%3Ccircle%20cx%3D%22237.2%22%20cy%3D%2252.5%22%20r%3D%221.26%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22367.3%22%20cy%3D%22343.8%22%20r%3D%221.57%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22190.9%22%20cy%3D%22493.7%22%20r%3D%221.01%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22357.1%22%20cy%3D%22442.1%22%20r%3D%221.02%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.62%22%2F%3E%3Ccircle%20cx%3D%22549.9%22%20cy%3D%22323.7%22%20r%3D%221.12%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.72%22%2F%3E%3Ccircle%20cx%3D%22594.6%22%20cy%3D%22198.7%22%20r%3D%222.08%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.46%22%2F%3E%3Ccircle%20cx%3D%22444.8%22%20cy%3D%22501.0%22%20r%3D%222.14%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22103.4%22%20cy%3D%22495.7%22%20r%3D%222.14%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.78%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M619.9%20492.22%20Q620.72%20495.48%20623.98%20496.3%20Q620.72%20497.12%20619.9%20500.38%20Q619.08%20497.12%20615.82%20496.3%20Q619.08%20495.48%20619.9%20492.22%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M158.1%20378.54%20Q158.71%20380.99%20161.16%20381.6%20Q158.71%20382.21%20158.1%20384.66%20Q157.49%20382.21%20155.04%20381.6%20Q157.49%20380.99%20158.1%20378.54%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M590.2%20511.72%20Q590.98%20514.82%20594.08%20515.6%20Q590.98%20516.38%20590.2%20519.48%20Q589.42%20516.38%20586.32%20515.6%20Q589.42%20514.82%20590.2%20511.72%20Z%22%2F%3E%3C%2Fsvg%3E") repeat}
   .skybox::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22540%22%20viewBox%3D%220%200%20540%20540%22%3E%3Ccircle%20cx%3D%220.1%22%20cy%3D%2213.7%22%20r%3D%221.45%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.70%22%2F%3E%3Ccircle%20cx%3D%22137.0%22%20cy%3D%2219.5%22%20r%3D%221.10%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.73%22%2F%3E%3Ccircle%20cx%3D%22336.9%22%20cy%3D%22268.9%22%20r%3D%221.98%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%2260.6%22%20cy%3D%22429.4%22%20r%3D%221.28%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.53%22%2F%3E%3Ccircle%20cx%3D%22235.7%22%20cy%3D%2295.6%22%20r%3D%221.98%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.69%22%2F%3E%3Ccircle%20cx%3D%22325.2%22%20cy%3D%22429.7%22%20r%3D%221.66%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.63%22%2F%3E%3Ccircle%20cx%3D%22249.4%22%20cy%3D%2264.5%22%20r%3D%221.14%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.47%22%2F%3E%3Ccircle%20cx%3D%22306.7%22%20cy%3D%2268.8%22%20r%3D%222.12%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.69%22%2F%3E%3Ccircle%20cx%3D%2219.7%22%20cy%3D%2249.5%22%20r%3D%222.12%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.70%22%2F%3E%3Ccircle%20cx%3D%22297.4%22%20cy%3D%22214.6%22%20r%3D%221.95%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.63%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M368.2%20318.75%20Q369.11%20322.39%20372.75%20323.3%20Q369.11%20324.21%20368.2%20327.85%20Q367.29%20324.21%20363.65%20323.3%20Q367.29%20322.39%20368.2%20318.75%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M176.7%20527.22%20Q177.64%20530.96%20181.38%20531.9%20Q177.64%20532.84%20176.7%20536.58%20Q175.76%20532.84%20172.02%20531.9%20Q175.76%20530.96%20176.7%20527.22%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M284.9%20184.42%20Q285.64%20187.36%20288.58%20188.1%20Q285.64%20188.84%20284.9%20191.78%20Q284.16%20188.84%20281.22%20188.1%20Q284.16%20187.36%20284.9%20184.42%20Z%22%2F%3E%3C%2Fsvg%3E") 170px 90px repeat}
   @media (prefers-reduced-motion:no-preference){
@@ -472,12 +535,18 @@
   :is(html[data-time="morning"],html[data-time="day"]) .pin::before{background:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.22),0 0 10px rgba(221,184,102,.45)}
   :is(html[data-time="morning"],html[data-time="day"]) .pin[aria-pressed="true"]::before{background:var(--nightshade);box-shadow:0 0 0 3px var(--beeswax)}
   .sky .buybar{background:var(--paper);box-shadow:0 -1px 0 var(--fog)}
-  .sky .head-wrap,.sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
+  .sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
+  .sky .head-wrap{position:relative;z-index:20}
+
+  /* the menu sheet is always the night sky; it spreads out from the Menu tab */
+  dialog.sheet{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%20viewBox%3D%220%200%20360%20360%22%3E%3Ccircle%20cx%3D%220.1%22%20cy%3D%22141.5%22%20r%3D%222.18%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.81%22%2F%3E%3Ccircle%20cx%3D%22303.6%22%20cy%3D%22351.8%22%20r%3D%222.11%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.83%22%2F%3E%3Ccircle%20cx%3D%22306.4%22%20cy%3D%22116.1%22%20r%3D%221.87%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%2225.0%22%20cy%3D%22150.3%22%20r%3D%221.23%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%22186.2%22%20cy%3D%22113.6%22%20r%3D%221.86%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%2242.1%22%20cy%3D%2256.8%22%20r%3D%221.18%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%22249.4%22%20cy%3D%22217.5%22%20r%3D%221.92%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.81%22%2F%3E%3Ccircle%20cx%3D%2220.2%22%20cy%3D%22269.6%22%20r%3D%221.39%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22273.8%22%20cy%3D%22340.6%22%20r%3D%221.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%22337.7%22%20cy%3D%224.6%22%20r%3D%221.76%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.89%22%2F%3E%3Ccircle%20cx%3D%2246.3%22%20cy%3D%22102.4%22%20r%3D%221.75%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22256.4%22%20cy%3D%22352.8%22%20r%3D%222.08%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%2265.2%22%20cy%3D%22321.4%22%20r%3D%221.51%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.71%22%2F%3E%3Ccircle%20cx%3D%22269.6%22%20cy%3D%2297.6%22%20r%3D%221.88%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.82%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M341%20285.71%20Q341.74%20288.66%20344.69%20289.4%20Q341.74%20290.14%20341%20293.09%20Q340.26%20290.14%20337.31%20289.4%20Q340.26%20288.66%20341%20285.71%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M173.9%2027.99%20Q174.84%2031.76%20178.61%2032.7%20Q174.84%2033.64%20173.9%2037.41%20Q172.96%2033.64%20169.19%2032.7%20Q172.96%2031.76%20173.9%2027.99%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M60.5%2024.77%20Q61.33%2028.07%2064.63%2028.9%20Q61.33%2029.73%2060.5%2033.03%20Q59.67%2029.73%2056.37%2028.9%20Q59.67%2028.07%2060.5%2024.77%20Z%22%2F%3E%3C%2Fsvg%3E") repeat,var(--nightshade)}
+  @media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:night-in .5s var(--ease-settle)}}
+  @keyframes night-in{from{clip-path:circle(22px at var(--mx,90%) var(--my,32px))}to{clip-path:circle(150vmax at var(--mx,90%) var(--my,32px))}}
   .sky .site-head{border-bottom-color:rgba(22,19,26,.14)}
 
-  /* clouds: they rest at the end of main, just above the horizon's top edge (the horizon
-     paints over anything lower). While that spot is below the screen, a script pins them to
-     the bottom edge (position:fixed), in front of the page. */
+  /* clouds: they rest at the end of main, just above the horizon's top edge. While that spot
+     is below the screen, a script pins them to the bottom edge (position:fixed), in front of
+     the page. */
   .sky main{position:relative}
   .cloud-dock{position:absolute;left:0;right:0;bottom:clamp(40px, 6vw, 90px);height:0;z-index:3;pointer-events:none}
   .clouds{position:absolute;left:0;right:0;bottom:0;height:0}
@@ -664,13 +733,20 @@
   @keyframes l-flicker{0%{opacity:.25}40%{opacity:.45}70%{opacity:.3}100%{opacity:.5}}
   @keyframes l-flame{from{transform:scaleY(.86)}to{transform:scaleY(1.06)}}
 
-  /* phones: the four links people need most, under the header */
+  /* phones: the four links people need most, under the header (they scroll away with the page) */
   .quick{display:flex;justify-content:space-between;gap:var(--s3);border-bottom:1px solid var(--rule)}
-  .quick a,.quick button{display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .quick a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none}
   .quick [aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
   @media (min-width:64em){.quick{display:none}}
-  .nav .nav-search{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:.5rem 0;cursor:pointer}
   .mag{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.6}
+
+  /* Top: a small tag that rides the right-hand cloud on long pages */
+  .to-top{position:absolute;right:8px;bottom:30px;z-index:1;display:inline-flex;align-items:center;min-height:40px;padding:0 .75rem;background:var(--paper);color:var(--ink);border:1px solid rgba(22,19,26,.18);text-decoration:none;pointer-events:auto;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .3s var(--ease-settle),visibility 0s .3s}
+  .to-top.is-shown{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .to-top:hover{background:var(--lavender-mist)}
+  @media (min-width:48em){.to-top{right:14px;bottom:40px}}
+  @media (min-width:64em){.to-top{right:20px;bottom:52px}}
+  @media (prefers-reduced-motion:reduce){.to-top{transform:none;transition:none}}
 
   /* search */
   dialog.search{margin:0;padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--text)}
@@ -909,14 +985,15 @@
   .search-field{display:flex;align-items:center;gap:var(--s3);width:100%;max-width:28rem;min-height:48px;margin-top:var(--s6);padding:0 var(--s4);font:inherit;font-size:max(16px,1rem);text-align:left;color:var(--text-muted);background:var(--bg-raised);border:1px solid var(--rule-strong);border-radius:0;cursor:text}
 </style>
 </head>
-<body class="sky">
-<div class="mock-banner"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;width:100%"><span>Mockup · sample works, words &amp; prices</span><span>Sky: <a href="?time=auto" data-time-pick="auto">auto</a> · <a href="?time=morning" data-time-pick="morning">morning</a> · <a href="?time=day" data-time-pick="day">day</a> · <a href="?time=evening" data-time-pick="evening">evening</a> · <a href="?time=night" data-time-pick="night">night</a></span><span>Studio: <a href="?studio=quiet" data-studio-pick="quiet">quiet</a> · <a href="?studio=live" data-studio-pick="live">live</a> · <a href="?studio=market" data-studio-pick="market">at a market</a> · <a href="?studio=away" data-studio-pick="away">away</a></span><a href="index.html">← All mockups</a></div></div><div class="skybox">
+<body class="sky"><a class="skip" href="#main">Skip to content</a><div class="skybox">
 <div class="notice" data-studio="live" hidden><div class="wrap"><svg class="lantern" viewBox="0 0 22 30" aria-hidden="true" focusable="false"><circle class="l-glow" cx="11" cy="18" r="11"/><path class="l-frame" d="M8 3 H14 M11 1 V3 M6 8 H16 L15 11 H7 Z M7 11 V23 M15 11 V23 M6 23 H16 L17 26 H5 Z"/><path class="l-flame" d="M11 13 C13 16 13.5 18.5 11 21 C8.5 18.5 9 16 11 13 Z"/></svg><p><strong>Live on Instagram now:</strong> painting the little ghosts’ glow. <a class="link ext" href="#">Watch</a></p></div></div>
 <div class="notice" data-studio="market" hidden><div class="wrap"><svg class="lantern" viewBox="0 0 22 30" aria-hidden="true" focusable="false"><circle class="l-glow" cx="11" cy="18" r="11"/><path class="l-frame" d="M8 3 H14 M11 1 V3 M6 8 H16 L15 11 H7 Z M7 11 V23 M15 11 V23 M6 23 H16 L17 26 H5 Z"/><path class="l-flame" d="M11 13 C13 16 13.5 18.5 11 21 C8.5 18.5 9 16 11 13 Z"/></svg><p><strong>At the Skowhegan holiday craft fair today</strong> until 3 · Booth 14. Anything sold at my table comes off the site too. <a class="link ext" href="https://www.google.com/maps/search/?api=1&amp;query=Skowhegan%2C%20ME">Directions</a></p></div></div>
 <div class="notice" data-studio="away" hidden><div class="wrap"><svg class="lantern" viewBox="0 0 22 30" aria-hidden="true" focusable="false"><circle class="l-glow" cx="11" cy="18" r="11"/><path class="l-frame" d="M8 3 H14 M11 1 V3 M6 8 H16 L15 11 H7 Z M7 11 V23 M15 11 V23 M6 23 H16 L17 26 H5 Z"/><path class="l-flame" d="M11 13 C13 16 13.5 18.5 11 21 C8.5 18.5 9 16 11 13 Z"/></svg><p><strong>Away until 2 Jan.</strong> Orders placed now ship on 3 Jan.</p></div></div>
-<div data-room="paper" class="head-wrap">
-  <header class="wrap site-head">
-    <a class="wordmark" href="home.html"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
+<div data-room="paper" class="head-wrap" id="top">
+  <div class="head-hold" data-head-hold>
+    <div class="head-bar" data-head>
+      <header class="wrap site-head">
+        <a class="wordmark" href="home.html"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
   
   <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
   <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
@@ -936,15 +1013,22 @@
   <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   
 </svg></span><span>Chani Ford</span></a>
-    <nav class="nav label" aria-label="Main"><a href="works.html">Works</a><a href="works.html#available">Available 3</a><a href="sightings.html">Sightings</a><a href="#">Practice</a><a href="#">Contact</a><button class="nav-search" type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg> Search</button><a href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a></nav>
-    <div class="head-actions label"><a class="order-link" href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a><button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog">Menu</button></div>
-  </header>
-  <nav class="wrap quick label" aria-label="Shortcuts"><a href="works.html">Works</a><a href="works.html#available">Available 3</a><a href="sightings.html">Sightings</a><button type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg>Search</button></nav>
+        <nav class="nav label" aria-label="Main"><a href="works.html">Works</a><a href="sightings.html">Sightings</a><a href="home.html#markets">Markets</a><a href="#">Practice</a><a href="#">Contact</a></nav>
+        <div class="head-tools label">
+          <button class="tool" type="button" data-open-search aria-label="Search"><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg><span class="tool-word">Search</span></button>
+          <a class="tab outline" href="cart.html" data-order-link hidden>Order <span class="count" data-order-count>0</span></a>
+          <a class="tab dark cta" href="works.html#available"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available · 3</a>
+          <button class="tab dark menu-tab" type="button" data-open-menu aria-haspopup="dialog" aria-expanded="false">Menu</button>
+        </div>
+      </header>
+    </div>
+  </div>
+  <nav class="wrap quick label" aria-label="Shortcuts"><a href="works.html">Works</a><a href="works.html#available"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available 3</a><a href="sightings.html">Sightings</a><a href="home.html#markets">Markets</a></nav>
 </div>
-<dialog class="sheet" data-room="paper" aria-label="Menu">
+<dialog class="sheet" data-room="night" aria-label="Menu">
   <div class="sheet-in">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s4)">
-      <span class="wordmark" style="font-size:1.6rem"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
+    <div class="wrap site-head">
+      <a class="wordmark" href="home.html"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
   
   <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
   <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
@@ -963,10 +1047,66 @@
   <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
   <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   
-</svg></span><span>Chani Ford</span></span>
-      <button class="menu-btn" type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg> Search</button>
+</svg></span><span>Chani Ford</span></a>
+      <div class="head-tools label"><button class="tab paper" type="button" data-close>Close</button></div>
     </div>
-    <div>
+    <div class="wrap sheet-body">
+      <button class="sheet-search" type="button" data-open-search><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg><span>Search 14 works</span></button>
+      <nav class="sheet-links" aria-label="Menu">
+        <a href="works.html">Works<span class="label">14 works · 2024–2026</span></a>
+        <div class="sheet-avail">
+          <a href="works.html#available">Available<span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>3 works · Gathering III</span></a>
+          <div class="sheet-thumbs"><a href="work.html" aria-label="Krampus Figure, $95"><span class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v27" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v27)"/><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+    <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
+    <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
+    <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 334 L300 250 M287 334 L312 256 M293 336 L323 266" fill="none" stroke="#CDBFA6" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 326 L297 334" fill="none" stroke="#8C3B2E" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 362 C140 300 150 240 200 230 C250 240 260 300 250 362 C238 374 162 374 150 362 Z" fill="#4A3A33"/>
+    <path d="M166 300 l8 10 M186 280 l6 12 M214 285 l-6 12 M234 305 l-8 10 M176 336 l7 10 M224 336 l-7 10" fill="none" stroke="#2E231F" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 300 C185 314 215 314 240 300" fill="none" stroke="#C9A646" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="320" r="7" fill="#C9A646"/>
+    <path d="M178 178 C160 150 150 128 162 106 C165 132 178 150 193 168 Z M222 178 C240 150 250 128 238 106 C235 132 222 150 207 168 Z" fill="#D8C8A6"/>
+    <path d="M164 198 L138 188 L162 208 Z M236 198 L262 188 L238 208 Z" fill="#6B4A40"/>
+    <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
+    <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
+    <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></svg></span></a><a href="work.html" aria-label="Haunted Barn at Night, $140"><span class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v28" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v28)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+    <rect x="88" y="88" width="224" height="294" fill="#3A2E26"/>
+    <rect x="104" y="104" width="192" height="262" fill="#2B2747"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
+      <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#3B3150"/>
+      <path d="M104 320 C140 306 186 318 220 304 C250 294 276 304 296 300 L296 366 L104 366 Z" fill="#241E2D"/>
+      <path d="M134 330 L134 286 L162 266 L190 286 L190 330 Z" fill="#7E3B33"/><path d="M152 330 L152 304 L172 304 L172 330 Z" fill="#2A1E1C"/><rect x="156" y="282" width="12" height="10" fill="#E9C46A"/>
+           <path d="M232 300 C232 284 252 284 252 300 L252 318 L247 314 L242 318 L237 314 L232 318 Z" fill="#EDE9F2" opacity=".85"/>
+           <rect x="104" y="318" width="192" height="10" fill="#C9C2D9" opacity=".25"/></svg></span></a><a href="work.html" aria-label="Little Ghosts, Set of 3, $30"><span class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="v29" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v29)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
+    <g transform="translate(130 330) scale(0.62)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(200 300) scale(0.9)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g><g transform="translate(272 340) scale(0.55)">
+      <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
+      <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
+      <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
+      <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></span></a></div>
+        </div>
+        <a href="sightings.html">Sightings<span class="label">14 in their new homes</span></a>
+        <a href="home.html#markets">Markets<span class="label">Next: Sat 12 Dec, Skowhegan, ME</span></a>
+        <a href="#">Practice</a>
+        <a href="#">Contact</a>
+        <a class="sheet-order" href="cart.html" data-order-link hidden>Order <span class="count" data-order-count>0</span></a>
+      </nav>
+      <div class="sheet-sub label"><a href="works.html#clay">Clay</a><a href="works.html#painting">Painting</a><a href="works.html#textile">Textile</a><a href="works.html">Series</a></div>
+      <div class="sheet-sub label"><a class="ext" href="#">Instagram</a><a class="ext" href="#">Facebook</a><a href="#">The letter</a><a href="#">Policies</a></div>
+    </div>
+    <div class="wrap sheet-foot">
       <div class="sheet-illo"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
   <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
   <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
@@ -983,18 +1123,7 @@
   <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
   <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
 </svg></div>
-      <nav class="sheet-links" aria-label="Menu">
-        <a href="works.html">Works<span class="label">14 works · 2024–2026</span></a>
-        <a href="works.html#available">Available<span class="label">3 works</span></a>
-        <a href="sightings.html">Sightings<span class="label">14 in their new homes</span></a>
-        <a href="home.html#markets">Markets<span class="label">Next: Sat 12 Dec, Skowhegan, ME</span></a>
-        <a href="#">Practice</a>
-        <a href="#">Contact</a>
-        <a href="cart.html" data-order-link hidden>Order (<span data-order-count>0</span>)</a>
-      </nav>
-      <div class="sheet-sub label"><a href="works.html#clay">Clay</a><a href="works.html#painting">Painting</a><a href="works.html#textile">Textile</a><a href="works.html">Series</a></div>
-      <div class="sheet-sub label" style="margin-top:0"><a class="ext" href="#">Instagram</a><a class="ext" href="#">Facebook</a><a href="#">Newsletter</a><a href="#">Policies</a></div>
-      <button class="menu-btn sheet-close" type="button" data-close style="display:block;margin-left:auto">Close</button>
+      <button class="tab paper" type="button" data-close>Close</button>
     </div>
   </div>
 </dialog>
@@ -1015,8 +1144,8 @@
       <p class="label muted" data-count aria-live="polite"></p>
       <ul class="results">
         <li data-q="041 41 krampus figure clay polymer clay, acrylic paint available for sale christmas creatures" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v27" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v27)"/><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v30" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v30)"/><ellipse cx="200" cy="402" rx="78" ry="11" fill="#000" opacity=".16"/>
     <path d="M176 400 L179 350 L197 350 L195 400 Z M205 400 L203 350 L221 350 L224 400 Z" fill="#3A2C27"/>
     <ellipse cx="186" cy="401" rx="13" ry="5" fill="#1F1714"/><ellipse cx="214" cy="401" rx="13" ry="5" fill="#1F1714"/>
     <path d="M152 272 C130 292 128 320 138 342" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 272 C270 286 278 302 284 320" fill="none" stroke="#4A3A33" stroke-width="18" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1031,8 +1160,8 @@
     <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
     <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></svg></span><span><span class="label muted">No. 041 · Clay</span><span class="r-title">Krampus Figure</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg><span class="price">$95</span></span></a></li>
         <li data-q="040 40 haunted barn at night painting acrylic on canvas, 11 × 14 in available for sale " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v28" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v28)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v31" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2B2531"/><stop offset="1" stop-color="#1C1822"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v31)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
     <rect x="88" y="88" width="224" height="294" fill="#3A2E26"/>
     <rect x="104" y="104" width="192" height="262" fill="#2B2747"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
       <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#3B3150"/>
@@ -1041,8 +1170,8 @@
            <path d="M232 300 C232 284 252 284 252 300 L252 318 L247 314 L242 318 L237 314 L232 318 Z" fill="#EDE9F2" opacity=".85"/>
            <rect x="104" y="318" width="192" height="10" fill="#C9C2D9" opacity=".25"/></svg></span><span><span class="label muted">No. 040 · Painting</span><span class="r-title">Haunted Barn at Night</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg><span class="price">$140</span></span></a></li>
         <li data-q="039 39 dandy's world - dandy clay polymer clay, acrylic paint  dandys world" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v29" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v29)"/><ellipse cx="200" cy="402" rx="62" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v32" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v32)"/><ellipse cx="200" cy="402" rx="62" ry="11" fill="#000" opacity=".16"/>
     <path d="M182 400 L185 316 L215 316 L218 400 Z" fill="#6F9A5B"/>
     <path d="M185 344 C160 334 146 344 140 360 C158 362 172 356 185 352 Z M215 344 C240 334 254 344 260 360 C242 362 228 356 215 352 Z" fill="#7FAE68"/>
     <ellipse cx="190" cy="401" rx="12" ry="5" fill="#4E7340"/><ellipse cx="210" cy="401" rx="12" ry="5" fill="#4E7340"/>
@@ -1052,8 +1181,8 @@
     <path d="M172 236 Q200 274 228 236 Q200 250 172 236 Z" fill="#221E26"/><path d="M182 242 Q200 252 218 242 L216 246 Q200 256 184 246 Z" fill="#fff"/>
     <ellipse cx="170" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="230" cy="238" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/></svg></span><span><span class="label muted">No. 039 · Clay</span><span class="r-title">Dandy's World - Dandy</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="038 38 bat plushie textile minky fabric, hand-sewn  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v30" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v30)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v33" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v33)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
     <path d="M150 300 C110 260 70 262 46 290 C66 296 74 310 70 326 C92 316 110 322 118 338 C130 324 144 322 156 330 Z M250 300 C290 260 330 262 354 290 C334 296 326 310 330 326 C308 316 290 322 282 338 C270 324 256 322 244 330 Z" fill="#3B3640"/>
     <path d="M60 296 C90 300 120 312 150 318 M340 296 C310 300 280 312 250 318" fill="none" stroke="#5A5361" stroke-width="2" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/>
     <ellipse cx="200" cy="318" rx="66" ry="70" fill="#2D2A31"/>
@@ -1062,8 +1191,8 @@
     <path d="M190 330 L194 340 L198 330 Z M202 330 L206 340 L210 330 Z" fill="#fff"/><ellipse cx="166" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="234" cy="326" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/>
     <path d="M138 318 C138 258 262 258 262 318" fill="none" stroke="#4A4452" stroke-width="2" stroke-dasharray="5 5"/></svg></span><span><span class="label muted">No. 038 · Textile</span><span class="r-title">Bat Plushie</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Not for sale</span></a></li>
         <li data-q="037 37 mushroom guy clay polymer clay, acrylic paint  mushroom folk" hidden><a href="work-sold.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v31" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v31)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v34" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v34)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
     <ellipse cx="183" cy="401" rx="15" ry="6" fill="#D9CDB3"/><ellipse cx="217" cy="401" rx="15" ry="6" fill="#D9CDB3"/>
     <path d="M166 400 C160 360 168 322 176 302 L224 302 C232 322 240 360 234 400 Z" fill="#EADFC8"/>
     <path d="M168 346 C156 352 150 362 152 372 M232 346 C244 352 250 362 248 372" fill="none" stroke="#EADFC8" stroke-width="12" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1072,8 +1201,8 @@
     <circle cx="150" cy="268" r="11" fill="#F4ECDD"/><circle cx="196" cy="242" r="13" fill="#F4ECDD"/><circle cx="246" cy="266" r="10" fill="#F4ECDD"/><circle cx="222" cy="292" r="6" fill="#F4ECDD"/><circle cx="170" cy="294" r="5" fill="#F4ECDD"/>
     <ellipse cx="186" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><ellipse cx="214" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><circle cx="187.2" cy="340.4" r="1.3" fill="#fff"/><circle cx="215.2" cy="340.4" r="1.3" fill="#fff"/><ellipse cx="176" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="224" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M193 356 Q200 362.3 207 356" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="label muted">No. 037 · Clay</span><span class="r-title">Mushroom Guy</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="036 36 little ghosts, set of 3 clay glow-in-the-dark polymer clay available for sale " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v32" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v32)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
+  <defs><radialGradient id="v35" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v35)"/><ellipse cx="200" cy="404" rx="120" ry="10" fill="#000" opacity=".2"/>
     <g transform="translate(130 330) scale(0.62)">
       <ellipse cx="0" cy="0" rx="78" ry="104" fill="#CFF2C8" opacity=".18"/>
       <path d="M-50 100 L-50 -20 C-50 -82 50 -82 50 -20 L50 100 L34 84 L18 100 L0 84 L-18 100 L-34 84 Z" fill="#F4F1EA"/>
@@ -1088,8 +1217,8 @@
       <ellipse cx="-17" cy="-14" rx="8" ry="11" fill="#221E26"/><ellipse cx="17" cy="-14" rx="8" ry="11" fill="#221E26"/>
       <ellipse cx="0" cy="18" rx="7" ry="9" fill="#221E26"/></g></svg></span><span><span class="label muted">No. 036 · Clay</span><span class="r-title">Little Ghosts, Set of 3</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg><span class="price">$30</span></span></a></li>
         <li data-q="035 35 barn cat portrait painting acrylic on canvas, 8 × 10 in  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v33" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v33)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v36" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v36)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
     <rect x="88" y="88" width="224" height="294" fill="#5A4632"/>
     <rect x="104" y="104" width="192" height="262" fill="#C9B7A0"/><path d="M150 366 C150 300 170 268 200 268 C230 268 250 300 250 366 Z" fill="#C9813E"/>
       <path d="M156 236 L160 186 L184 214 Z M244 236 L240 186 L216 214 Z" fill="#C9813E"/>
@@ -1099,8 +1228,8 @@
       <ellipse cx="183" cy="244" rx="2" ry="6" fill="#111"/><ellipse cx="217" cy="244" rx="2" ry="6" fill="#111"/>
       <path d="M195 258 L205 258 L200 264 Z" fill="#D9837A"/></svg></span><span><span class="label muted">No. 035 · Painting</span><span class="r-title">Barn Cat Portrait</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="034 34 mushroom lady clay polymer clay, acrylic paint  mushroom folk" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v34" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v34)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v37" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v37)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
     <path d="M160 402 C164 370 172 340 180 318 L220 318 C228 340 236 370 240 402 Z" fill="#E8DCC8"/>
     <path d="M168 402 C176 388 186 396 194 386 C202 396 212 388 220 398 C226 392 232 396 236 402" fill="none" stroke="#D2C2A8" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M118 318 C112 228 288 228 282 318 C246 332 154 332 118 318 Z" fill="#8C6BA8"/>
@@ -1108,8 +1237,8 @@
     <path d="M150 320 C140 340 142 360 150 372 M250 320 C260 340 258 360 250 372" fill="none" stroke="#8C6BA8" stroke-width="6" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
     <ellipse cx="188" cy="350" rx="3.2" ry="4" fill="#221E26"/><ellipse cx="212" cy="350" rx="3.2" ry="4" fill="#221E26"/><circle cx="189.2" cy="348.4" r="1.3" fill="#fff"/><circle cx="213.2" cy="348.4" r="1.3" fill="#fff"/><ellipse cx="178" cy="361" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="222" cy="361" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M194 362 Q200 367.4 206 362" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="label muted">No. 034 · Clay</span><span class="r-title">Mushroom Lady</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Not for sale</span></a></li>
         <li data-q="033 33 frog wizard clay polymer clay, acrylic paint  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v35" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v35)"/><ellipse cx="200" cy="402" rx="86" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v38" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v38)"/><ellipse cx="200" cy="402" rx="86" ry="11" fill="#000" opacity=".16"/>
     <path d="M120 396 C108 340 140 300 200 300 C260 300 292 340 280 396 Z" fill="#7FA15E"/>
     <path d="M128 396 C118 372 130 358 150 364 C156 380 150 392 128 396 Z M272 396 C282 372 270 358 250 364 C244 380 250 392 272 396 Z" fill="#6A8C4C"/>
     <path d="M150 352 C176 366 224 366 250 352 C246 384 154 384 150 352 Z" fill="#E7E2B8"/>
@@ -1120,16 +1249,16 @@
     <path d="M196 214 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 Z M214 244 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1 Z" fill="#DDB866"/>
     <path d="M276 380 L312 300" fill="none" stroke="#8A6A4A" stroke-width="5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="314" cy="296" r="7" fill="#DDB866"/></svg></span><span><span class="label muted">No. 033 · Clay</span><span class="r-title">Frog Wizard</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="032 32 toadstool trinket dish clay polymer clay, resin finish  mushroom folk" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v36" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v36)"/><ellipse cx="200" cy="350" rx="150" ry="14" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v39" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v39)"/><ellipse cx="200" cy="350" rx="150" ry="14" fill="#000" opacity=".16"/>
     <path d="M60 300 C60 350 340 350 340 300 C340 330 60 330 60 300 Z" fill="#8F332A"/>
     <ellipse cx="200" cy="300" rx="140" ry="44" fill="#B6493C"/>
     <ellipse cx="200" cy="302" rx="112" ry="32" fill="#E9C9A8"/>
     <ellipse cx="110" cy="290" rx="9" ry="5.3999999999999995" fill="#F4ECDD"/><ellipse cx="290" cy="296" rx="8" ry="4.8" fill="#F4ECDD"/><ellipse cx="160" cy="276" rx="6" ry="3.5999999999999996" fill="#F4ECDD"/><ellipse cx="246" cy="278" rx="7" ry="4.2" fill="#F4ECDD"/><ellipse cx="200" cy="330" rx="6" ry="3.5999999999999996" fill="#F4ECDD"/><ellipse cx="92" cy="312" rx="5" ry="3" fill="#F4ECDD"/><ellipse cx="312" cy="314" rx="5" ry="3" fill="#F4ECDD"/>
     <circle cx="214" cy="300" r="14" fill="none" stroke="#C9A646" stroke-width="4"/><path d="M200 300 C192 294 180 298 176 306" fill="none" stroke="#C9A646" stroke-width="2"/></svg></span><span><span class="label muted">No. 032 · Clay</span><span class="r-title">Toadstool Trinket Dish</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="031 31 moth plush textile faux fur and felt, hand-sewn  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v37" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v37)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v40" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5F5A64"/><stop offset="1" stop-color="#45414B"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v40)"/><ellipse cx="200" cy="402" rx="96" ry="11" fill="#000" opacity=".16"/>
     <path d="M196 280 C150 210 80 214 70 262 C66 296 110 318 160 316 C120 330 104 362 120 384 C150 384 180 356 194 318 Z" fill="#C9B79C"/>
     <path d="M204 280 C250 210 320 214 330 262 C334 296 290 318 240 316 C280 330 296 362 280 384 C250 384 220 356 206 318 Z" fill="#C9B79C"/>
     <circle cx="124" cy="262" r="16" fill="#8D7A5E"/><circle cx="276" cy="262" r="16" fill="#8D7A5E"/><circle cx="124" cy="262" r="7" fill="#EDE3D0"/><circle cx="276" cy="262" r="7" fill="#EDE3D0"/>
@@ -1139,8 +1268,8 @@
     <path d="M190 218 C182 194 170 184 158 182 M210 218 C218 194 230 184 242 182" fill="none" stroke="#8D7A5E" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
     <ellipse cx="188" cy="244" rx="4.800000000000001" ry="6" fill="#221E26"/><ellipse cx="212" cy="244" rx="4.800000000000001" ry="6" fill="#221E26"/><circle cx="189.2" cy="242.4" r="1.3" fill="#fff"/><circle cx="213.2" cy="242.4" r="1.3" fill="#fff"/><ellipse cx="178" cy="258" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="222" cy="258" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/></svg></span><span><span class="label muted">No. 031 · Textile</span><span class="r-title">Moth Plush</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="030 30 mothman figure clay polymer clay, acrylic paint  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v38" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v38)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v41" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v41)"/><ellipse cx="200" cy="402" rx="70" ry="11" fill="#000" opacity=".16"/>
     <path d="M200 236 C150 196 80 196 60 240 C80 270 120 300 168 312 C130 330 110 360 116 384 C150 370 178 344 192 318 Z" fill="#3A3540"/>
     <path d="M200 236 C250 196 320 196 340 240 C320 270 280 300 232 312 C270 330 290 360 284 384 C250 370 222 344 208 318 Z" fill="#3A3540"/>
     <path d="M84 238 C120 236 160 252 196 276 M316 238 C280 236 240 252 204 276" fill="none" stroke="#4D4756" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1150,8 +1279,8 @@
     <ellipse cx="189" cy="242" rx="8" ry="10" fill="#D9443C"/><ellipse cx="211" cy="242" rx="8" ry="10" fill="#D9443C"/>
     <circle cx="191" cy="239" r="2.4" fill="#FFD0C2"/><circle cx="213" cy="239" r="2.4" fill="#FFD0C2"/></svg></span><span><span class="label muted">No. 030 · Clay</span><span class="r-title">Mothman Figure</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="k" cx="8" cy="8" r="6"/><path class="c" d="M8 2 A6 6 0 0 1 8 14 Z"/></svg>Not for sale</span></a></li>
         <li data-q="029 29 krampus ornament clay polymer clay, acrylic paint  christmas creatures" hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v39" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v39)"/><path d="M200 40 L200 150" fill="none" stroke="#9C8F7A" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="36" r="8" fill="none" stroke="#C9A646" stroke-width="3"/>
+  <defs><radialGradient id="v42" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v42)"/><path d="M200 40 L200 150" fill="none" stroke="#9C8F7A" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="36" r="8" fill="none" stroke="#C9A646" stroke-width="3"/>
     <path d="M176 182 C160 160 154 140 164 122 C166 142 176 158 190 172 Z M224 182 C240 160 246 140 236 122 C234 142 224 158 210 172 Z" fill="#D8C8A6"/>
     <circle cx="200" cy="206" r="56" fill="#4A3A33"/>
     <path d="M166 204 C166 178 234 178 234 204 C234 240 214 256 200 256 C186 256 166 240 166 204 Z" fill="#8E4B3F"/>
@@ -1159,8 +1288,8 @@
     <path d="M195 236 C193 254 203 262 199 274 C209 264 209 250 205 236 Z" fill="#C2566A"/>
     <circle cx="200" cy="296" r="11" fill="#C9A646"/><path d="M200 262 L200 286" fill="none" stroke="#C9A646" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="label muted">No. 029 · Clay</span><span class="r-title">Krampus Ornament</span></span><span class="label"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nm" cx="8" cy="8" r="6"/></svg>Collected</span></a></li>
         <li data-q="028 28 mushroom forest painting painting acrylic on canvas board, 9 × 12 in  " hidden><a href="work.html"><span class="thumb"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="v40" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
-  <rect width="400" height="500" fill="url(#v40)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
+  <defs><radialGradient id="v43" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#D9D1C3"/></radialGradient></defs>
+  <rect width="400" height="500" fill="url(#v43)"/><rect x="96" y="96" width="220" height="290" fill="#000" opacity=".16"/>
     <rect x="88" y="88" width="224" height="294" fill="#5A4632"/>
     <rect x="104" y="104" width="192" height="262" fill="#3E3A4E"/><circle cx="252" cy="152" r="18" fill="#E9D7A0"/>
       <path d="M104 286 C150 258 196 268 230 252 C260 240 284 248 296 244 L296 366 L104 366 Z" fill="#4A4538"/>
@@ -1172,7 +1301,7 @@
     </div>
   </div>
 </dialog>
-<main>
+<main id="main" tabindex="-1">
 <section data-room="paper" class="section" style="padding-block:var(--stack) var(--s6)">
   <div class="wrap">
     <h1 class="intro-title">Clay creatures, folk monsters and the odd painting, made by hand in Maine.</h1>
@@ -1892,7 +2021,7 @@
       </ul>
   </div>
 </section></div>
-<div class="cloud-dock" aria-hidden="true"><div class="clouds"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><g class="cl-body">
+<div class="cloud-dock"><div class="clouds"><div class="cl left" aria-hidden="true"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><g class="cl-body">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
@@ -1904,10 +2033,10 @@
     <path class="cl-line cl-squint" d="M90 63.5 L97.5 67 L90 70.5 M124 63.5 L116.5 67 L124 70.5"/>
     <g class="cl-open"><path class="cl-mouth" d="M99 73 L115 73 C115 84.5 99 84.5 99 73 Z"/><ellipse class="cl-tongue" cx="107" cy="80" rx="3.6" ry="1.4"/></g>
     <path class="cl-tear l" d="M86 64 C88 67 88 69.5 86 70 C84 69.5 84 67 86 64 Z"/><path class="cl-tear r" d="M128 64 C130 67 130 69.5 128 70 C126 69.5 126 67 128 64 Z"/>
-  </g></g></svg></div><div class="cl right"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+  </g></g></svg></div><div class="cl right" aria-hidden="true"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
-  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/><path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/></svg></div></div></div>
+  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/><path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/></svg></div><a class="to-top label" href="#top" data-to-top>↑ Top</a></div></div>
 </main></div><div class="horizon" aria-hidden="true"><svg class="illo illo-horizon" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="hz-halo"><stop offset="0" class="hz-halo-0"/><stop offset=".45" class="hz-halo-1"/><stop offset="1" class="hz-halo-2"/></radialGradient></defs>
   <g class="hz-sun hz-sun-morning"><circle cx="600" cy="112" r="170" fill="url(#hz-halo)"/><g class="hz-rays"><path d="M638 112 L668 112"/><path d="M632.91 131 L646.77 139"/><path d="M619 144.91 L634 170.89"/><path d="M600 150 L600 166"/><path d="M581 144.91 L566 170.89"/><path d="M567.09 131 L553.23 139"/><path d="M562 112 L532 112"/><path d="M567.09 93 L553.23 85"/><path d="M581 79.09 L566 53.11"/><path d="M600 74 L600 58"/><path d="M619 79.09 L634 53.11"/><path d="M632.91 93 L646.77 85"/></g><circle class="hz-disc" cx="600" cy="112" r="28"/></g><g class="hz-sun hz-sun-day"><circle cx="1000" cy="50" r="110" fill="url(#hz-halo)"/><circle class="hz-disc" cx="1000" cy="50" r="18"/></g><g class="hz-sun hz-sun-evening"><circle cx="840" cy="140" r="210" fill="url(#hz-halo)"/><circle class="hz-disc" cx="840" cy="140" r="34"/></g>
@@ -1997,24 +2126,25 @@
       <p class="caption greeting" data-greeting></p>
       <p class="caption">Made by hand in Maine. Set in IM Fell English, Newsreader &amp; IBM Plex Mono.</p>
       <p class="label muted">© 2026 Chani Ford</p>
+      <p class="label"><a class="link" href="#top" data-to-top>Back to top ↑</a></p>
     </div>
   </div>
 </footer>
+<div class="mock-banner"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;width:100%"><span>Mockup · sample works, words &amp; prices</span><span>Sky: <a href="?time=auto" data-time-pick="auto">auto</a> · <a href="?time=morning" data-time-pick="morning">morning</a> · <a href="?time=day" data-time-pick="day">day</a> · <a href="?time=evening" data-time-pick="evening">evening</a> · <a href="?time=night" data-time-pick="night">night</a></span><span>Studio: <a href="?studio=quiet" data-studio-pick="quiet">quiet</a> · <a href="?studio=live" data-studio-pick="live">live</a> · <a href="?studio=market" data-studio-pick="market">at a market</a> · <a href="?studio=away" data-studio-pick="away">away</a></span><a href="index.html">← All mockups</a></div></div>
 <script>
   const dock = document.querySelector('.cloud-dock');
-  if (dock && 'IntersectionObserver' in window) {
+  if (dock) {
     const clouds = dock.firstElementChild;
-    let io, lift;
-    const watch = () => {
-      const l = parseFloat(getComputedStyle(document.body).getPropertyValue('--cloud-lift')) || 0;
-      if (io && l === lift) return;
-      if (io) io.disconnect();
-      lift = l;
-      io = new IntersectionObserver(([e]) => clouds.classList.toggle('is-pinned', !e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: '0px 0px -' + lift + 'px 0px' });
-      io.observe(dock);
+    let lift = 0;
+    let queued = false;
+    const check = () => {
+      queued = false;
+      clouds.classList.toggle('is-pinned', dock.getBoundingClientRect().top > innerHeight - lift);
     };
-    watch();
-    addEventListener('resize', watch);
+    const readLift = () => { lift = parseFloat(getComputedStyle(document.body).getPropertyValue('--cloud-lift')) || 0; check(); };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+    addEventListener('resize', readLift);
+    readLift();
   }
 const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Clay"},"040":{"title":"Haunted Barn at Night","price":140,"stock":1,"medium":"Painting"},"036":{"title":"Little Ghosts, Set of 3","price":30,"stock":2,"medium":"Clay"}};
 // Order (cart) behaviour for the mockups. The real theme uses Shopify's Ajax Cart API;
@@ -2650,10 +2780,105 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   }
 })();
 
-  const d = document.querySelector('dialog.sheet');
-  document.querySelectorAll('[data-open-menu]').forEach(b => b.addEventListener('click', () => d.showModal()));
-  d.querySelector('[data-close]').addEventListener('click', () => d.close());
-  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+// Header behaviour for the mockups (the theme's header-autohide, menu-sheet and back-to-top
+// components): the bar steps aside while you scroll down and comes back when you scroll up,
+// the menu opens like night spreading from the Menu tab, and on long pages a Top tag rides
+// the right-hand cloud.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hold = document.querySelector('[data-head-hold]');
+  const bar = document.querySelector('[data-head]');
+  const sheet = document.querySelector('dialog.sheet');
+  const toTop = document.querySelector('.to-top');
+
+  // The bar: static at the top of the page, then fixed (hidden or shown) once scrolled past.
+  let state = 'static';
+  let lastY = Math.max(0, scrollY);
+  let dir = 0;
+  let holdTop = 0;
+  let holdEnd = 0;
+  const measure = () => {
+    if (!hold || state !== 'static') return;
+    hold.style.height = '';
+    const r = hold.getBoundingClientRect();
+    hold.style.height = r.height + 'px';
+    holdTop = r.top + scrollY;
+    holdEnd = holdTop + r.height;
+  };
+  const set = (s) => {
+    if (!bar || s === state) return;
+    if (s === 'static') {
+      bar.classList.remove('is-floating', 'is-shown', 'can-slide');
+    } else {
+      if (state === 'static') {
+        bar.classList.add('is-floating');
+        void bar.offsetWidth;
+        bar.classList.add('can-slide');
+      }
+      bar.classList.toggle('is-shown', s === 'shown');
+    }
+    state = s;
+  };
+
+  // Top: only where the page's own content (everything above the open sky) runs past four
+  // screens, once you've scrolled a way down and either head back up or reach the end.
+  const sky = document.querySelector('.interlude');
+  const paintTop = (y) => {
+    if (!toTop) return;
+    const vh = innerHeight;
+    const content = sky ? sky.getBoundingClientRect().top + y : document.documentElement.scrollHeight;
+    const nearEnd = y + vh > document.documentElement.scrollHeight - vh * 1.2;
+    toTop.classList.toggle('is-shown', content > vh * 4 && y > vh * 1.5 && (dir < 0 || nearEnd));
+  };
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, scrollY);
+    const dy = y - lastY;
+    lastY = y;
+    if (Math.abs(dy) > 2) dir = Math.sign(dy);
+    if (y <= holdTop) set('static');
+    else if (state === 'static') { if (y >= holdEnd) set('hidden'); }
+    else if (dy < -6) set('shown');
+    else if (dy > 6 && !bar.contains(document.activeElement)) set('hidden');
+    // scrolling slowly back up into the bar's own place: hand back to the bar in the page
+    if (state === 'hidden' && y < holdEnd) set('static');
+    paintTop(y);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', () => { measure(); update(); });
+  measure();
+  update();
+  // keyboard users tabbing back into a hidden bar get it back
+  if (bar) bar.addEventListener('focusin', () => { if (state === 'hidden') set('shown'); });
+
+  // the Top tag on the cloud, and Back to top in the footer
+  document.querySelectorAll('[data-to-top]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    const home = document.querySelector('.head-bar .wordmark');
+    if (home) home.focus({ preventScroll: true });
+  }));
+
+  // The menu sheet. Night spreads from the Menu tab; Close sits where Menu was.
+  if (sheet) {
+    const openers = document.querySelectorAll('[data-open-menu]');
+    openers.forEach((b) => b.addEventListener('click', () => {
+      const r = b.getBoundingClientRect();
+      sheet.style.setProperty('--mx', r.left + r.width / 2 + 'px');
+      sheet.style.setProperty('--my', r.top + r.height / 2 + 'px');
+      // opened from the compact bar: the sheet's own bar is compact too
+      sheet.classList.toggle('from-float', state !== 'static');
+      sheet.showModal();
+      b.setAttribute('aria-expanded', 'true');
+    }));
+    sheet.addEventListener('close', () => openers.forEach((b) => b.setAttribute('aria-expanded', 'false')));
+    sheet.querySelectorAll('[data-close]').forEach((c) => c.addEventListener('click', () => sheet.close()));
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  }
+})();
+
   const v = document.querySelector('[data-view]');
   if (v) {
     const bs = document.querySelectorAll('.toggle button');

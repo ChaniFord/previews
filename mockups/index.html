@@ -117,33 +117,94 @@
   .mock-banner{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);justify-content:space-between;padding-block:var(--s2);font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--heather)}
   .mock-banner a{color:inherit}
 
-  /* header */
-  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding-block:var(--s3);border-bottom:1px solid var(--rule)}
-  .wordmark{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--display);font-style:italic;font-size:clamp(1.6rem,1.25rem + 1.4vw,2.3rem);line-height:1}
-  .wordmark .mark{width:clamp(38px,30px + 1.5vw,50px)}
-  .nav{display:none;gap:1.75rem}
+  /* header: one bar, the jar cat and wordmark at left, the tools at right; on desktop the
+     links sit in the middle. The dark tab is the one heavy mark at the top of the page. */
+  .skip{position:absolute;left:var(--gutter);top:-120px;z-index:60;padding:.7rem 1rem;background:var(--nightshade);color:var(--paper);font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  .skip:focus{top:8px}
+  main:focus{outline:none}
+  html{scroll-padding-top:5rem}
+  .site-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-block:var(--s3);border-bottom:1px solid var(--rule)}
+  .wordmark{display:flex;align-items:center;gap:.55rem;min-width:0;text-decoration:none;font-family:var(--display);font-style:italic;font-size:clamp(1.4rem,1rem + 1.6vw,2.3rem);line-height:1;white-space:nowrap}
+  .wordmark .mark{flex:0 0 auto;width:clamp(32px,26px + 1.5vw,50px)}
+  .nav{display:none;gap:1.9rem}
   .nav a{text-decoration:none;padding-block:.5rem}
+  .nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.55em;text-decoration-color:var(--accent)}
   .nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.55em}
+  .head-tools{display:flex;align-items:center;gap:6px}
+  .tool{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-width:40px;min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;cursor:pointer}
+  .tool .mag{width:18px;height:18px}
+  .tool-word{display:none}
+  .tab{display:inline-flex;align-items:center;gap:.5em;min-height:40px;padding:0 .65rem;border:1px solid transparent;background:none;color:inherit;font:inherit;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
+  .tab.dark{background:var(--nightshade);border-color:var(--nightshade);color:var(--paper)}
+  .tab.dark:hover{background:var(--bruise);border-color:var(--bruise)}
+  .tab.outline{border-color:var(--rule-strong)}
+  .tab.outline:hover{background:var(--bg-raised)}
+  .tab.paper{background:var(--paper);border-color:var(--paper);color:var(--nightshade)}
+  .tab .moon-ico,.quick .moon-ico,.sheet-links .moon-ico{margin:0}
+  .count{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .35em;border-radius:1em;background:var(--beeswax);color:var(--nightshade);letter-spacing:0;font-variant-numeric:tabular-nums lining-nums}
+  .cta[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--beeswax)}
   .menu-btn{font:inherit;font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;background:none;border:0;color:inherit;min-height:44px;padding:0 .25rem;cursor:pointer}
-  .head-actions{display:flex;align-items:center;gap:var(--s4)}
-  .head-actions .order-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;letter-spacing:.08em}
-  @media (min-width:64em){.nav{display:flex}.menu-btn,.head-actions{display:none}}
+  @media (max-width:63.99em){.cta{display:none}}
+  /* small phones with something in the order: the jar cat alone stands for the name (still read out) */
+  @media (max-width:389.98px){.site-head:has(.tab.outline:not([hidden])) .wordmark>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+  @media (min-width:64em){
+    .site-head{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--s5)}
+    .site-head .nav{display:flex;justify-self:center;gap:1.25rem}
+    .head-tools{justify-self:end;gap:var(--s4)}
+    .tab{padding:0 .85rem}
+    .tool .mag{width:15px;height:15px}
+    .menu-tab{display:none}
+  }
+  /* wide screens: the links sit in the middle of the page and Search gets its word */
+  @media (min-width:90em){
+    .site-head{grid-template-columns:1fr auto 1fr}
+    .site-head .nav{gap:1.9rem}
+    .tool-word{display:inline}
+  }
+  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  .head-hold{position:relative}
+  .head-bar{position:relative}
+  .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
+  .head-bar.is-floating.is-shown{transform:none}
+  @media (prefers-reduced-motion:no-preference){.head-bar.can-slide{transition:transform .32s var(--ease-settle)}}
+  .is-floating .site-head{padding-block:6px;border-bottom:0}
+  .is-floating .wordmark{font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem)}
+  .is-floating .wordmark .mark{width:clamp(28px,24px + .9vw,36px)}
   .bump{animation:order-bump 1.4s var(--ease-settle)}
   @keyframes order-bump{0%{background:var(--select-bg);color:var(--select-text)}100%{background:transparent}}
   .running{padding-block:var(--s3);border-bottom:1px solid var(--rule)}
   .running a{text-decoration:none}
   .running a:hover{text-decoration:underline}
 
-  /* menu sheet */
+  /* menu sheet (phones and tablets): the night sky, opened from the Menu tab. Its bar matches
+     the page's, so Close sits exactly where Menu was. */
   dialog.sheet{margin:0;padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--text)}
-  dialog.sheet::backdrop{background:rgba(26,21,32,.45)}
-  .sheet-in{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s4) var(--gutter) calc(var(--s5) + env(safe-area-inset-bottom))}
-  .sheet-links a{display:block;text-decoration:none;font-family:var(--display);font-size:2.25rem;line-height:1.1;padding-top:var(--s4)}
-  .sheet-links .label{display:block;color:var(--text-muted);margin-top:.15rem}
-  .sheet-sub{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);padding-block:var(--s4);border-top:1px solid var(--rule);margin-top:var(--s5)}
+  dialog.sheet::backdrop{background:transparent}
+  .sheet-in{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(var(--s4) + env(safe-area-inset-bottom))}
+  .sheet-in>.wrap{width:100%}
+  .sheet-in .site-head{border-bottom-color:var(--rule)}
+  .sheet.from-float .site-head{padding-block:6px}
+  .sheet.from-float .wordmark{font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem)}
+  .sheet.from-float .wordmark .mark{width:clamp(28px,24px + .9vw,36px)}
+  .sheet-body{flex:1;width:100%}
+  .sheet-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:48px;margin-top:var(--s3);padding:0 0 0 .1rem;background:none;border:0;border-bottom:1px solid var(--rule-strong);color:var(--text-muted);font-family:var(--display);font-size:1.25rem;text-align:left;cursor:pointer}
+  .sheet-search .mag{width:18px;height:18px}
+  .sheet-links{margin-top:var(--s2)}
+  .sheet-links>a,.sheet-avail>a{display:block;text-decoration:none;font-family:var(--display);font-size:1.9rem;line-height:1.1;padding-top:var(--s3)}
+  .sheet-links [aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+  .sheet-links .label{display:flex;align-items:center;gap:.4em;color:var(--text-muted);margin-top:.2rem}
+  .sheet-thumbs{display:flex;gap:var(--s2);margin-top:var(--s3)}
+  .sheet-thumbs a{display:block;width:56px}
+  .sheet-thumbs .mat{display:block;aspect-ratio:1;overflow:hidden;background:var(--vellum)}
+  .sheet-thumbs svg{display:block;width:100%;height:100%;object-fit:cover}
+  .sheet-links>a.sheet-order{display:flex;align-items:center;gap:.4em}
+  .sheet-order .count{font-family:var(--mono);font-size:.9rem}
+  .sheet-sub{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);padding-block:var(--s3);border-top:1px solid var(--rule);margin-top:var(--s4)}
+  .sheet-sub+.sheet-sub{margin-top:0}
   .sheet-sub a{text-decoration:none}
-  .sheet-close{align-self:flex-end;min-height:44px}
-  .sheet-illo{width:110px;margin-top:var(--s6)}
+  .sheet-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:var(--s3)}
+  .sheet-illo{width:84px}
+  @media (min-width:64em){dialog.sheet{display:none}}
 
   /* moon marks */
   .moon-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.45em}
@@ -381,7 +442,9 @@
 
   /* the day sky: white at the top, slowly lavender */
   body.sky{background:#1F1929}
-  .skybox{position:relative;isolation:isolate;background:
+  /* not isolated: the floating header inside it has to paint above the horizon and footer.
+     Clipped sideways: the clouds tuck past the edges and mustn't widen the page on phones. */
+  .skybox{position:relative;overflow-x:clip;background:
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22g%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%20.075%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23g)%22%2F%3E%3C%2Fsvg%3E"),
     radial-gradient(60% 38% at 90% 6%, rgba(183,170,203,.5), transparent 70%),
     radial-gradient(55% 30% at 4% 40%, rgba(217,179,191,.3), transparent 70%),
@@ -390,7 +453,7 @@
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%20viewBox%3D%220%200%20480%20480%22%3E%3Ccircle%20cx%3D%220.0%22%20cy%3D%22442.0%22%20r%3D%220.89%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22350.1%22%20cy%3D%22255.7%22%20r%3D%220.93%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.79%22%2F%3E%3Ccircle%20cx%3D%22362.4%22%20cy%3D%22260.6%22%20r%3D%221.28%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%22392.0%22%20cy%3D%22116.2%22%20r%3D%220.97%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%22335.1%22%20cy%3D%2225.9%22%20r%3D%221.28%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%22442.8%22%20cy%3D%22387.6%22%20r%3D%220.72%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%22443.1%22%20cy%3D%22330.5%22%20r%3D%221.24%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.71%22%2F%3E%3Ccircle%20cx%3D%22437.8%22%20cy%3D%22436.0%22%20r%3D%220.97%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%22401.8%22%20cy%3D%22159.5%22%20r%3D%220.75%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22205.7%22%20cy%3D%22141.5%22%20r%3D%221.54%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.70%22%2F%3E%3Ccircle%20cx%3D%22350.1%22%20cy%3D%22421.4%22%20r%3D%220.66%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%22269.1%22%20cy%3D%22244.2%22%20r%3D%221.02%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22436.3%22%20cy%3D%2226.3%22%20r%3D%220.97%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%22318.9%22%20cy%3D%22443.7%22%20r%3D%221.11%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%22194.7%22%20cy%3D%22136.1%22%20r%3D%220.96%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.64%22%2F%3E%3Ccircle%20cx%3D%22159.6%22%20cy%3D%22255.2%22%20r%3D%221.21%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22435.1%22%20cy%3D%22219.8%22%20r%3D%221.46%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%22304.5%22%20cy%3D%22247.8%22%20r%3D%221.10%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.76%22%2F%3E%3Ccircle%20cx%3D%22451.0%22%20cy%3D%22190.4%22%20r%3D%221.31%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22281.7%22%20cy%3D%22168.3%22%20r%3D%220.93%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.63%22%2F%3E%3Ccircle%20cx%3D%22381.5%22%20cy%3D%22421.2%22%20r%3D%220.71%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.82%22%2F%3E%3Ccircle%20cx%3D%2237.3%22%20cy%3D%22195.3%22%20r%3D%220.75%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.49%22%2F%3E%3Ccircle%20cx%3D%22478.2%22%20cy%3D%22105.6%22%20r%3D%221.23%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22219.4%22%20cy%3D%22284.6%22%20r%3D%220.74%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.86%22%2F%3E%3Ccircle%20cx%3D%22424.6%22%20cy%3D%22427.5%22%20r%3D%221.49%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.86%22%2F%3E%3Ccircle%20cx%3D%22365.3%22%20cy%3D%22132.2%22%20r%3D%220.61%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%2236.5%22%20cy%3D%220.8%22%20r%3D%221.22%22%20fill%3D%22%23D9B3BF%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22355.8%22%20cy%3D%22234.9%22%20r%3D%221.29%22%20fill%3D%22%23CDC3DD%22%20opacity%3D%220.56%22%2F%3E%3C%2Fsvg%3E") repeat,
     linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 1.67%, rgba(254,254,254,1) 3.33%, rgba(253,252,252,1) 5%, rgba(252,251,251,1) 6.67%, rgba(251,250,250,1) 8.33%, rgba(251,250,250,1) 10%, rgba(250,249,250,1) 13%, rgba(249,247,248,1) 16%, rgba(247,245,247,1) 19%, rgba(245,243,246,1) 22%, rgba(244,241,244,1) 25%, rgba(243,240,244,1) 28%, rgba(242,239,244,1) 31.67%, rgba(240,237,242,1) 35.33%, rgba(238,233,241,1) 39%, rgba(236,230,240,1) 42.67%, rgba(234,228,238,1) 46.33%, rgba(233,227,238,1) 50%, rgba(232,226,237,1) 54.17%, rgba(230,223,236,1) 58.33%, rgba(227,219,235,1) 62.5%, rgba(224,216,233,1) 66.67%, rgba(222,213,232,1) 70.83%, rgba(221,212,231,1) 75%, rgba(220,211,230,1) 79.17%, rgba(218,209,229,1) 83.33%, rgba(216,205,227,1) 87.5%, rgba(214,202,225,1) 91.67%, rgba(212,200,224,1) 95.83%, rgba(211,199,223,1) 100%) top / 100% 7200px no-repeat,
     #D3C7DF}
-  .skybox::before,.skybox::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none}
+  .skybox::before,.skybox::after{content:"";position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none}
   .skybox::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22620%22%20height%3D%22620%22%20viewBox%3D%220%200%20620%20620%22%3E%3Ccircle%20cx%3D%220.1%22%20cy%3D%22277.1%22%20r%3D%221.37%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.47%22%2F%3E%3Ccircle%20cx%3D%22533.5%22%20cy%3D%22253.3%22%20r%3D%221.62%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%22292.8%22%20cy%3D%22174.6%22%20r%3D%221.26%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%2287.2%22%20cy%3D%22235.8%22%20r%3D%221.71%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.82%22%2F%3E%3Ccircle%20cx%3D%22237.2%22%20cy%3D%2252.5%22%20r%3D%221.26%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22367.3%22%20cy%3D%22343.8%22%20r%3D%221.57%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22190.9%22%20cy%3D%22493.7%22%20r%3D%221.01%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22357.1%22%20cy%3D%22442.1%22%20r%3D%221.02%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.62%22%2F%3E%3Ccircle%20cx%3D%22549.9%22%20cy%3D%22323.7%22%20r%3D%221.12%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.72%22%2F%3E%3Ccircle%20cx%3D%22594.6%22%20cy%3D%22198.7%22%20r%3D%222.08%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.46%22%2F%3E%3Ccircle%20cx%3D%22444.8%22%20cy%3D%22501.0%22%20r%3D%222.14%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22103.4%22%20cy%3D%22495.7%22%20r%3D%222.14%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.78%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M619.9%20492.22%20Q620.72%20495.48%20623.98%20496.3%20Q620.72%20497.12%20619.9%20500.38%20Q619.08%20497.12%20615.82%20496.3%20Q619.08%20495.48%20619.9%20492.22%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M158.1%20378.54%20Q158.71%20380.99%20161.16%20381.6%20Q158.71%20382.21%20158.1%20384.66%20Q157.49%20382.21%20155.04%20381.6%20Q157.49%20380.99%20158.1%20378.54%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M590.2%20511.72%20Q590.98%20514.82%20594.08%20515.6%20Q590.98%20516.38%20590.2%20519.48%20Q589.42%20516.38%20586.32%20515.6%20Q589.42%20514.82%20590.2%20511.72%20Z%22%2F%3E%3C%2Fsvg%3E") repeat}
   .skybox::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22540%22%20height%3D%22540%22%20viewBox%3D%220%200%20540%20540%22%3E%3Ccircle%20cx%3D%220.1%22%20cy%3D%2213.7%22%20r%3D%221.45%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.70%22%2F%3E%3Ccircle%20cx%3D%22137.0%22%20cy%3D%2219.5%22%20r%3D%221.10%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.73%22%2F%3E%3Ccircle%20cx%3D%22336.9%22%20cy%3D%22268.9%22%20r%3D%221.98%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%2260.6%22%20cy%3D%22429.4%22%20r%3D%221.28%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.53%22%2F%3E%3Ccircle%20cx%3D%22235.7%22%20cy%3D%2295.6%22%20r%3D%221.98%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.69%22%2F%3E%3Ccircle%20cx%3D%22325.2%22%20cy%3D%22429.7%22%20r%3D%221.66%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.63%22%2F%3E%3Ccircle%20cx%3D%22249.4%22%20cy%3D%2264.5%22%20r%3D%221.14%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.47%22%2F%3E%3Ccircle%20cx%3D%22306.7%22%20cy%3D%2268.8%22%20r%3D%222.12%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.69%22%2F%3E%3Ccircle%20cx%3D%2219.7%22%20cy%3D%2249.5%22%20r%3D%222.12%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.70%22%2F%3E%3Ccircle%20cx%3D%22297.4%22%20cy%3D%22214.6%22%20r%3D%221.95%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.63%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M368.2%20318.75%20Q369.11%20322.39%20372.75%20323.3%20Q369.11%20324.21%20368.2%20327.85%20Q367.29%20324.21%20363.65%20323.3%20Q367.29%20322.39%20368.2%20318.75%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M176.7%20527.22%20Q177.64%20530.96%20181.38%20531.9%20Q177.64%20532.84%20176.7%20536.58%20Q175.76%20532.84%20172.02%20531.9%20Q175.76%20530.96%20176.7%20527.22%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M284.9%20184.42%20Q285.64%20187.36%20288.58%20188.1%20Q285.64%20188.84%20284.9%20191.78%20Q284.16%20188.84%20281.22%20188.1%20Q284.16%20187.36%20284.9%20184.42%20Z%22%2F%3E%3C%2Fsvg%3E") 170px 90px repeat}
   @media (prefers-reduced-motion:no-preference){
@@ -472,12 +535,18 @@
   :is(html[data-time="morning"],html[data-time="day"]) .pin::before{background:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.22),0 0 10px rgba(221,184,102,.45)}
   :is(html[data-time="morning"],html[data-time="day"]) .pin[aria-pressed="true"]::before{background:var(--nightshade);box-shadow:0 0 0 3px var(--beeswax)}
   .sky .buybar{background:var(--paper);box-shadow:0 -1px 0 var(--fog)}
-  .sky .head-wrap,.sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
+  .sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
+  .sky .head-wrap{position:relative;z-index:20}
+
+  /* the menu sheet is always the night sky; it spreads out from the Menu tab */
+  dialog.sheet{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%20viewBox%3D%220%200%20360%20360%22%3E%3Ccircle%20cx%3D%220.1%22%20cy%3D%22141.5%22%20r%3D%222.18%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.81%22%2F%3E%3Ccircle%20cx%3D%22303.6%22%20cy%3D%22351.8%22%20r%3D%222.11%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.83%22%2F%3E%3Ccircle%20cx%3D%22306.4%22%20cy%3D%22116.1%22%20r%3D%221.87%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%2225.0%22%20cy%3D%22150.3%22%20r%3D%221.23%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%22186.2%22%20cy%3D%22113.6%22%20r%3D%221.86%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%2242.1%22%20cy%3D%2256.8%22%20r%3D%221.18%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%22249.4%22%20cy%3D%22217.5%22%20r%3D%221.92%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.81%22%2F%3E%3Ccircle%20cx%3D%2220.2%22%20cy%3D%22269.6%22%20r%3D%221.39%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22273.8%22%20cy%3D%22340.6%22%20r%3D%221.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%22337.7%22%20cy%3D%224.6%22%20r%3D%221.76%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.89%22%2F%3E%3Ccircle%20cx%3D%2246.3%22%20cy%3D%22102.4%22%20r%3D%221.75%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22256.4%22%20cy%3D%22352.8%22%20r%3D%222.08%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%2265.2%22%20cy%3D%22321.4%22%20r%3D%221.51%22%20fill%3D%22%23DDB866%22%20opacity%3D%220.71%22%2F%3E%3Ccircle%20cx%3D%22269.6%22%20cy%3D%2297.6%22%20r%3D%221.88%22%20fill%3D%22%23B7AACB%22%20opacity%3D%220.82%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M341%20285.71%20Q341.74%20288.66%20344.69%20289.4%20Q341.74%20290.14%20341%20293.09%20Q340.26%20290.14%20337.31%20289.4%20Q340.26%20288.66%20341%20285.71%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M173.9%2027.99%20Q174.84%2031.76%20178.61%2032.7%20Q174.84%2033.64%20173.9%2037.41%20Q172.96%2033.64%20169.19%2032.7%20Q172.96%2031.76%20173.9%2027.99%20Z%22%2F%3E%3Cpath%20fill%3D%22%23DDB866%22%20opacity%3D%22.8%22%20d%3D%22M60.5%2024.77%20Q61.33%2028.07%2064.63%2028.9%20Q61.33%2029.73%2060.5%2033.03%20Q59.67%2029.73%2056.37%2028.9%20Q59.67%2028.07%2060.5%2024.77%20Z%22%2F%3E%3C%2Fsvg%3E") repeat,var(--nightshade)}
+  @media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:night-in .5s var(--ease-settle)}}
+  @keyframes night-in{from{clip-path:circle(22px at var(--mx,90%) var(--my,32px))}to{clip-path:circle(150vmax at var(--mx,90%) var(--my,32px))}}
   .sky .site-head{border-bottom-color:rgba(22,19,26,.14)}
 
-  /* clouds: they rest at the end of main, just above the horizon's top edge (the horizon
-     paints over anything lower). While that spot is below the screen, a script pins them to
-     the bottom edge (position:fixed), in front of the page. */
+  /* clouds: they rest at the end of main, just above the horizon's top edge. While that spot
+     is below the screen, a script pins them to the bottom edge (position:fixed), in front of
+     the page. */
   .sky main{position:relative}
   .cloud-dock{position:absolute;left:0;right:0;bottom:clamp(40px, 6vw, 90px);height:0;z-index:3;pointer-events:none}
   .clouds{position:absolute;left:0;right:0;bottom:0;height:0}
@@ -664,13 +733,20 @@
   @keyframes l-flicker{0%{opacity:.25}40%{opacity:.45}70%{opacity:.3}100%{opacity:.5}}
   @keyframes l-flame{from{transform:scaleY(.86)}to{transform:scaleY(1.06)}}
 
-  /* phones: the four links people need most, under the header */
+  /* phones: the four links people need most, under the header (they scroll away with the page) */
   .quick{display:flex;justify-content:space-between;gap:var(--s3);border-bottom:1px solid var(--rule)}
-  .quick a,.quick button{display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .quick a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none}
   .quick [aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
   @media (min-width:64em){.quick{display:none}}
-  .nav .nav-search{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:.5rem 0;cursor:pointer}
   .mag{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.6}
+
+  /* Top: a small tag that rides the right-hand cloud on long pages */
+  .to-top{position:absolute;right:8px;bottom:30px;z-index:1;display:inline-flex;align-items:center;min-height:40px;padding:0 .75rem;background:var(--paper);color:var(--ink);border:1px solid rgba(22,19,26,.18);text-decoration:none;pointer-events:auto;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .3s var(--ease-settle),visibility 0s .3s}
+  .to-top.is-shown{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .to-top:hover{background:var(--lavender-mist)}
+  @media (min-width:48em){.to-top{right:14px;bottom:40px}}
+  @media (min-width:64em){.to-top{right:20px;bottom:52px}}
+  @media (prefers-reduced-motion:reduce){.to-top{transform:none;transition:none}}
 
   /* search */
   dialog.search{margin:0;padding:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--text)}
@@ -910,7 +986,6 @@
 </style>
 </head>
 <body class="sky">
-<div class="mock-banner"><div class="wrap" style="width:100%">chaniford.com · page mockups · planning preview</div></div>
 <div class="skybox"><main>
 <section data-room="paper" class="section">
   <div class="wrap">
@@ -949,8 +1024,9 @@
     <ul class="ticks" style="margin-top:var(--s3);max-width:44rem">
       <li>On a work: swipe the photos, tap one to inspect it, then <em>Watch it come together</em>, <em>Share</em> and <em>Drop a hint</em>.</li>
       <li>Scroll past the Purchase button and the purchase bar appears.</li>
-      <li><em>Search</em>, under the header on a phone: try “ghost” or “41”.</li>
-      <li>The studio notice, from the links in the top banner: <a class="link" href="home.html?studio=live">live on Instagram</a>, <a class="link" href="home.html?studio=market">at a market</a>, <a class="link" href="home.html?studio=away">away</a> or <a class="link" href="home.html?studio=quiet">quiet</a>.</li>
+      <li><em>Search</em>, the magnifying glass in the header: try “ghost” or “41”.</li>
+      <li>Scroll down a long page, then flick back up: the header slides back, and a <em>Top</em> tag rides the right-hand cloud. On a phone, <em>Menu</em> opens the night.</li>
+      <li>The studio notice, from the links in the mockup banner at the foot of each page: <a class="link" href="home.html?studio=live">live on Instagram</a>, <a class="link" href="home.html?studio=market">at a market</a>, <a class="link" href="home.html?studio=away">away</a> or <a class="link" href="home.html?studio=quiet">quiet</a>.</li>
       <li>Tap the moons on the Sightings map; <em>Tell me when it’s ready</em> on the bench; <em>Add to calendar</em> on a market.</li>
     </ul>
     <p class="caption" style="margin-top:var(--s6)">Next batch: Practice, Contact, Links, policies and the 404. The review behind this batch is in planning/08-ux-overhaul.md.</p>
@@ -1008,7 +1084,7 @@
     <path class="hz-bat" d="M-2.2 -4 L-2 -7.6 L-.5 -5 Z M2.2 -4 L2 -7.6 L.5 -5 Z"/></g></g></svg></div>
 </div>
 <div class="nightfall"></div>
-<div class="cloud-dock" aria-hidden="true"><div class="clouds"><div class="cl left"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><g class="cl-body">
+<div class="cloud-dock"><div class="clouds"><div class="cl left" aria-hidden="true"><svg class="illo illo-cloud cloud-face" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><g class="cl-body">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
   <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
@@ -1020,10 +1096,10 @@
     <path class="cl-line cl-squint" d="M90 63.5 L97.5 67 L90 70.5 M124 63.5 L116.5 67 L124 70.5"/>
     <g class="cl-open"><path class="cl-mouth" d="M99 73 L115 73 C115 84.5 99 84.5 99 73 Z"/><ellipse class="cl-tongue" cx="107" cy="80" rx="3.6" ry="1.4"/></g>
     <path class="cl-tear l" d="M86 64 C88 67 88 69.5 86 70 C84 69.5 84 67 86 64 Z"/><path class="cl-tear r" d="M128 64 C130 67 130 69.5 128 70 C126 69.5 126 67 128 64 Z"/>
-  </g></g></svg></div><div class="cl right"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
+  </g></g></svg></div><div class="cl right" aria-hidden="true"><svg class="illo illo-cloud" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
   <path class="cl-fill" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/>
   <path class="cl-shade" d="M22 86 C66 80 156 80 202 86 C201 91 197 94 190 94 L32 94 C27 94 23 91 22 86 Z"/>
-  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/><path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/></svg></div></div></div>
+  <path class="cl-line" d="M32 94 C13 94 6 76 18 65 C13 46 34 33 51 42 C57 21 86 13 102 30 C114 11 149 14 155 39 C173 30 198 43 193 64 C210 68 213 94 190 94 Z"/><path class="cf tw" d="M168 16 Q169.2 20.8 174 22 Q169.2 23.2 168 28 Q166.8 23.2 162 22 Q166.8 20.8 168 16 Z"/><path class="cf tw" d="M186 37 Q186.6 39.4 189 40 Q186.6 40.6 186 43 Q185.4 40.6 183 40 Q185.4 39.4 186 37 Z"/></svg></div><a class="to-top label" href="#top" data-to-top>↑ Top</a></div></div>
 </main></div><div class="horizon" aria-hidden="true"><svg class="illo illo-horizon" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="hz-halo"><stop offset="0" class="hz-halo-0"/><stop offset=".45" class="hz-halo-1"/><stop offset="1" class="hz-halo-2"/></radialGradient></defs>
   <g class="hz-sun hz-sun-morning"><circle cx="600" cy="112" r="170" fill="url(#hz-halo)"/><g class="hz-rays"><path d="M638 112 L668 112"/><path d="M632.91 131 L646.77 139"/><path d="M619 144.91 L634 170.89"/><path d="M600 150 L600 166"/><path d="M581 144.91 L566 170.89"/><path d="M567.09 131 L553.23 139"/><path d="M562 112 L532 112"/><path d="M567.09 93 L553.23 85"/><path d="M581 79.09 L566 53.11"/><path d="M600 74 L600 58"/><path d="M619 79.09 L634 53.11"/><path d="M632.91 93 L646.77 85"/></g><circle class="hz-disc" cx="600" cy="112" r="28"/></g><g class="hz-sun hz-sun-day"><circle cx="1000" cy="50" r="110" fill="url(#hz-halo)"/><circle class="hz-disc" cx="1000" cy="50" r="18"/></g><g class="hz-sun hz-sun-evening"><circle cx="840" cy="140" r="210" fill="url(#hz-halo)"/><circle class="hz-disc" cx="840" cy="140" r="34"/></g>
@@ -1114,24 +1190,25 @@
       <p class="caption greeting" data-greeting></p>
       <p class="caption">Made by hand in Maine. Set in IM Fell English, Newsreader &amp; IBM Plex Mono.</p>
       <p class="label muted">© 2026 Chani Ford</p>
+      <p class="label"><a class="link" href="#top" data-to-top>Back to top ↑</a></p>
     </div>
   </div>
 </footer>
+<div class="mock-banner"><div class="wrap" style="width:100%">chaniford.com · page mockups · planning preview</div></div>
 <script>
   const dock = document.querySelector('.cloud-dock');
-  if (dock && 'IntersectionObserver' in window) {
+  if (dock) {
     const clouds = dock.firstElementChild;
-    let io, lift;
-    const watch = () => {
-      const l = parseFloat(getComputedStyle(document.body).getPropertyValue('--cloud-lift')) || 0;
-      if (io && l === lift) return;
-      if (io) io.disconnect();
-      lift = l;
-      io = new IntersectionObserver(([e]) => clouds.classList.toggle('is-pinned', !e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: '0px 0px -' + lift + 'px 0px' });
-      io.observe(dock);
+    let lift = 0;
+    let queued = false;
+    const check = () => {
+      queued = false;
+      clouds.classList.toggle('is-pinned', dock.getBoundingClientRect().top > innerHeight - lift);
     };
-    watch();
-    addEventListener('resize', watch);
+    const readLift = () => { lift = parseFloat(getComputedStyle(document.body).getPropertyValue('--cloud-lift')) || 0; check(); };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+    addEventListener('resize', readLift);
+    readLift();
   }
 </script>
 </body>
