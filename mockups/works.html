@@ -570,7 +570,7 @@
   :is(html[data-time="morning"],html[data-time="day"]) .pin::before{background:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.22),0 0 10px rgba(221,184,102,.45)}
   :is(html[data-time="morning"],html[data-time="day"]) .pin[aria-pressed="true"]::before{background:var(--nightshade);box-shadow:0 0 0 3px var(--beeswax)}
   .sky .buybar{background:var(--paper);box-shadow:0 -1px 0 var(--fog)}
-  .sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
+  .sky main>*:not(.cloud-dock):not(.buybar):not(.cloud-host){position:relative;z-index:1}
   .sky .head-wrap{position:relative;z-index:20}
 
   /* the menu sheet is always the night sky; it spreads out from the Menu tab */
@@ -1126,6 +1126,96 @@
   .wc-meta .price{color:var(--text)}
 
   /* works toolbar */
+  /* practice */
+  .pr-intro{display:grid;gap:var(--stack)}
+  @media (min-width:64em){.pr-intro{grid-template-columns:repeat(12,1fr);gap:var(--sp-3);align-items:start}.pr-portrait{grid-column:1/span 5}.pr-text{grid-column:7/span 6}}
+  .pr-text>*+*{margin-top:var(--sp-3)}
+  .process{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-4) var(--sp-2)}
+  @media (min-width:48em){.process{grid-template-columns:repeat(3,1fr);gap:var(--sp-6) var(--sp-3)}}
+  .process .mat{aspect-ratio:1}
+  .process .pr-step{margin-top:var(--sp-2)}
+  .process p+p{margin-top:var(--sp-half);font-size:var(--fs-caption);line-height:1.45}
+  .band .band-illo .illo-sill{width:100%}
+
+  /* contact */
+  .ct-grid{display:grid;gap:var(--stack);align-items:center}
+  @media (min-width:48em){.ct-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+  .ct-email{margin-top:var(--sp-3);font-family:var(--display);font-size:clamp(1.75rem,1.3rem + 2vw,3rem);line-height:1.1;overflow-wrap:anywhere}
+  .ct-email .link{text-decoration-thickness:1px;text-underline-offset:.12em}
+  .ct-msg{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .ct-illo{max-width:15rem;justify-self:center}
+  .ct-sub{margin-top:calc(-1 * var(--sp-1));padding-bottom:var(--sp-2)}
+  .ct-status{color:var(--text)}
+  .ct-form{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .ct-form .field{display:grid;gap:var(--sp-1)}
+  .field-row{display:grid;gap:var(--sp-2)}
+  @media (min-width:30em){.field-row{grid-template-columns:1fr 1fr}}
+  .ct-form input,.ct-form textarea,.ct-form select,.pw-owner input{font:inherit;font-size:max(16px,1rem);min-height:var(--control);padding:var(--sp-1) var(--sp-2);border:1px solid var(--rule-strong);border-radius:0;background:var(--bg-raised);color:var(--text)}
+  .ct-form textarea{resize:vertical}
+  .ct-form .btn{justify-self:start;width:auto;min-width:12rem}
+
+  /* links: a single centred column, the one place besides policies that's symmetric */
+  .lk{max-width:30rem;display:grid;gap:var(--sp-4);text-align:center}
+  .lk-mark{width:7rem;margin-inline:auto}
+  .lk-name{margin-top:calc(-1 * var(--sp-2))}
+  .lk-line{color:var(--text-muted)}
+  .lk-now,.lk-market{display:grid;gap:var(--sp-2);padding:var(--sp-3);border:1px solid var(--rule-strong);background:var(--bg-raised)}
+  .lk-now .label{justify-self:center}
+  .lk-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-1)}
+  .lk-thumbs a{display:grid;gap:var(--sp-half);text-decoration:none}
+  .lk-market .sec-links{justify-content:center}
+  .lk-list{display:grid;gap:var(--sp-1)}
+  .lk-list .btn{justify-content:space-between}
+  .lk-news{text-align:left;max-width:none}
+
+  /* policies and care: Shopify's policy pages, styled */
+  .policy{max-width:44rem}
+  .policy>*+*{margin-top:var(--sp-4)}
+  .in-short{position:relative;padding:var(--sp-3);background:var(--bg-raised);border:1px solid var(--rule-strong)}
+  .in-short p+p{margin-top:var(--sp-1)}
+  .pol-toc ol{margin-top:var(--sp-1);columns:2 14rem;column-gap:var(--sp-4)}
+  .pol-toc a{display:flex;gap:var(--sp-1);align-items:baseline;padding-block:var(--sp-half);text-decoration:none;break-inside:avoid}
+  .pol-toc a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .pol-sec{padding-top:var(--sp-3);border-top:1px solid var(--rule)}
+  .pol-sec h2{display:flex;gap:var(--sp-1);align-items:baseline}
+  .pol-sec p{margin-top:var(--sp-1);max-width:65ch}
+  .pol-contact{padding-top:var(--sp-3);border-top:1px solid var(--rule-strong)}
+  @media print{.mock-banner,.head-wrap,.cloud-dock,.interlude,.nightfall,.horizon,.site-foot,.notice,.quick{display:none!important}.skybox{background:none!important}.policy{max-width:none}}
+
+  /* series */
+  .series-list{margin-top:var(--stack);border-top:1px solid var(--rule-strong)}
+  .series-list a{display:grid;grid-template-columns:7rem 1fr;gap:var(--sp-3);align-items:center;padding-block:var(--sp-3);border-bottom:1px solid var(--rule);text-decoration:none}
+  @media (min-width:48em){.series-list a{grid-template-columns:12rem 1fr}}
+  .series-list .mat{aspect-ratio:1}
+  .series-list a>span:last-child{display:grid;gap:var(--sp-1)}
+  .sl-desc{max-width:50ch}
+  .series-list a:hover .sl-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+
+  /* search page and the 404 */
+  .measure-wide{max-width:52rem}
+  .search-page{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);padding-bottom:var(--sp-1);border-bottom:1px solid var(--rule-strong)}
+  .search-page .mag{width:18px;height:18px;flex:0 0 auto}
+  .search-page input{flex:1;min-width:0;font:inherit;font-family:var(--display);font-size:clamp(1.4rem,1.2rem + 1vw,2rem);padding:var(--sp-1) 0;border:0;background:none;color:var(--text)}
+  .search-page input:focus{outline:none}
+  .search-page:focus-within{box-shadow:inset 0 -2px 0 var(--focus)}
+  .search-page .btn{flex:0 0 auto}
+  @media (max-width:29.99em){.search-page .btn{padding:0 var(--sp-2)}.search-page .btn span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+  .nf-title{max-width:16ch}
+  .nf-url{font-family:var(--mono);font-size:.8em;overflow-wrap:anywhere}
+  .nf-grid{display:grid;gap:var(--stack);margin-top:var(--stack)}
+  @media (min-width:64em){.nf-grid{grid-template-columns:1fr 1fr;gap:var(--sp-8)}}
+  .nf-guess{margin-top:var(--sp-1)}
+  .nf-routes{margin-top:var(--sp-3)}
+
+  /* opening soon */
+  .pw{padding-block:var(--sp-12) var(--section)}
+  .pw-in{background:transparent;display:grid;gap:var(--sp-3);max-width:40rem}
+  .pw-mark{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem)}
+  .pw-owner{margin-top:var(--sp-6)}
+  .pw-owner summary{cursor:pointer;color:var(--text-muted)}
+  .pw-owner .row-in{display:flex;gap:var(--sp-1);margin-top:var(--sp-2)}
+  .pw-owner .btn{width:auto}
+
   .search-field{display:flex;align-items:center;gap:var(--sp-2);width:100%;max-width:28rem;min-height:var(--control);margin-top:var(--sp-4);padding:0 var(--sp-2);font:inherit;font-size:max(16px,1rem);text-align:left;color:var(--text-muted);background:var(--bg-raised);border:1px solid var(--rule-strong);border-radius:0;cursor:text}
 </style>
 </head>
@@ -1157,7 +1247,7 @@
   <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   
 </svg></span><span>Chani Ford</span></a>
-        <nav class="nav label" aria-label="Main"><a href="works.html" aria-current="page">Works</a><a href="sightings.html">Sightings</a><a href="home.html#markets">Markets</a><a href="#">Practice</a><a href="#">Contact</a></nav>
+        <nav class="nav label" aria-label="Main"><a href="works.html" aria-current="page">Works</a><a href="sightings.html">Sightings</a><a href="home.html#markets">Markets</a><a href="practice.html">Practice</a><a href="contact.html">Contact</a></nav>
         <div class="head-tools label">
           <button class="tool" type="button" data-open-search aria-label="Search"><svg class="mag" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.4 10.4 L14.5 14.5"/></svg><span class="tool-word">Search</span></button>
           <a class="tab outline" href="cart.html" data-order-link hidden>Order <span class="count" data-order-count>0</span></a>
@@ -1243,12 +1333,12 @@
         </div>
         <a href="sightings.html">Sightings<span class="label">14 in their new homes</span></a>
         <a href="home.html#markets">Markets<span class="label">Next: Sat 12 Dec, Skowhegan, ME</span></a>
-        <a href="#">Practice</a>
-        <a href="#">Contact</a>
+        <a href="practice.html">Practice</a>
+        <a href="contact.html">Contact</a>
         <a class="sheet-order" href="cart.html" data-order-link hidden>Order <span class="count" data-order-count>0</span></a>
       </nav>
-      <div class="sheet-sub label"><a href="works.html#clay">Clay</a><a href="works.html#painting">Painting</a><a href="works.html#textile">Textile</a><a href="works.html">Series</a></div>
-      <div class="sheet-sub label"><a class="ext" href="#">Instagram</a><a class="ext" href="#">Facebook</a><a href="#">The letter</a><a href="#">Policies</a></div>
+      <div class="sheet-sub label"><a href="works.html#clay">Clay</a><a href="works.html#painting">Painting</a><a href="works.html#textile">Textile</a><a href="series.html">Series</a></div>
+      <div class="sheet-sub label"><a class="ext" href="#">Instagram</a><a class="ext" href="#">Facebook</a><a href="#">The letter</a><a href="shipping.html">Policies</a></div>
     </div>
     <div class="wrap sheet-foot">
       <div class="sheet-illo"><svg class="illo illo-moon" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
@@ -1457,7 +1547,7 @@
       <a href="#all" data-filter="all" aria-current="page">All 14</a>
       <a href="#available" data-filter="available"><svg class="illo moon-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="c" cx="8" cy="8" r="6"/></svg>Available 3</a>
       <a href="#clay" data-filter="clay">Clay 9</a><a href="#painting" data-filter="painting">Painting 3</a><a href="#textile" data-filter="textile">Textile 2</a>
-      <a href="#">Series</a>
+      <a href="series.html">Series</a>
       <span class="sep"></span>
       <span class="toggle" role="group" aria-label="View"><button type="button" data-mode="plates" aria-pressed="true">Plates</button><button type="button" data-mode="index" aria-pressed="false">Index</button></span>
     </nav>
@@ -2039,8 +2129,8 @@
         <li><a href="works.html#textile">Textile</a></li><li><a href="sightings.html">Sightings</a></li><li><a href="home.html#markets">Markets &amp; events</a></li>
       </ul>
       <ul class="foot-links label">
-        <li><a href="#">Practice</a></li><li><a href="#">Contact</a></li><li><a href="#">Care &amp; keeping</a></li>
-        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+        <li><a href="practice.html">Practice</a></li><li><a href="contact.html">Contact</a></li><li><a href="links.html">Links</a></li><li><a href="care.html">Care &amp; keeping</a></li>
+        <li><a href="shipping.html">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
       </ul>
     </div>
     <div class="colophon">

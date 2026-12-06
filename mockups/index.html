@@ -570,7 +570,7 @@
   :is(html[data-time="morning"],html[data-time="day"]) .pin::before{background:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.22),0 0 10px rgba(221,184,102,.45)}
   :is(html[data-time="morning"],html[data-time="day"]) .pin[aria-pressed="true"]::before{background:var(--nightshade);box-shadow:0 0 0 3px var(--beeswax)}
   .sky .buybar{background:var(--paper);box-shadow:0 -1px 0 var(--fog)}
-  .sky main>*:not(.cloud-dock):not(.buybar){position:relative;z-index:1}
+  .sky main>*:not(.cloud-dock):not(.buybar):not(.cloud-host){position:relative;z-index:1}
   .sky .head-wrap{position:relative;z-index:20}
 
   /* the menu sheet is always the night sky; it spreads out from the Menu tab */
@@ -1126,6 +1126,96 @@
   .wc-meta .price{color:var(--text)}
 
   /* works toolbar */
+  /* practice */
+  .pr-intro{display:grid;gap:var(--stack)}
+  @media (min-width:64em){.pr-intro{grid-template-columns:repeat(12,1fr);gap:var(--sp-3);align-items:start}.pr-portrait{grid-column:1/span 5}.pr-text{grid-column:7/span 6}}
+  .pr-text>*+*{margin-top:var(--sp-3)}
+  .process{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-4) var(--sp-2)}
+  @media (min-width:48em){.process{grid-template-columns:repeat(3,1fr);gap:var(--sp-6) var(--sp-3)}}
+  .process .mat{aspect-ratio:1}
+  .process .pr-step{margin-top:var(--sp-2)}
+  .process p+p{margin-top:var(--sp-half);font-size:var(--fs-caption);line-height:1.45}
+  .band .band-illo .illo-sill{width:100%}
+
+  /* contact */
+  .ct-grid{display:grid;gap:var(--stack);align-items:center}
+  @media (min-width:48em){.ct-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+  .ct-email{margin-top:var(--sp-3);font-family:var(--display);font-size:clamp(1.75rem,1.3rem + 2vw,3rem);line-height:1.1;overflow-wrap:anywhere}
+  .ct-email .link{text-decoration-thickness:1px;text-underline-offset:.12em}
+  .ct-msg{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .ct-illo{max-width:15rem;justify-self:center}
+  .ct-sub{margin-top:calc(-1 * var(--sp-1));padding-bottom:var(--sp-2)}
+  .ct-status{color:var(--text)}
+  .ct-form{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .ct-form .field{display:grid;gap:var(--sp-1)}
+  .field-row{display:grid;gap:var(--sp-2)}
+  @media (min-width:30em){.field-row{grid-template-columns:1fr 1fr}}
+  .ct-form input,.ct-form textarea,.ct-form select,.pw-owner input{font:inherit;font-size:max(16px,1rem);min-height:var(--control);padding:var(--sp-1) var(--sp-2);border:1px solid var(--rule-strong);border-radius:0;background:var(--bg-raised);color:var(--text)}
+  .ct-form textarea{resize:vertical}
+  .ct-form .btn{justify-self:start;width:auto;min-width:12rem}
+
+  /* links: a single centred column, the one place besides policies that's symmetric */
+  .lk{max-width:30rem;display:grid;gap:var(--sp-4);text-align:center}
+  .lk-mark{width:7rem;margin-inline:auto}
+  .lk-name{margin-top:calc(-1 * var(--sp-2))}
+  .lk-line{color:var(--text-muted)}
+  .lk-now,.lk-market{display:grid;gap:var(--sp-2);padding:var(--sp-3);border:1px solid var(--rule-strong);background:var(--bg-raised)}
+  .lk-now .label{justify-self:center}
+  .lk-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-1)}
+  .lk-thumbs a{display:grid;gap:var(--sp-half);text-decoration:none}
+  .lk-market .sec-links{justify-content:center}
+  .lk-list{display:grid;gap:var(--sp-1)}
+  .lk-list .btn{justify-content:space-between}
+  .lk-news{text-align:left;max-width:none}
+
+  /* policies and care: Shopify's policy pages, styled */
+  .policy{max-width:44rem}
+  .policy>*+*{margin-top:var(--sp-4)}
+  .in-short{position:relative;padding:var(--sp-3);background:var(--bg-raised);border:1px solid var(--rule-strong)}
+  .in-short p+p{margin-top:var(--sp-1)}
+  .pol-toc ol{margin-top:var(--sp-1);columns:2 14rem;column-gap:var(--sp-4)}
+  .pol-toc a{display:flex;gap:var(--sp-1);align-items:baseline;padding-block:var(--sp-half);text-decoration:none;break-inside:avoid}
+  .pol-toc a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .pol-sec{padding-top:var(--sp-3);border-top:1px solid var(--rule)}
+  .pol-sec h2{display:flex;gap:var(--sp-1);align-items:baseline}
+  .pol-sec p{margin-top:var(--sp-1);max-width:65ch}
+  .pol-contact{padding-top:var(--sp-3);border-top:1px solid var(--rule-strong)}
+  @media print{.mock-banner,.head-wrap,.cloud-dock,.interlude,.nightfall,.horizon,.site-foot,.notice,.quick{display:none!important}.skybox{background:none!important}.policy{max-width:none}}
+
+  /* series */
+  .series-list{margin-top:var(--stack);border-top:1px solid var(--rule-strong)}
+  .series-list a{display:grid;grid-template-columns:7rem 1fr;gap:var(--sp-3);align-items:center;padding-block:var(--sp-3);border-bottom:1px solid var(--rule);text-decoration:none}
+  @media (min-width:48em){.series-list a{grid-template-columns:12rem 1fr}}
+  .series-list .mat{aspect-ratio:1}
+  .series-list a>span:last-child{display:grid;gap:var(--sp-1)}
+  .sl-desc{max-width:50ch}
+  .series-list a:hover .sl-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+
+  /* search page and the 404 */
+  .measure-wide{max-width:52rem}
+  .search-page{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);padding-bottom:var(--sp-1);border-bottom:1px solid var(--rule-strong)}
+  .search-page .mag{width:18px;height:18px;flex:0 0 auto}
+  .search-page input{flex:1;min-width:0;font:inherit;font-family:var(--display);font-size:clamp(1.4rem,1.2rem + 1vw,2rem);padding:var(--sp-1) 0;border:0;background:none;color:var(--text)}
+  .search-page input:focus{outline:none}
+  .search-page:focus-within{box-shadow:inset 0 -2px 0 var(--focus)}
+  .search-page .btn{flex:0 0 auto}
+  @media (max-width:29.99em){.search-page .btn{padding:0 var(--sp-2)}.search-page .btn span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+  .nf-title{max-width:16ch}
+  .nf-url{font-family:var(--mono);font-size:.8em;overflow-wrap:anywhere}
+  .nf-grid{display:grid;gap:var(--stack);margin-top:var(--stack)}
+  @media (min-width:64em){.nf-grid{grid-template-columns:1fr 1fr;gap:var(--sp-8)}}
+  .nf-guess{margin-top:var(--sp-1)}
+  .nf-routes{margin-top:var(--sp-3)}
+
+  /* opening soon */
+  .pw{padding-block:var(--sp-12) var(--section)}
+  .pw-in{background:transparent;display:grid;gap:var(--sp-3);max-width:40rem}
+  .pw-mark{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem)}
+  .pw-owner{margin-top:var(--sp-6)}
+  .pw-owner summary{cursor:pointer;color:var(--text-muted)}
+  .pw-owner .row-in{display:flex;gap:var(--sp-1);margin-top:var(--sp-2)}
+  .pw-owner .btn{width:auto}
+
   .search-field{display:flex;align-items:center;gap:var(--sp-2);width:100%;max-width:28rem;min-height:var(--control);margin-top:var(--sp-4);padding:0 var(--sp-2);font:inherit;font-size:max(16px,1rem);text-align:left;color:var(--text-muted);background:var(--bg-raised);border:1px solid var(--rule-strong);border-radius:0;cursor:text}
 </style>
 </head>
@@ -1154,7 +1244,7 @@
   <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
 </svg></div>
     <h1 class="h1" style="margin-top:var(--sp-4)">Page mockups</h1>
-    <p class="lede measure" style="margin-top:var(--sp-2)">The main pages, the order (cart), and the social features: work in progress, how a piece was made, share pictures and sightings. Sample works, words and prices, stand-in photos and placeholder drawings. Best on a phone.</p>
+    <p class="lede measure" style="margin-top:var(--sp-2)">Every page in the sitemap: the shop and the collection, the order (cart), the social features, the about and contact pages, the policies, search, the opening-soon page and the 404. Sample works, words and prices, stand-in photos and placeholder drawings. Best on a phone.</p>
     <ul class="contents" style="margin-top:var(--stack);max-width:44rem">
       <li><a href="home.html"><span class="name">Home</span><span class="leader"></span><span class="label">Gathering III open →</span></a></li>
       <li><a href="work.html"><span class="name">A work for sale</span><span class="leader"></span><span class="label">No. 041 →</span></a></li>
@@ -1162,6 +1252,15 @@
       <li><a href="works.html"><span class="name">Works</span><span class="leader"></span><span class="label">The collection →</span></a></li>
       <li><a href="sightings.html"><span class="name">Sightings</span><span class="leader"></span><span class="label">The map →</span></a></li>
       <li><a href="cart.html"><span class="name">Your order</span><span class="leader"></span><span class="label">The cart →</span></a></li>
+      <li><a href="practice.html"><span class="name">Practice</span><span class="leader"></span><span class="label">About and process →</span></a></li>
+      <li><a href="contact.html"><span class="name">Contact</span><span class="leader"></span><span class="label">And commissions →</span></a></li>
+      <li><a href="links.html"><span class="name">Links</span><span class="leader"></span><span class="label">The Facebook &amp; Instagram bio page →</span></a></li>
+      <li><a href="series.html"><span class="name">Series</span><span class="leader"></span><span class="label">And one series →</span></a></li>
+      <li><a href="search.html"><span class="name">Search results</span><span class="leader"></span><span class="label">“mushroom” →</span></a></li>
+      <li><a href="shipping.html"><span class="name">A policy page</span><span class="leader"></span><span class="label">Shipping &amp; returns →</span></a></li>
+      <li><a href="care.html"><span class="name">Care &amp; keeping</span><span class="leader"></span><span class="label">By medium →</span></a></li>
+      <li><a href="404.html"><span class="name">Not found</span><span class="leader"></span><span class="label">The 404 garden →</span></a></li>
+      <li><a href="password.html"><span class="name">Opening soon</span><span class="leader"></span><span class="label">Before launch →</span></a></li>
       <li><a href="../style-tile.html"><span class="name">Style tile</span><span class="leader"></span><span class="label">Palette, type, drawings →</span></a></li>
     </ul>
     <h2 class="label muted" style="margin-top:var(--stack)">Things to try</h2>
@@ -1172,8 +1271,10 @@
       <li>Scroll down a long page, then flick back up: the header slides back, and a <em>Top</em> tag rides the right-hand cloud. On a phone, <em>Menu</em> opens the night.</li>
       <li>The studio notice, from the links in the mockup banner at the foot of each page: <a class="link" href="home.html?studio=live">live on Instagram</a>, <a class="link" href="home.html?studio=market">at a market</a>, <a class="link" href="home.html?studio=away">away</a> or <a class="link" href="home.html?studio=quiet">quiet</a>.</li>
       <li>Tap the moons on the Sightings map; <em>Tell me when it’s ready</em> on the bench; <em>Add to calendar</em> on a market.</li>
+      <li>On <a class="link" href="404.html">Not found</a>, scroll down to the garden and tap the creatures. There are twelve, each does something, and finding all of them sets the whole garden off.</li>
+      <li>Every section’s rule carries a little garland that grows along it as you scroll, and the horizon has a cottage garden; at evening and night, fireflies wander along the ground.</li>
     </ul>
-    <p class="caption" style="margin-top:var(--sp-4)">Next batch: Practice, Contact, Links, policies and the 404. The review behind this batch is in planning/08-ux-overhaul.md.</p>
+    <p class="caption" style="margin-top:var(--sp-4)">Not mocked: Shopify’s own checkout and order-status pages, which are styled in Shopify’s checkout settings rather than the theme (planning/09). Screenshots of every screen are in planning/screens.</p>
   </div>
 </section>
 
@@ -1316,8 +1417,8 @@
         <li><a href="works.html#textile">Textile</a></li><li><a href="sightings.html">Sightings</a></li><li><a href="home.html#markets">Markets &amp; events</a></li>
       </ul>
       <ul class="foot-links label">
-        <li><a href="#">Practice</a></li><li><a href="#">Contact</a></li><li><a href="#">Care &amp; keeping</a></li>
-        <li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+        <li><a href="practice.html">Practice</a></li><li><a href="contact.html">Contact</a></li><li><a href="links.html">Links</a></li><li><a href="care.html">Care &amp; keeping</a></li>
+        <li><a href="shipping.html">Shipping &amp; returns</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
       </ul>
     </div>
     <div class="colophon">
