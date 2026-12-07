@@ -49,6 +49,8 @@
 
   /* illustration colours per room */
   :root,[data-room="paper"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#CDC3DD;--illo-b:#BACBB6;--illo-c:#DDB866;--illo-r:#EBC9D2;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
+  :root,[data-room="paper"],[data-room="lavender"],[data-room="moth"],[data-room="sage"]{--illo-gray:#8C8F9C;--illo-gray-l:#C6C9D2;--illo-gray-d:#5F6270;--illo-amber:#E3A53C;--illo-pupil:#2D2A31}
+  [data-room="night"],[data-room="night-sky"]{--illo-gray:#757888;--illo-gray-l:#A3A6B2;--illo-gray-d:#4E5060;--illo-amber:#E8AE45;--illo-pupil:#1A1520}
   [data-room="night"],[data-room="night-sky"]{--illo-ink:#E9E4EC;--illo-w:#292130;--illo-a:#7E7096;--illo-b:#3B4A40;--illo-c:#DDB866;--illo-r:#7C4F63;--illo-hat:#4B3F5F;--illo-hi:#1A1520;--illo-eye:#DDB866}
   [data-room="lavender"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#B7AACB;--illo-b:#BACBB6;--illo-c:#DDB866;--illo-r:#EBC9D2;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
   [data-room="moth"]{--illo-ink:#2D2A31;--illo-w:#FFFDF9;--illo-a:#CDC3DD;--illo-b:#BACBB6;--illo-c:#DDB866;--illo-r:#E3B7C4;--illo-hat:#4B3F5F;--illo-hi:#FFFFFF;--illo-eye:#2D2A31}
@@ -61,6 +63,11 @@
   .illo .i{fill:var(--illo-eye)} .illo .hi{fill:var(--illo-hi)} .illo .nm{fill:var(--illo-ink)}
   .illo .af{fill:var(--illo-a)} .illo .bf{fill:var(--illo-b)} .illo .cf{fill:var(--illo-c)} .illo .wf{fill:var(--illo-w)} .illo .rf{fill:var(--illo-r)}
   .illo .glow{fill:var(--illo-c);opacity:.22}
+  /* Gandalf */
+  .illo .g{fill:var(--illo-gray);stroke:var(--illo-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .illo .gl{fill:var(--illo-gray-l)} .illo .gn{fill:var(--illo-gray-d)} .illo .pup{fill:var(--illo-pupil)} .illo .glint{fill:#FFFFFF}
+  .illo .amb{fill:var(--illo-amber);stroke:#7A5420;stroke-width:.8}
+  .illo .gb{stroke-width:1.1;opacity:.75}
   .illo .web{stroke-width:.8;opacity:.5}
 
   /* animation, motion-safe only */
@@ -249,13 +256,15 @@
   <header class="wrap site-head">
     <a class="wordmark" href="#" onclick="return false"><span class="mark"><svg class="illo illo-jar" viewBox="28 14 88 142" aria-hidden="true" focusable="false">
   
-  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="k" d="M48 20 L46.6 14.6 M48.8 20.8 L45.2 17.2 M94 20 L95.4 14.6 M93.2 20.8 L96.8 17.2"/>
+  <path class="g" d="M50 60 C46 52 46 42 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C96 42 96 52 92 60 L96.6 62.4 L90.6 63.6 L93.4 67.6 L86.6 67.4 C80 72.6 62 72.6 55.4 67.4 L48.6 67.6 L51.4 63.6 L45.4 62.4 Z"/>
   <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
-  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
-  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="gl" d="M71 38 C70 44.16 69.4 48.78 68.4 53.4 C65.6 54.6 64.4 58 66 60.4 C68.4 62.8 73.6 62.8 76 60.4 C77.6 58 76.4 54.6 73.6 53.4 C72.6 48.78 72 44.16 71 38 Z"/><path class="k gb" d="M57.4 43.4 C59.4 41.8 62.6 41.4 64.6 40.6 M84.6 43.4 C82.6 41.8 79.4 41.4 77.4 40.6"/>
+  <g class="blink"><circle class="amb" cx="62" cy="48" r="3.8"/><ellipse class="pup" cx="62.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="63.29" cy="46.56" r="0.99"/></g><g class="blink"><circle class="amb" cx="80" cy="48" r="3.8"/><ellipse class="pup" cx="80.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="81.29" cy="46.56" r="0.99"/></g>
+  <path class="gn" d="M68.6 53.8 L73.4 53.8 L71 56.6 Z"/>
   <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
   <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
-  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="k" d="M52 55 L36 52.4 M52 58.4 L37 61.4 M90 55 L106 52.4 M90 58.4 L105 61.4"/>
   <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
   <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
   <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
@@ -263,8 +272,8 @@
   <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
   <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
     <path class="k" d="M58 148 C59 152 83 152 84 148"/>
-  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
-  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="g" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="g" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   
 </svg></span><span>Chani Ford</span></a>
     <nav class="nav label" aria-label="Sample navigation"><a href="#" onclick="return false">Works</a><a href="#" onclick="return false">Available 2</a><a href="#" onclick="return false">Practice</a><a href="#" onclick="return false">Contact</a></nav>
@@ -281,12 +290,14 @@
       <div class="plate-col">
         <div class="plate-wrap first-plate">
           <div class="peek"><svg class="illo illo-peek" viewBox="0 0 70 44" aria-hidden="true" focusable="false">
-  <path class="w" d="M10 44 C9 30 12 23 15 20 L13 6 C18 8 22 12 24 15 C28 14 33 14 37 15 C39 12 43 8 48 6 L46 20 C49 23 52 30 51 44 Z"/>
+  <path class="k" d="M13 6 L12 1.6 M13.8 6.6 L10.8 3.4 M48 6 L49 1.6 M47.2 6.6 L50.2 3.4"/>
+  <path class="g" d="M10 44 C9.6 38 9 34 10.6 31 L7.6 30 L11 28.6 L9.4 26 L13 25.4 C13.6 22.6 14.2 21 15 20 L13 6 C18 8 22 12 24 15 C28 14 33 14 37 15 C39 12 43 8 48 6 L46 20 C46.8 21 47.4 22.6 48 25.4 L51.6 26 L50 28.6 L53.4 30 L50.4 31 C52 34 51.4 38 51 44 Z"/>
   <path class="rf" d="M15 18 L14.2 10 C17 11.5 19.6 14 21 16 Z"/><path class="rf" d="M46 18 L46.8 10 C44 11.5 41.4 14 40 16 Z"/>
-  <g class="blink"><circle class="i" cx="24.5" cy="29" r="2.6"/><circle class="hi" cx="25.44" cy="28.06" r="0.86"/></g><g class="blink"><circle class="i" cx="36.5" cy="29" r="2.6"/><circle class="hi" cx="37.44" cy="28.06" r="0.86"/></g>
-  <path class="a" d="M29 33.5 L32 33.5 L30.5 35.2 Z"/>
+  <path class="gl" d="M30.5 21 C29.88 25.64 29.51 29.12 28.89 32.6 C27.15 33.34 26.41 35.45 27.4 36.94 C28.89 38.43 32.11 38.43 33.6 36.94 C34.59 35.45 33.85 33.34 32.11 32.6 C31.49 29.12 31.12 25.64 30.5 21 Z"/><path class="k gb" d="M21.28 25.18 C22.68 24.06 24.92 23.78 26.32 23.22 M39.72 25.18 C38.32 24.06 36.08 23.78 34.68 23.22"/>
+  <g class="blink"><circle class="amb" cx="24.5" cy="29" r="3"/><ellipse class="pup" cx="24.68" cy="29.18" rx="1.5" ry="2.1"/><circle class="glint" cx="25.52" cy="27.86" r="0.78"/></g><g class="blink"><circle class="amb" cx="36.5" cy="29" r="3"/><ellipse class="pup" cx="36.68" cy="29.18" rx="1.5" ry="2.1"/><circle class="glint" cx="37.52" cy="27.86" r="0.78"/></g>
+  <path class="gn" d="M29 33.4 L32 33.4 L30.5 35.2 Z"/>
   <ellipse class="rf" cx="20" cy="35" rx="2.8" ry="1.6"/><ellipse class="rf" cx="41" cy="35" rx="2.8" ry="1.6"/>
-  <path class="w" d="M13 44 C12 37.5 22 37 23 43.5 Z"/><path class="w" d="M38 43.5 C39 37 49 37.5 48 44 Z"/>
+  <path class="g" d="M13 44 C12 37.5 22 37 23 43.5 Z"/><path class="g" d="M38 43.5 C39 37 49 37.5 48 44 Z"/>
   <path class="cf tw" d="M60 8.5 Q60.7 11.3 63.5 12 Q60.7 12.7 60 15.5 Q59.3 12.7 56.5 12 Q59.3 11.3 60 8.5 Z"/>
 </svg></div>
           <div class="plate"><span class="label">Plate I<br>photograph · 4:5</span></div>
@@ -399,15 +410,17 @@
     <p class="measure muted" style="margin-top:var(--sp-2)">These are placeholder drawings to show what’s possible. The final set would be drawn by Chani herself or by an illustrator she chooses, following the same rules.</p>
 
     <div class="illo-grid">
-      <figure class="illo-card"><div class="stage"><svg class="illo illo-jar" viewBox="0 0 160 160" role="img" aria-label="A cat peeking out of a lidded jar">
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-jar" viewBox="0 0 160 160" role="img" aria-label="Gandalf, a little gray cat, peeking out of a lidded jar">
   <path class="cf tw" d="M26 36 Q27.2 40.8 32 42 Q27.2 43.2 26 48 Q24.8 43.2 20 42 Q24.8 40.8 26 36 Z"/><path class="cf tw" d="M134 25 Q135 29 139 30 Q135 31 134 35 Q133 31 129 30 Q133 29 134 25 Z"/><path class="cf tw" d="M142 64.5 Q142.7 67.3 145.5 68 Q142.7 68.7 142 71.5 Q141.3 68.7 138.5 68 Q141.3 67.3 142 64.5 Z"/>
-  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="k" d="M48 20 L46.6 14.6 M48.8 20.8 L45.2 17.2 M94 20 L95.4 14.6 M93.2 20.8 L96.8 17.2"/>
+  <path class="g" d="M50 60 C46 52 46 42 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C96 42 96 52 92 60 L96.6 62.4 L90.6 63.6 L93.4 67.6 L86.6 67.4 C80 72.6 62 72.6 55.4 67.4 L48.6 67.6 L51.4 63.6 L45.4 62.4 Z"/>
   <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
-  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
-  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="gl" d="M71 38 C70 44.16 69.4 48.78 68.4 53.4 C65.6 54.6 64.4 58 66 60.4 C68.4 62.8 73.6 62.8 76 60.4 C77.6 58 76.4 54.6 73.6 53.4 C72.6 48.78 72 44.16 71 38 Z"/><path class="k gb" d="M57.4 43.4 C59.4 41.8 62.6 41.4 64.6 40.6 M84.6 43.4 C82.6 41.8 79.4 41.4 77.4 40.6"/>
+  <g class="blink"><circle class="amb" cx="62" cy="48" r="3.8"/><ellipse class="pup" cx="62.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="63.29" cy="46.56" r="0.99"/></g><g class="blink"><circle class="amb" cx="80" cy="48" r="3.8"/><ellipse class="pup" cx="80.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="81.29" cy="46.56" r="0.99"/></g>
+  <path class="gn" d="M68.6 53.8 L73.4 53.8 L71 56.6 Z"/>
   <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
   <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
-  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="k" d="M52 55 L36 52.4 M52 58.4 L37 61.4 M90 55 L106 52.4 M90 58.4 L105 61.4"/>
   <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
   <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
   <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
@@ -415,32 +428,36 @@
   <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
   <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
     <path class="k" d="M58 148 C59 152 83 152 84 148"/>
-  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
-  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="g" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="g" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
-</svg></div><figcaption><span class="label">The jar cat</span><span class="caption">Site mark, favicon and header. Clay and cats in one drawing.</span></figcaption></figure>
-      <figure class="illo-card"><div class="stage"><svg class="illo illo-witch" viewBox="0 0 150 170" role="img" aria-label="A cat in a witch hat holding a letter">
+</svg></div><figcaption><span class="label">Gandalf in the jar</span><span class="caption">Site mark, favicon and header. Our gray cat, in clay’s lidded jar.</span></figcaption></figure>
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-witch" viewBox="0 0 150 170" role="img" aria-label="Gandalf in a witch hat, holding a letter">
   <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
-  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
-  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="g" d="M98 151 C127 152 136 122 123 104 C117 96 105 99 108 108 C116 122 111 140 96 141 Z"/>
+  <path class="k" d="M128 112 L132.4 110.6 M130.6 124 L135 124 M126 136 L129.6 139 M117 145 L118.6 149.4"/>
+  <path class="g" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="gl" d="M57 99 L61 106 L64 101.4 L67.6 108 L72 102.4 L76.4 108 L80 101.4 L83 106 L87 99 Z"/>
   <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
-  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="k" d="M48 44 L46.6 38.6 M96 44 L97.4 38.6"/>
+  <path class="g" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 91 98.6 95 96.4 98 L101.6 100 L95.6 101.6 L98.2 105.2 L91.4 104.2 C86 107.4 58 107.4 52.6 104.2 L45.8 105.2 L48.4 101.6 L42.4 100 L47.6 98 C45.4 95 44 91 44 84 Z"/>
   <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
   <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
   <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
   <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
   <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
-  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
-  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="gl" d="M72 72 C71.05 77.84 70.48 82.22 69.53 86.6 C66.87 87.74 65.73 90.97 67.25 93.25 C69.53 95.53 74.47 95.53 76.75 93.25 C78.27 90.97 77.13 87.74 74.47 86.6 C73.52 82.22 72.95 77.84 72 72 Z"/><path class="k gb" d="M55.4 77 C57.4 75.4 60.6 75 62.6 74.2 M88.6 77 C86.6 75.4 83.4 75 81.4 74.2"/>
+  <g class="blink"><circle class="amb" cx="60" cy="82" r="4.2"/><ellipse class="pup" cx="60.25" cy="82.25" rx="2.1" ry="2.94"/><circle class="glint" cx="61.43" cy="80.4" r="1.09"/></g><g class="blink"><circle class="amb" cx="84" cy="82" r="4.2"/><ellipse class="pup" cx="84.25" cy="82.25" rx="2.1" ry="2.94"/><circle class="glint" cx="85.43" cy="80.4" r="1.09"/></g>
+  <path class="gn" d="M69.8 88.2 L74.2 88.2 L72 91 Z"/>
   <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
   <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
-  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="k" d="M50 89 L33 86.4 M50 92.4 L34 95.4 M94 89 L111 86.4 M94 92.4 L110 95.4"/>
   <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
   <path class="k" d="M52 112 L72 127 L92 112"/>
   <circle class="a" cx="72" cy="127" r="4.2"/>
-  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
-  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
-</svg></div><figcaption><span class="label">The letter cat</span><span class="caption">Newsletter sign-up: a letter when new work is ready.</span></figcaption></figure>
+  <path class="g" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="g" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+</svg></div><figcaption><span class="label">Gandalf with a letter</span><span class="caption">Newsletter sign-up: a letter when new work is ready.</span></figcaption></figure>
       <figure class="illo-card"><div class="stage"><svg class="illo illo-bunny" viewBox="0 0 150 160" role="img" aria-label="A bunny holding a sprig of lavender">
   <path class="k" d="M14 150 C50 147 104 147 140 150 M24 150 L22 143 M27 150 L28 142 M31 150 L33 144 M118 150 L117 144 M121 150 L122 142"/>
   <path class="w" d="M120 150 L121 139 L129 139 L130 150 Z"/>
@@ -479,22 +496,25 @@
   <path class="h" d="M44 42.5 C47 33 51 23 59 16 C61 14.5 63.5 16 62 18.5 C58.5 25 59 33 61 40 Z"/>
   <path class="cf tw" d="M54 27 Q54.6 29.4 57 30 Q54.6 30.6 54 33 Q53.4 30.6 51 30 Q53.4 29.4 54 27 Z"/><path class="cf tw" d="M20 31.5 Q20.9 35.1 24.5 36 Q20.9 36.9 20 40.5 Q19.1 36.9 15.5 36 Q19.1 35.1 20 31.5 Z"/><path class="cf tw" d="M140 22 Q140.8 25.2 144 26 Q140.8 26.8 140 30 Q139.2 26.8 136 26 Q139.2 25.2 140 22 Z"/>
 </svg></div><figcaption><span class="label">The hen in a hat</span><span class="caption">The homestead: Practice, Care and the order page.</span></figcaption></figure>
-      <figure class="illo-card"><div class="stage"><svg class="illo illo-moon" viewBox="0 0 200 150" role="img" aria-label="A cat asleep on the crescent moon">
+      <figure class="illo-card"><div class="stage"><svg class="illo illo-moon" viewBox="0 0 200 150" role="img" aria-label="Gandalf asleep on the crescent moon">
   <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
   <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
   <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
-  <path class="w" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
+  <path class="g" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
   <path class="k" d="M120 79 C121 82 121 84 119 87 M128 78.5 C129.5 81.5 129.5 84 128 87 M136 80.5 C137.5 83 137.5 85.5 136 88"/>
-  <path class="w" d="M141 99 C153 105 147 115 129 113 C115 112 105 109 99 105 C105 105.5 117 107 129 107.5 C138 107.5 143 103.5 141 99 Z"/>
-  <path class="w" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
-  <path class="w" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 C111 97.5 87 97.5 86 90 Z"/>
+  <path class="g" d="M140 98 C157 102 155 118 132 117 C116 116.4 104 111.6 98 105 C106 104.4 118 106 128 106 C137 106 142 103 140 98 Z"/>
+  <path class="k" d="M146 104 L149.4 102.6 M147 110 L151 110 M141 114 L143.6 117 M133 112 L134 116"/>
+  <path class="g" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
+  <path class="k" d="M88 67.5 L87 63.4 M88.7 68.1 L86.2 65 M111 67.5 L112 63.4 M110.3 68.1 L112.8 65"/>
+  <path class="g" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 L114.6 91.6 L111.4 92.6 L113 95 L109 94.6 C105 97.6 93 97.6 89 94.6 L85 95 L86.6 92.6 L83.4 91.6 Z"/>
+  <path class="gl" d="M99 78 C98.38 82.16 98.01 85.28 97.39 88.4 C95.65 89.14 94.91 91.25 95.9 92.74 C97.39 94.23 100.61 94.23 102.1 92.74 C103.09 91.25 102.35 89.14 100.61 88.4 C99.99 85.28 99.62 82.16 99 78 Z"/>
   <path class="rf" d="M89.5 75 L89 70 C91.5 71.3 93.5 73 94.6 74.6 Z"/><path class="rf" d="M109.5 75 L110 70 C107.5 71.3 105.5 73 104.4 74.6 Z"/>
   <path class="k" d="M91 86 C92.5 88 95 88 96.5 86 M101.5 86 C103 88 105.5 88 107 86"/>
-  <path class="a" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
+  <path class="gn" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
   <path class="k" d="M96.8 92.2 C97.6 93.5 98.6 93.5 99 92.4 C99.4 93.5 100.4 93.5 101.2 92.2"/>
   <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
   <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
-</svg></div><figcaption><span class="label">The moon cat</span><span class="caption">Nothing for sale just now, and the 404 page.</span></figcaption></figure>
+</svg></div><figcaption><span class="label">Gandalf on the moon</span><span class="caption">Nothing for sale just now, and the 404 page.</span></figcaption></figure>
     </div>
 
     <div class="night-strip" data-room="night">
@@ -502,27 +522,32 @@
   <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
   <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
   <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
-  <path class="w" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
+  <path class="g" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
   <path class="k" d="M120 79 C121 82 121 84 119 87 M128 78.5 C129.5 81.5 129.5 84 128 87 M136 80.5 C137.5 83 137.5 85.5 136 88"/>
-  <path class="w" d="M141 99 C153 105 147 115 129 113 C115 112 105 109 99 105 C105 105.5 117 107 129 107.5 C138 107.5 143 103.5 141 99 Z"/>
-  <path class="w" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
-  <path class="w" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 C111 97.5 87 97.5 86 90 Z"/>
+  <path class="g" d="M140 98 C157 102 155 118 132 117 C116 116.4 104 111.6 98 105 C106 104.4 118 106 128 106 C137 106 142 103 140 98 Z"/>
+  <path class="k" d="M146 104 L149.4 102.6 M147 110 L151 110 M141 114 L143.6 117 M133 112 L134 116"/>
+  <path class="g" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
+  <path class="k" d="M88 67.5 L87 63.4 M88.7 68.1 L86.2 65 M111 67.5 L112 63.4 M110.3 68.1 L112.8 65"/>
+  <path class="g" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 L114.6 91.6 L111.4 92.6 L113 95 L109 94.6 C105 97.6 93 97.6 89 94.6 L85 95 L86.6 92.6 L83.4 91.6 Z"/>
+  <path class="gl" d="M99 78 C98.38 82.16 98.01 85.28 97.39 88.4 C95.65 89.14 94.91 91.25 95.9 92.74 C97.39 94.23 100.61 94.23 102.1 92.74 C103.09 91.25 102.35 89.14 100.61 88.4 C99.99 85.28 99.62 82.16 99 78 Z"/>
   <path class="rf" d="M89.5 75 L89 70 C91.5 71.3 93.5 73 94.6 74.6 Z"/><path class="rf" d="M109.5 75 L110 70 C107.5 71.3 105.5 73 104.4 74.6 Z"/>
   <path class="k" d="M91 86 C92.5 88 95 88 96.5 86 M101.5 86 C103 88 105.5 88 107 86"/>
-  <path class="a" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
+  <path class="gn" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
   <path class="k" d="M96.8 92.2 C97.6 93.5 98.6 93.5 99 92.4 C99.4 93.5 100.4 93.5 101.2 92.2"/>
   <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
   <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
 </svg></div></figure>
       <figure class="illo-card"><div class="stage"><svg class="illo illo-jar" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
   <path class="cf tw" d="M26 36 Q27.2 40.8 32 42 Q27.2 43.2 26 48 Q24.8 43.2 20 42 Q24.8 40.8 26 36 Z"/><path class="cf tw" d="M134 25 Q135 29 139 30 Q135 31 134 35 Q133 31 129 30 Q133 29 134 25 Z"/><path class="cf tw" d="M142 64.5 Q142.7 67.3 145.5 68 Q142.7 68.7 142 71.5 Q141.3 68.7 138.5 68 Q141.3 67.3 142 64.5 Z"/>
-  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="k" d="M48 20 L46.6 14.6 M48.8 20.8 L45.2 17.2 M94 20 L95.4 14.6 M93.2 20.8 L96.8 17.2"/>
+  <path class="g" d="M50 60 C46 52 46 42 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C96 42 96 52 92 60 L96.6 62.4 L90.6 63.6 L93.4 67.6 L86.6 67.4 C80 72.6 62 72.6 55.4 67.4 L48.6 67.6 L51.4 63.6 L45.4 62.4 Z"/>
   <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
-  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
-  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="gl" d="M71 38 C70 44.16 69.4 48.78 68.4 53.4 C65.6 54.6 64.4 58 66 60.4 C68.4 62.8 73.6 62.8 76 60.4 C77.6 58 76.4 54.6 73.6 53.4 C72.6 48.78 72 44.16 71 38 Z"/><path class="k gb" d="M57.4 43.4 C59.4 41.8 62.6 41.4 64.6 40.6 M84.6 43.4 C82.6 41.8 79.4 41.4 77.4 40.6"/>
+  <g class="blink"><circle class="amb" cx="62" cy="48" r="3.8"/><ellipse class="pup" cx="62.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="63.29" cy="46.56" r="0.99"/></g><g class="blink"><circle class="amb" cx="80" cy="48" r="3.8"/><ellipse class="pup" cx="80.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="81.29" cy="46.56" r="0.99"/></g>
+  <path class="gn" d="M68.6 53.8 L73.4 53.8 L71 56.6 Z"/>
   <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
   <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
-  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="k" d="M52 55 L36 52.4 M52 58.4 L37 61.4 M90 55 L106 52.4 M90 58.4 L105 61.4"/>
   <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
   <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
   <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
@@ -530,34 +555,38 @@
   <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
   <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
     <path class="k" d="M58 148 C59 152 83 152 84 148"/>
-  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
-  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="g" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="g" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
 </svg></div></figure>
       <figure class="illo-card"><div class="stage"><svg class="illo illo-witch" viewBox="0 0 150 170" aria-hidden="true" focusable="false">
   <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
-  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
-  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="g" d="M98 151 C127 152 136 122 123 104 C117 96 105 99 108 108 C116 122 111 140 96 141 Z"/>
+  <path class="k" d="M128 112 L132.4 110.6 M130.6 124 L135 124 M126 136 L129.6 139 M117 145 L118.6 149.4"/>
+  <path class="g" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="gl" d="M57 99 L61 106 L64 101.4 L67.6 108 L72 102.4 L76.4 108 L80 101.4 L83 106 L87 99 Z"/>
   <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
-  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="k" d="M48 44 L46.6 38.6 M96 44 L97.4 38.6"/>
+  <path class="g" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 91 98.6 95 96.4 98 L101.6 100 L95.6 101.6 L98.2 105.2 L91.4 104.2 C86 107.4 58 107.4 52.6 104.2 L45.8 105.2 L48.4 101.6 L42.4 100 L47.6 98 C45.4 95 44 91 44 84 Z"/>
   <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
   <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
   <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
   <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
   <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
-  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
-  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="gl" d="M72 72 C71.05 77.84 70.48 82.22 69.53 86.6 C66.87 87.74 65.73 90.97 67.25 93.25 C69.53 95.53 74.47 95.53 76.75 93.25 C78.27 90.97 77.13 87.74 74.47 86.6 C73.52 82.22 72.95 77.84 72 72 Z"/><path class="k gb" d="M55.4 77 C57.4 75.4 60.6 75 62.6 74.2 M88.6 77 C86.6 75.4 83.4 75 81.4 74.2"/>
+  <g class="blink"><circle class="amb" cx="60" cy="82" r="4.2"/><ellipse class="pup" cx="60.25" cy="82.25" rx="2.1" ry="2.94"/><circle class="glint" cx="61.43" cy="80.4" r="1.09"/></g><g class="blink"><circle class="amb" cx="84" cy="82" r="4.2"/><ellipse class="pup" cx="84.25" cy="82.25" rx="2.1" ry="2.94"/><circle class="glint" cx="85.43" cy="80.4" r="1.09"/></g>
+  <path class="gn" d="M69.8 88.2 L74.2 88.2 L72 91 Z"/>
   <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
   <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
-  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="k" d="M50 89 L33 86.4 M50 92.4 L34 95.4 M94 89 L111 86.4 M94 92.4 L110 95.4"/>
   <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
   <path class="k" d="M52 112 L72 127 L92 112"/>
   <circle class="a" cx="72" cy="127" r="4.2"/>
-  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
-  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+  <path class="g" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="g" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
 </svg></div></figure>
     </div>
-    <p class="caption" style="margin-top:var(--sp-2)">In the Night room the same drawings become black cats with beeswax eyes. Nothing is redrawn: the colours come from the room.</p>
+    <p class="caption" style="margin-top:var(--sp-2)">In the Night room the drawings take the room’s colours: light lines and dark fills. Gandalf is the exception: he stays our little gray cat with amber eyes in every room.</p>
 
     <div class="how two">
       <div>
@@ -628,7 +657,7 @@
     </div>
     <div class="swatch-group">
       <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Nightshade — the darks</p>
-      <div class="swatches"><div class="swatch"><div class="chip" style="background:#1A1520"></div><p class="name">nightshade</p><p class="label">#1A1520</p><p class="small">Night surface, footer, buttons · paper on it 16.42</p></div><div class="swatch"><div class="chip" style="background:#292130"></div><p class="name">dusk</p><p class="label">#292130</p><p class="small">Raised night · black-cat fur · paper 14.21</p></div><div class="swatch"><div class="chip" style="background:#3D3347"></div><p class="name">bruise</p><p class="label">#3D3347</p><p class="small">Hairlines on night · plum hills</p></div><div class="swatch"><div class="chip" style="background:#ABA2B6"></div><p class="name">smoke</p><p class="label">#ABA2B6</p><p class="small">Muted text on night · 7.32</p></div></div>
+      <div class="swatches"><div class="swatch"><div class="chip" style="background:#1A1520"></div><p class="name">nightshade</p><p class="label">#1A1520</p><p class="small">Night surface, footer, buttons · paper on it 16.42</p></div><div class="swatch"><div class="chip" style="background:#292130"></div><p class="name">dusk</p><p class="label">#292130</p><p class="small">Raised night · night fills · paper 14.21</p></div><div class="swatch"><div class="chip" style="background:#3D3347"></div><p class="name">bruise</p><p class="label">#3D3347</p><p class="small">Hairlines on night · plum hills</p></div><div class="swatch"><div class="chip" style="background:#ABA2B6"></div><p class="name">smoke</p><p class="label">#ABA2B6</p><p class="small">Muted text on night · 7.32</p></div></div>
     </div>
     <div class="swatch-group">
       <hr class="rule"><p class="label" style="margin-top:var(--sp-2)">Dusty lavenders &amp; moth</p>
@@ -662,13 +691,15 @@
       <div class="room" data-room="paper">
         <div class="room-illo"><svg class="illo illo-jar" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
   <path class="cf tw" d="M26 36 Q27.2 40.8 32 42 Q27.2 43.2 26 48 Q24.8 43.2 20 42 Q24.8 40.8 26 36 Z"/><path class="cf tw" d="M134 25 Q135 29 139 30 Q135 31 134 35 Q133 31 129 30 Q133 29 134 25 Z"/><path class="cf tw" d="M142 64.5 Q142.7 67.3 145.5 68 Q142.7 68.7 142 71.5 Q141.3 68.7 138.5 68 Q141.3 67.3 142 64.5 Z"/>
-  <path class="w" d="M48 62 C45 50 47 41 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C95 41 97 50 94 62 C93 74 49 74 48 62 Z"/>
+  <path class="k" d="M48 20 L46.6 14.6 M48.8 20.8 L45.2 17.2 M94 20 L95.4 14.6 M93.2 20.8 L96.8 17.2"/>
+  <path class="g" d="M50 60 C46 52 46 42 51 35 L48 20 C55 22 61 27 64 31 C68 30 74 30 78 31 C81 27 87 22 94 20 L91 35 C96 42 96 52 92 60 L96.6 62.4 L90.6 63.6 L93.4 67.6 L86.6 67.4 C80 72.6 62 72.6 55.4 67.4 L48.6 67.6 L51.4 63.6 L45.4 62.4 Z"/>
   <path class="rf" d="M51.5 33 L50 24 C54 25.5 57.5 28.5 59.5 31 Z"/><path class="rf" d="M90.5 33 L92 24 C88 25.5 84.5 28.5 82.5 31 Z"/>
-  <g class="blink"><circle class="i" cx="62" cy="48" r="3.4"/><circle class="hi" cx="63.22" cy="46.78" r="1.12"/></g><g class="blink"><circle class="i" cx="80" cy="48" r="3.4"/><circle class="hi" cx="81.22" cy="46.78" r="1.12"/></g>
-  <path class="a" d="M69 54 L73 54 L71 56.4 Z"/>
+  <path class="gl" d="M71 38 C70 44.16 69.4 48.78 68.4 53.4 C65.6 54.6 64.4 58 66 60.4 C68.4 62.8 73.6 62.8 76 60.4 C77.6 58 76.4 54.6 73.6 53.4 C72.6 48.78 72 44.16 71 38 Z"/><path class="k gb" d="M57.4 43.4 C59.4 41.8 62.6 41.4 64.6 40.6 M84.6 43.4 C82.6 41.8 79.4 41.4 77.4 40.6"/>
+  <g class="blink"><circle class="amb" cx="62" cy="48" r="3.8"/><ellipse class="pup" cx="62.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="63.29" cy="46.56" r="0.99"/></g><g class="blink"><circle class="amb" cx="80" cy="48" r="3.8"/><ellipse class="pup" cx="80.23" cy="48.23" rx="1.9" ry="2.66"/><circle class="glint" cx="81.29" cy="46.56" r="0.99"/></g>
+  <path class="gn" d="M68.6 53.8 L73.4 53.8 L71 56.6 Z"/>
   <path class="k" d="M67 58 C68 60 70 60 71 58 C72 60 74 60 75 58"/>
   <ellipse class="rf" cx="56" cy="56" rx="4" ry="2.2"/><ellipse class="rf" cx="86" cy="56" rx="4" ry="2.2"/>
-  <path class="k" d="M52 54 L40 52 M52 57.5 L41 59.5 M90 54 L102 52 M90 57.5 L101 59.5"/>
+  <path class="k" d="M52 55 L36 52.4 M52 58.4 L37 61.4 M90 55 L106 52.4 M90 58.4 L105 61.4"/>
   <path class="a" d="M52 80 C38 84 31 96 31 112 C31 130 40 146 57 148 L85 148 C102 146 111 130 111 112 C111 96 104 84 90 80 Z"/>
   <path class="a" d="M48 72 C49 77 93 77 94 72 L93 81 L49 81 Z"/>
   <path class="k" d="M34 101 C58 94 84 94 108 101 M32 118 C58 111 84 111 110 118"/>
@@ -676,8 +707,8 @@
   <circle class="i" cx="54" cy="107" r="1.4"/><circle class="i" cx="88" cy="107" r="1.4"/>
   <path class="cf tw" d="M42 107.4 Q42.52 109.48 44.6 110 Q42.52 110.52 42 112.6 Q41.48 110.52 39.4 110 Q41.48 109.48 42 107.4 Z"/><path class="cf tw" d="M100 107.4 Q100.52 109.48 102.6 110 Q100.52 110.52 100 112.6 Q99.48 110.52 97.4 110 Q99.48 109.48 100 107.4 Z"/>
     <path class="k" d="M58 148 C59 152 83 152 84 148"/>
-  <path class="w" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
-  <path class="w" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
+  <path class="g" d="M53 76 C52 70 63 69 63 75.5 C61 77.2 55 77.6 53 76 Z"/><path class="k" d="M56.6 73.6 L56.8 76.2 M59.8 73.2 L60 76.4"/>
+  <path class="g" d="M79 75.5 C79 69 90 70 89 76 C87 77.6 81 77.2 79 75.5 Z"/><path class="k" d="M82.2 73.2 L82 76.4 M85.4 73.6 L85.2 76.2"/>
   <path class="a" d="M118 149 C118 143.5 146 143.5 146 149 C146 154 118 154 118 149 Z"/><path class="a" d="M127 145.5 C127 139.5 137 139.5 137 145.5 Z"/>
 </svg></div>
         <p class="label">Paper · default</p>
@@ -692,14 +723,17 @@
   <path class="c" d="M90.05 28.96 A52 52 0 1 0 148.41 98.99 A46 46 0 0 1 90.05 28.96 Z"/>
   <path class="cf tw" d="M36 24 Q37.2 28.8 42 30 Q37.2 31.2 36 36 Q34.8 31.2 30 30 Q34.8 28.8 36 24 Z"/><path class="cf tw" d="M170 21 Q171 25 175 26 Q171 27 170 31 Q169 27 165 26 Q169 25 170 21 Z"/><path class="cf tw" d="M182 96 Q182.8 99.2 186 100 Q182.8 100.8 182 104 Q181.2 100.8 178 100 Q181.2 99.2 182 96 Z"/><path class="cf tw" d="M22 97 Q22.6 99.4 25 100 Q22.6 100.6 22 103 Q21.4 100.6 19 100 Q21.4 99.4 22 97 Z"/>
   <circle class="cf" cx="150" cy="18" r="1.3"/><circle class="cf" cx="62" cy="16" r="1.3"/><circle class="cf" cx="188" cy="60" r="1.3"/>
-  <path class="w" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
+  <path class="g" d="M104 84 C110 77 134 76 143 84 C149 90 147 102 137 105 L111 105 C103 103 100 93 104 84 Z"/>
   <path class="k" d="M120 79 C121 82 121 84 119 87 M128 78.5 C129.5 81.5 129.5 84 128 87 M136 80.5 C137.5 83 137.5 85.5 136 88"/>
-  <path class="w" d="M141 99 C153 105 147 115 129 113 C115 112 105 109 99 105 C105 105.5 117 107 129 107.5 C138 107.5 143 103.5 141 99 Z"/>
-  <path class="w" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
-  <path class="w" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 C111 97.5 87 97.5 86 90 Z"/>
+  <path class="g" d="M140 98 C157 102 155 118 132 117 C116 116.4 104 111.6 98 105 C106 104.4 118 106 128 106 C137 106 142 103 140 98 Z"/>
+  <path class="k" d="M146 104 L149.4 102.6 M147 110 L151 110 M141 114 L143.6 117 M133 112 L134 116"/>
+  <path class="g" d="M100 103 C100 99 108 99 108 103 C108 105.6 100 105.6 100 103 Z"/>
+  <path class="k" d="M88 67.5 L87 63.4 M88.7 68.1 L86.2 65 M111 67.5 L112 63.4 M110.3 68.1 L112.8 65"/>
+  <path class="g" d="M86 90 C85 82 87 78 89 76 L88 67.5 C92 69.5 95 72.5 96.5 75 C98.5 74.6 100.5 74.6 102.5 75 C104 72.5 107 69.5 111 67.5 L110 76 C112 78 113 82 112 90 L114.6 91.6 L111.4 92.6 L113 95 L109 94.6 C105 97.6 93 97.6 89 94.6 L85 95 L86.6 92.6 L83.4 91.6 Z"/>
+  <path class="gl" d="M99 78 C98.38 82.16 98.01 85.28 97.39 88.4 C95.65 89.14 94.91 91.25 95.9 92.74 C97.39 94.23 100.61 94.23 102.1 92.74 C103.09 91.25 102.35 89.14 100.61 88.4 C99.99 85.28 99.62 82.16 99 78 Z"/>
   <path class="rf" d="M89.5 75 L89 70 C91.5 71.3 93.5 73 94.6 74.6 Z"/><path class="rf" d="M109.5 75 L110 70 C107.5 71.3 105.5 73 104.4 74.6 Z"/>
   <path class="k" d="M91 86 C92.5 88 95 88 96.5 86 M101.5 86 C103 88 105.5 88 107 86"/>
-  <path class="a" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
+  <path class="gn" d="M97.6 89.5 L100.4 89.5 L99 91.2 Z"/>
   <path class="k" d="M96.8 92.2 C97.6 93.5 98.6 93.5 99 92.4 C99.4 93.5 100.4 93.5 101.2 92.2"/>
   <ellipse class="rf" cx="90.5" cy="90.5" rx="2.6" ry="1.5"/><ellipse class="rf" cx="107.5" cy="90.5" rx="2.6" ry="1.5"/>
   <path class="k zz1" d="M117 60 L124 60 L117 67 L124 67"/><path class="k zz2" d="M128 47 L133 47 L128 52 L133 52"/>
@@ -714,25 +748,29 @@
       <div class="room" data-room="lavender">
         <div class="room-illo"><svg class="illo illo-witch" viewBox="0 0 150 170" aria-hidden="true" focusable="false">
   <path class="cf tw" d="M24 28 Q25.2 32.8 30 34 Q25.2 35.2 24 40 Q22.8 35.2 18 34 Q22.8 32.8 24 28 Z"/><path class="cf tw" d="M130 23.5 Q130.9 27.1 134.5 28 Q130.9 28.9 130 32.5 Q129.1 28.9 125.5 28 Q129.1 27.1 130 23.5 Z"/><path class="cf tw" d="M134 70.5 Q134.7 73.3 137.5 74 Q134.7 74.7 134 77.5 Q133.3 74.7 130.5 74 Q133.3 73.3 134 70.5 Z"/>
-  <path class="w" d="M100 150 C122 150 130 124 120 108 C116 102 108 104 110 110 C118 124 112 142 98 142 Z"/>
-  <path class="w" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="g" d="M98 151 C127 152 136 122 123 104 C117 96 105 99 108 108 C116 122 111 140 96 141 Z"/>
+  <path class="k" d="M128 112 L132.4 110.6 M130.6 124 L135 124 M126 136 L129.6 139 M117 145 L118.6 149.4"/>
+  <path class="g" d="M46 156 C38 132 44 104 60 98 L84 98 C100 104 106 132 98 156 Z"/>
+  <path class="gl" d="M57 99 L61 106 L64 101.4 L67.6 108 L72 102.4 L76.4 108 L80 101.4 L83 106 L87 99 Z"/>
   <path class="k" d="M50 156 C50 150.5 62 150.5 62 156 M82 156 C82 150.5 94 150.5 94 156"/>
-  <path class="w" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 100 88 106 72 106 C56 106 44 100 44 84 Z"/>
+  <path class="k" d="M48 44 L46.6 38.6 M96 44 L97.4 38.6"/>
+  <path class="g" d="M44 84 C44 72 48 64 52 60 L48 44 C56 46 62 52 64 56 C69 55 75 55 80 56 C82 52 88 46 96 44 L92 60 C96 64 100 72 100 84 C100 91 98.6 95 96.4 98 L101.6 100 L95.6 101.6 L98.2 105.2 L91.4 104.2 C86 107.4 58 107.4 52.6 104.2 L45.8 105.2 L48.4 101.6 L42.4 100 L47.6 98 C45.4 95 44 91 44 84 Z"/>
   <path class="rf" d="M51 58 L50 49 C54 50.5 58 54 60 56.5 Z"/><path class="rf" d="M93 58 L94 49 C90 50.5 86 54 84 56.5 Z"/>
   <path class="h" d="M36 60 C36 53.5 108 53.5 108 60 C108 66 36 66 36 60 Z"/>
   <path class="h" d="M56 58 C60 44 68 24 82 12 C84 10 88 12 86 16 C82 24 86 40 90 58 Z"/>
   <path class="c" d="M57 52.5 C67 50.5 79 50.5 89 52.5 L90 58 C79 56 67 56 56 58 Z"/>
   <path class="cf tw" d="M76 29.4 Q76.72 32.28 79.6 33 Q76.72 33.72 76 36.6 Q75.28 33.72 72.4 33 Q75.28 32.28 76 29.4 Z"/>
-  <g class="blink"><circle class="i" cx="60" cy="82" r="3.6"/><circle class="hi" cx="61.3" cy="80.7" r="1.19"/></g><g class="blink"><circle class="i" cx="84" cy="82" r="3.6"/><circle class="hi" cx="85.3" cy="80.7" r="1.19"/></g>
-  <path class="a" d="M70 88.5 L74 88.5 L72 91 Z"/>
+  <path class="gl" d="M72 72 C71.05 77.84 70.48 82.22 69.53 86.6 C66.87 87.74 65.73 90.97 67.25 93.25 C69.53 95.53 74.47 95.53 76.75 93.25 C78.27 90.97 77.13 87.74 74.47 86.6 C73.52 82.22 72.95 77.84 72 72 Z"/><path class="k gb" d="M55.4 77 C57.4 75.4 60.6 75 62.6 74.2 M88.6 77 C86.6 75.4 83.4 75 81.4 74.2"/>
+  <g class="blink"><circle class="amb" cx="60" cy="82" r="4.2"/><ellipse class="pup" cx="60.25" cy="82.25" rx="2.1" ry="2.94"/><circle class="glint" cx="61.43" cy="80.4" r="1.09"/></g><g class="blink"><circle class="amb" cx="84" cy="82" r="4.2"/><ellipse class="pup" cx="84.25" cy="82.25" rx="2.1" ry="2.94"/><circle class="glint" cx="85.43" cy="80.4" r="1.09"/></g>
+  <path class="gn" d="M69.8 88.2 L74.2 88.2 L72 91 Z"/>
   <path class="k" d="M68 93 C69 95 71 95 72 93.2 C73 95 75 95 76 93"/>
   <ellipse class="rf" cx="54" cy="90" rx="4.2" ry="2.3"/><ellipse class="rf" cx="90" cy="90" rx="4.2" ry="2.3"/>
-  <path class="k" d="M50 88 L37 86 M50 91.5 L38 93.5 M94 88 L107 86 M94 91.5 L106 93.5"/>
+  <path class="k" d="M50 89 L33 86.4 M50 92.4 L34 95.4 M94 89 L111 86.4 M94 92.4 L110 95.4"/>
   <path class="w" d="M52 112 L92 112 L92 138 L52 138 Z"/>
   <path class="k" d="M52 112 L72 127 L92 112"/>
   <circle class="a" cx="72" cy="127" r="4.2"/>
-  <path class="w" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
-  <path class="w" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
+  <path class="g" d="M47 120 C45 113 57 112 57 118 C57 124 49 126 47 120 Z"/>
+  <path class="g" d="M87 118 C87 112 99 113 97 120 C95 126 87 124 87 118 Z"/>
 </svg></div>
         <p class="label">Lavender band</p>
         <p class="h3">A letter when new work is ready.</p>
@@ -857,12 +895,14 @@
   <path class="k" d="M285 63 L285 67"/>
   <path class="w" d="M276 108 L276 67 C276 65 294 65 294 67 L294 108 Z"/><path class="k" d="M280 67 C280 72 282 74 282 79"/>
   <path class="a" d="M266 108 C266 101.5 304 101.5 304 108 Z"/>
-  <path class="w" d="M330 108 C326 90 340 80 360 80 C382 80 394 92 392 108 Z"/>
+  <path class="g" d="M330 108 C326 90 340 80 360 80 C382 80 394 92 392 108 Z"/>
   <path class="k" d="M362 82 C363 85 363 88 361 91 M371 83 C372.5 86 372.5 89 371 92 M380 86 C381.5 88.5 381 91 379.5 94"/>
-  <path class="w" d="M318 96 C317 87 320 82 323 80 L322 71 C326 73 329 76 330.5 78.5 C333 78 336 78 339 78.5 C340.5 76 343.5 73 347.5 71 L346.5 80 C349 82 351 87 350 96 C349 104 319 104 318 96 Z"/>
+  <path class="k" d="M322 71 L321 67 M347.5 71 L348.6 67"/>
+  <path class="g" d="M318 96 C317 87 320 82 323 80 L322 71 C326 73 329 76 330.5 78.5 C333 78 336 78 339 78.5 C340.5 76 343.5 73 347.5 71 L346.5 80 C349 82 351 87 350 96 L352.6 97.6 L349.4 98.6 L350.6 101 L346.6 100.6 C342 103.6 326 103.6 321.4 100.6 L317.4 101 L318.6 98.6 L315.4 97.6 Z"/>
+  <path class="gl" d="M334 84 C333.4 87.84 333.04 90.72 332.44 93.6 C330.76 94.32 330.04 96.36 331 97.8 C332.44 99.24 335.56 99.24 337 97.8 C337.96 96.36 337.24 94.32 335.56 93.6 C334.96 90.72 334.6 87.84 334 84 Z"/>
   <path class="rf" d="M323.6 79 L323.2 74 C325.4 75.3 327.4 77 328.4 78.6 Z"/><path class="rf" d="M344.4 79 L344.8 74 C342.6 75.3 340.6 77 339.6 78.6 Z"/>
   <path class="k" d="M324 92 C325.5 94 328 94 329.5 92 M338.5 92 C340 94 342.5 94 344 92"/>
-  <path class="a" d="M332.6 95.5 L335.4 95.5 L334 97.2 Z"/>
+  <path class="gn" d="M332.6 95.5 L335.4 95.5 L334 97.2 Z"/>
   <ellipse class="rf" cx="323.5" cy="96.5" rx="2.4" ry="1.4"/><ellipse class="rf" cx="344.5" cy="96.5" rx="2.4" ry="1.4"/>
   <path class="a" d="M412 108 L417 84 L423 76 L429 84 L432 108 Z"/><path class="a" d="M426 108 L434 90 L440 86 L445 93 L446 108 Z"/>
   <path class="k" d="M423 76 L422 108 M440 86 L438 108"/><path class="cf tw" d="M454 70 Q454.8 73.2 458 74 Q454.8 74.8 454 78 Q453.2 74.8 450 74 Q453.2 73.2 454 70 Z"/>
@@ -878,7 +918,7 @@
   <path class="b" transform="translate(600 72) rotate(-140)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(614 70) rotate(-40)" d="M0 0 C2.1 -2.66 5.25 -2.66 7 0 C5.25 2.66 2.1 2.66 0 0 Z"/><path class="b" transform="translate(603 78) rotate(200)" d="M0 0 C1.8 -2.28 4.5 -2.28 6 0 C4.5 2.28 1.8 2.28 0 0 Z"/>
   <path class="w" d="M8 108 L632 108 L632 118 L8 118 Z"/>
   <path class="k" d="M70 118 L70 126 C70 131 76 134 84 134 M570 118 L570 126 C570 131 564 134 556 134"/>
-  <path class="w tail" d="M386 104 C392 110 393 122 389 130 C387 134 391 139 395 134.5 C399 128 399 112 392 101 Z"/>
+  <path class="g tail" d="M385 103 C393 110 394 123 389 131 C386 136 392 142 397 136 C402 128 401 111 392 100 Z"/>
 </svg></div>
     <p class="label" style="margin-top:var(--sp-4)">Nothing for sale just now · Next gathering: early spring</p>
     <hr class="rule">
