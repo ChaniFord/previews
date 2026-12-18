@@ -174,7 +174,7 @@
     .site-head .nav{gap:var(--sp-4)}
     .tool-word{display:inline}
   }
-  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  /* the bar once you've scrolled past it: fixed, compact, and solid, out of sight until you scroll up */
   .head-hold{position:relative}
   .head-bar{position:relative}
   .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
@@ -620,7 +620,7 @@
   @keyframes cloud-b{from{transform:translate(0,-4px)}to{transform:translate(-12px,3px)}}
 
   /* the cloud with a face: a new face for every tap, "tee hee hee" at ten taps in a row, and at
-     the third giggle in a row a cackle, a flip, a dizzy spell and a hiccup (mock-social.js) */
+     the third giggle in a row a cackle, a flip, a dizzy spell, and a hiccup (mock-social.js) */
   .cloud-face{overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   .cloud-face .cl-body{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
   .cloud-face .cl-wobble{transform-box:fill-box;transform-origin:50% 70%}
@@ -1568,11 +1568,11 @@
     <div class="in-short"><p class="label">In short</p><p>Pieces ship from North Anson, Maine, within 3–5 business days, double-boxed and tracked. If something arrives broken, tell me within 48 hours with photos and I’ll make it right. Every piece is one of a kind, so I can’t swap like for like, but you can return it within 14 days for a refund. <span class="muted">[Placeholders: SH-03, SH-09, SH-12]</span></p></div>
     <nav class="pol-toc" aria-label="Contents"><p class="label muted">Contents</p><ol><li><a href="#where"><span class="label muted">§1</span>Where I ship</a></li><li><a href="#when"><span class="label muted">§2</span>When it ships</a></li><li><a href="#cost"><span class="label muted">§3</span>What it costs</a></li><li><a href="#packing"><span class="label muted">§4</span>How it’s packed</a></li><li><a href="#damaged"><span class="label muted">§5</span>If it arrives damaged</a></li><li><a href="#lost"><span class="label muted">§6</span>If it goes missing</a></li><li><a href="#returns"><span class="label muted">§7</span>Returns</a></li><li><a href="#exchanges"><span class="label muted">§8</span>Exchanges</a></li><li><a href="#final"><span class="label muted">§9</span>Final sale</a></li><li><a href="#cancel"><span class="label muted">§10</span>Cancelling</a></li></ol></nav>
     
-    <section class="pol-sec" id="where"><h2 class="h3"><span class="label muted">§1</span>Where I ship</h2><p>From North Anson, Maine, to addresses in the United States. Alaska, Hawaii, APO/FPO and PO boxes: [Placeholder: SH-02].</p></section>
+    <section class="pol-sec" id="where"><h2 class="h3"><span class="label muted">§1</span>Where I ship</h2><p>From North Anson, Maine, to addresses in the United States. Alaska, Hawaii, APO/FPO, and PO boxes: [Placeholder: SH-02].</p></section>
     <section class="pol-sec" id="when"><h2 class="h3"><span class="label muted">§2</span>When it ships</h2><p>Within 3–5 business days of your order. If a piece will take longer, its page says so, and I’ll tell you before you pay. If anything delays an order, I’ll email you and you can cancel for a full refund.</p></section>
     <section class="pol-sec" id="cost"><h2 class="h3"><span class="label muted">§3</span>What it costs</h2><p>A flat rate by the size of the piece, shown on each work and at checkout: $6 for small pieces, $9 for figures and plushies, $14 for paintings. Several pieces in one order ship together for one fee.</p></section>
     <section class="pol-sec" id="packing"><h2 class="h3"><span class="label muted">§4</span>How it’s packed</h2><p>Wrapped in tissue and bubble wrap, then double-boxed with at least two inches of padding between the boxes. Paintings get corner guards. [Placeholder: SH-08]</p></section>
-    <section class="pol-sec" id="damaged"><h2 class="h3"><span class="label muted">§5</span>If it arrives damaged</h2><p>Tell me within <strong>48 hours</strong> of delivery, with photos of the piece, the inner and outer boxes and the label, and keep the packaging until it’s settled. You choose: a full refund, a repair where it can be mended well, or a partial refund if you’d like to keep it. [Placeholders: SH-09, SH-10]</p></section>
+    <section class="pol-sec" id="damaged"><h2 class="h3"><span class="label muted">§5</span>If it arrives damaged</h2><p>Tell me within <strong>48 hours</strong> of delivery, with photos of the piece, the inner and outer boxes, and the label, and keep the packaging until it’s settled. You choose: a full refund, a repair where it can be mended well, or a partial refund if you’d like to keep it. [Placeholders: SH-09, SH-10]</p></section>
     <section class="pol-sec" id="lost"><h2 class="h3"><span class="label muted">§6</span>If it goes missing</h2><p>If tracking says delivered but it isn’t there, check with neighbours and your post office, wait two business days, then write to me. I’ll open a trace with the carrier and refund you once it’s confirmed lost. [Placeholder: SH-11]</p></section>
     <section class="pol-sec" id="returns"><h2 class="h3"><span class="label muted">§7</span>Returns</h2><p>You can return a piece within <strong>14 days</strong> of delivery, unused and packed the way it arrived. Email me first with your order number. Return shipping is yours to pay unless the piece was damaged or not as described. Refunds go back to your original payment within five days of the piece arriving back. [Placeholders: SH-12 to SH-16]</p></section>
     <section class="pol-sec" id="exchanges"><h2 class="h3"><span class="label muted">§8</span>Exchanges</h2><p>One-of-a-kind pieces can’t be exchanged like for like. I’ll refund the return and you’re welcome to choose another piece. Small batches (like the ghosts) can be swapped while I have them.</p></section>
@@ -1964,7 +1964,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
 
 // Browsing and social behaviour for the mockups: the studio notice, search, the photo
 // gallery, the full-screen viewer (inspection and story), share pictures, the sightings
-// map, notify forms, calendar files and the purchase bar. Each part does nothing on pages
+// map, notify forms, calendar files, and the purchase bar. Each part does nothing on pages
 // that don't have its markup.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -2362,7 +2362,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   // Care and shipping: folded on phones, open on wider screens
   if (matchMedia('(min-width: 48em)').matches) $$('details.acc').forEach((x) => { x.open = true; });
 
-  // Markets: a calendar file for Apple Calendar, Outlook and Google
+  // Markets: a calendar file for Apple Calendar, Outlook, and Google
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ics]');
     if (!b) return;
@@ -2411,7 +2411,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   }
 })();
 
-// Header behaviour for the mockups (the theme's header-autohide, menu-sheet and back-to-top
+// Header behaviour for the mockups (the theme's header-autohide, menu-sheet, and back-to-top
 // components): the bar steps aside while you scroll down and comes back when you scroll up,
 // the menu opens like night spreading from the Menu tab, and on long pages a Top tag rides
 // the right-hand cloud.

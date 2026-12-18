@@ -174,7 +174,7 @@
     .site-head .nav{gap:var(--sp-4)}
     .tool-word{display:inline}
   }
-  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  /* the bar once you've scrolled past it: fixed, compact, and solid, out of sight until you scroll up */
   .head-hold{position:relative}
   .head-bar{position:relative}
   .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
@@ -620,7 +620,7 @@
   @keyframes cloud-b{from{transform:translate(0,-4px)}to{transform:translate(-12px,3px)}}
 
   /* the cloud with a face: a new face for every tap, "tee hee hee" at ten taps in a row, and at
-     the third giggle in a row a cackle, a flip, a dizzy spell and a hiccup (mock-social.js) */
+     the third giggle in a row a cackle, a flip, a dizzy spell, and a hiccup (mock-social.js) */
   .cloud-face{overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   .cloud-face .cl-body{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
   .cloud-face .cl-wobble{transform-box:fill-box;transform-origin:50% 70%}
@@ -1997,7 +1997,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
 
 // Browsing and social behaviour for the mockups: the studio notice, search, the photo
 // gallery, the full-screen viewer (inspection and story), share pictures, the sightings
-// map, notify forms, calendar files and the purchase bar. Each part does nothing on pages
+// map, notify forms, calendar files, and the purchase bar. Each part does nothing on pages
 // that don't have its markup.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -2395,7 +2395,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   // Care and shipping: folded on phones, open on wider screens
   if (matchMedia('(min-width: 48em)').matches) $$('details.acc').forEach((x) => { x.open = true; });
 
-  // Markets: a calendar file for Apple Calendar, Outlook and Google
+  // Markets: a calendar file for Apple Calendar, Outlook, and Google
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ics]');
     if (!b) return;
@@ -2444,7 +2444,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   }
 })();
 
-// Header behaviour for the mockups (the theme's header-autohide, menu-sheet and back-to-top
+// Header behaviour for the mockups (the theme's header-autohide, menu-sheet, and back-to-top
 // components): the bar steps aside while you scroll down and comes back when you scroll up,
 // the menu opens like night spreading from the Menu tab, and on long pages a Top tag rides
 // the right-hand cloud.

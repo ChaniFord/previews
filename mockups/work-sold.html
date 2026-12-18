@@ -174,7 +174,7 @@
     .site-head .nav{gap:var(--sp-4)}
     .tool-word{display:inline}
   }
-  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  /* the bar once you've scrolled past it: fixed, compact, and solid, out of sight until you scroll up */
   .head-hold{position:relative}
   .head-bar{position:relative}
   .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
@@ -620,7 +620,7 @@
   @keyframes cloud-b{from{transform:translate(0,-4px)}to{transform:translate(-12px,3px)}}
 
   /* the cloud with a face: a new face for every tap, "tee hee hee" at ten taps in a row, and at
-     the third giggle in a row a cackle, a flip, a dizzy spell and a hiccup (mock-social.js) */
+     the third giggle in a row a cackle, a flip, a dizzy spell, and a hiccup (mock-social.js) */
   .cloud-face{overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   .cloud-face .cl-body{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
   .cloud-face .cl-wobble{transform-box:fill-box;transform-origin:50% 70%}
@@ -1745,7 +1745,7 @@
             </div>
             <dl>
               <div class="row"><dt class="label">Ingredients</dt><dd>Polymer clay over a foil core, acrylic paint, gloss varnish</dd></div>
-              <div class="row"><dt class="label">Prepared</dt><dd>Sculpted by hand, baked, painted and sealed</dd></div>
+              <div class="row"><dt class="label">Prepared</dt><dd>Sculpted by hand, baked, painted, and sealed</dd></div>
               <div class="row"><dt class="label">Size</dt><dd><span class="data">4 × 3 × 3&nbsp;in · 2&nbsp;oz</span><span class="cm data">10 × 8 × 8&nbsp;cm · 57&nbsp;g</span></dd></div>
               <div class="row"><dt class="label">Dose</dt><dd>One of one</dd></div>
               <div class="row"><dt class="label">Year</dt><dd>2026 · Mushroom folk</dd></div>
@@ -1864,7 +1864,7 @@
         <p>Sculpted the cap and stem. Gave him a smile at the last minute.</p>
         <p class="label ig">From Instagram · <a class="link ext" href="#">View post</a></p>
       </li>
-      <li class="tl" data-cap="Painted, spotted and varnished. He went home with someone a week later." data-meta="26 Sep · from Instagram">
+      <li class="tl" data-cap="Painted, spotted, and varnished. He went home with someone a week later." data-meta="26 Sep · from Instagram">
         <p class="label tl-date">26 Sep</p>
         <div class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v102" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#DED7CA"/><stop offset="1" stop-color="#CBC2B2"/></radialGradient></defs>
@@ -1876,7 +1876,7 @@
     <path d="M132 306 C170 318 230 318 268 306" fill="none" stroke="#D9C3A5" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="150" cy="268" r="11" fill="#F4ECDD"/><circle cx="196" cy="242" r="13" fill="#F4ECDD"/><circle cx="246" cy="266" r="10" fill="#F4ECDD"/><circle cx="222" cy="292" r="6" fill="#F4ECDD"/><circle cx="170" cy="294" r="5" fill="#F4ECDD"/>
     <ellipse cx="186" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><ellipse cx="214" cy="342" rx="3.6" ry="4.5" fill="#221E26"/><circle cx="187.2" cy="340.4" r="1.3" fill="#fff"/><circle cx="215.2" cy="340.4" r="1.3" fill="#fff"/><ellipse cx="176" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><ellipse cx="224" cy="354" rx="7" ry="3.5" fill="#E79AA8" opacity=".7"/><path d="M193 356 Q200 362.3 207 356" fill="none" stroke="#221E26" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <p>Painted, spotted and varnished. He went home with someone a week later.</p>
+        <p>Painted, spotted, and varnished. He went home with someone a week later.</p>
         <p class="label ig">From Instagram · <a class="link ext" href="#">View post</a></p>
       </li>
     </ol>
@@ -2343,7 +2343,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
 
 // Browsing and social behaviour for the mockups: the studio notice, search, the photo
 // gallery, the full-screen viewer (inspection and story), share pictures, the sightings
-// map, notify forms, calendar files and the purchase bar. Each part does nothing on pages
+// map, notify forms, calendar files, and the purchase bar. Each part does nothing on pages
 // that don't have its markup.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -2741,7 +2741,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   // Care and shipping: folded on phones, open on wider screens
   if (matchMedia('(min-width: 48em)').matches) $$('details.acc').forEach((x) => { x.open = true; });
 
-  // Markets: a calendar file for Apple Calendar, Outlook and Google
+  // Markets: a calendar file for Apple Calendar, Outlook, and Google
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ics]');
     if (!b) return;
@@ -2790,7 +2790,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   }
 })();
 
-// Header behaviour for the mockups (the theme's header-autohide, menu-sheet and back-to-top
+// Header behaviour for the mockups (the theme's header-autohide, menu-sheet, and back-to-top
 // components): the bar steps aside while you scroll down and comes back when you scroll up,
 // the menu opens like night spreading from the Menu tab, and on long pages a Top tag rides
 // the right-hand cloud.

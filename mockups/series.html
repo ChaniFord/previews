@@ -174,7 +174,7 @@
     .site-head .nav{gap:var(--sp-4)}
     .tool-word{display:inline}
   }
-  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  /* the bar once you've scrolled past it: fixed, compact, and solid, out of sight until you scroll up */
   .head-hold{position:relative}
   .head-bar{position:relative}
   .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
@@ -620,7 +620,7 @@
   @keyframes cloud-b{from{transform:translate(0,-4px)}to{transform:translate(-12px,3px)}}
 
   /* the cloud with a face: a new face for every tap, "tee hee hee" at ten taps in a row, and at
-     the third giggle in a row a cackle, a flip, a dizzy spell and a hiccup (mock-social.js) */
+     the third giggle in a row a cackle, a flip, a dizzy spell, and a hiccup (mock-social.js) */
   .cloud-face{overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   .cloud-face .cl-body{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
   .cloud-face .cl-wobble{transform-box:fill-box;transform-origin:50% 70%}
@@ -1592,7 +1592,7 @@
     <circle cx="200" cy="206" r="38" fill="#4A3A33"/>
     <path d="M176 202 C176 184 224 184 224 202 C224 228 210 240 200 240 C190 240 176 228 176 202 Z" fill="#8E4B3F"/>
     <circle cx="189" cy="202" r="5" fill="#E9D27A"/><circle cx="211" cy="202" r="5" fill="#E9D27A"/><circle cx="189" cy="202" r="2" fill="#1F1714"/><circle cx="211" cy="202" r="2" fill="#1F1714"/>
-    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></svg></span><span><span class="label muted">2024–2026 · 2 works</span><span class="h2 sl-name">Christmas creatures</span><span class="sl-desc">Krampus, his switches and anyone else who visits in December.</span><span class="label sl-go">See the series →</span></span></a></li>
+    <path d="M196 228 C194 248 204 258 200 270 C210 260 210 244 205 228 Z" fill="#C2566A"/></svg></span><span><span class="label muted">2024–2026 · 2 works</span><span class="h2 sl-name">Christmas creatures</span><span class="sl-desc">Krampus, his switches, and anyone else who visits in December.</span><span class="label sl-go">See the series →</span></span></a></li>
       <li><a href="#"><span class="mat"><svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs><radialGradient id="v351" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E6E3E8"/><stop offset="1" stop-color="#D3CED8"/></radialGradient></defs>
   <rect width="400" height="500" fill="url(#v351)"/><ellipse cx="200" cy="402" rx="62" ry="11" fill="#000" opacity=".16"/>
@@ -1990,7 +1990,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
 
 // Browsing and social behaviour for the mockups: the studio notice, search, the photo
 // gallery, the full-screen viewer (inspection and story), share pictures, the sightings
-// map, notify forms, calendar files and the purchase bar. Each part does nothing on pages
+// map, notify forms, calendar files, and the purchase bar. Each part does nothing on pages
 // that don't have its markup.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -2388,7 +2388,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   // Care and shipping: folded on phones, open on wider screens
   if (matchMedia('(min-width: 48em)').matches) $$('details.acc').forEach((x) => { x.open = true; });
 
-  // Markets: a calendar file for Apple Calendar, Outlook and Google
+  // Markets: a calendar file for Apple Calendar, Outlook, and Google
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ics]');
     if (!b) return;
@@ -2437,7 +2437,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   }
 })();
 
-// Header behaviour for the mockups (the theme's header-autohide, menu-sheet and back-to-top
+// Header behaviour for the mockups (the theme's header-autohide, menu-sheet, and back-to-top
 // components): the bar steps aside while you scroll down and comes back when you scroll up,
 // the menu opens like night spreading from the Menu tab, and on long pages a Top tag rides
 // the right-hand cloud.

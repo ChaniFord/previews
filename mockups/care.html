@@ -174,7 +174,7 @@
     .site-head .nav{gap:var(--sp-4)}
     .tool-word{display:inline}
   }
-  /* the bar once you've scrolled past it: fixed, compact and solid, out of sight until you scroll up */
+  /* the bar once you've scrolled past it: fixed, compact, and solid, out of sight until you scroll up */
   .head-hold{position:relative}
   .head-bar{position:relative}
   .head-bar.is-floating{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 1px 0 rgba(22,19,26,.12);transform:translateY(-105%)}
@@ -620,7 +620,7 @@
   @keyframes cloud-b{from{transform:translate(0,-4px)}to{transform:translate(-12px,3px)}}
 
   /* the cloud with a face: a new face for every tap, "tee hee hee" at ten taps in a row, and at
-     the third giggle in a row a cackle, a flip, a dizzy spell and a hiccup (mock-social.js) */
+     the third giggle in a row a cackle, a flip, a dizzy spell, and a hiccup (mock-social.js) */
   .cloud-face{overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   .cloud-face .cl-body{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
   .cloud-face .cl-wobble{transform-box:fill-box;transform-origin:50% 70%}
@@ -1568,11 +1568,11 @@
     <div class="in-short"><p class="label">In short</p><p>Dust clay pieces with a soft, dry brush, and keep them out of hot sun and hot cars. They’re for display, not for play. Hang paintings away from damp and direct sun. Plushies: spot clean only. <span class="muted">[Placeholder: SH-21]</span></p></div>
     <nav class="pol-toc" aria-label="Contents"><p class="label muted">Contents</p><ol><li><a href="#clay"><span class="label muted">§1</span>Polymer clay figures</a></li><li><a href="#glow"><span class="label muted">§2</span>Glow-in-the-dark pieces</a></li><li><a href="#paintings"><span class="label muted">§3</span>Paintings</a></li><li><a href="#plush"><span class="label muted">§4</span>Plushies</a></li><li><a href="#normal"><span class="label muted">§5</span>What’s normal</a></li><li><a href="#repairs"><span class="label muted">§6</span>Repairs</a></li></ol></nav>
     
-    <section class="pol-sec" id="clay"><h2 class="h3"><span class="label muted">§1</span>Polymer clay figures</h2><p>Dust with a soft, dry brush, like a makeup brush. Don’t wash or soak them. Keep them away from heaters, sunny windowsills and hot cars, because polymer clay can soften with heat. They aren’t toys, so keep them away from small children and pets.</p></section>
+    <section class="pol-sec" id="clay"><h2 class="h3"><span class="label muted">§1</span>Polymer clay figures</h2><p>Dust with a soft, dry brush, like a makeup brush. Don’t wash or soak them. Keep them away from heaters, sunny windowsills, and hot cars, because polymer clay can soften with heat. They aren’t toys, so keep them away from small children and pets.</p></section>
     <section class="pol-sec" id="glow"><h2 class="h3"><span class="label muted">§2</span>Glow-in-the-dark pieces</h2><p>They charge in daylight or under a lamp, and glow for a while after the lights go out. The glow fades with time and comes back with light. That’s normal.</p></section>
-    <section class="pol-sec" id="paintings"><h2 class="h3"><span class="label muted">§3</span>Paintings</h2><p>Hang away from direct sun, radiators and damp rooms. Dust with a soft, dry brush; no cleaning sprays. Handle canvases by the edges.</p></section>
+    <section class="pol-sec" id="paintings"><h2 class="h3"><span class="label muted">§3</span>Paintings</h2><p>Hang away from direct sun, radiators, and damp rooms. Dust with a soft, dry brush; no cleaning sprays. Handle canvases by the edges.</p></section>
     <section class="pol-sec" id="plush"><h2 class="h3"><span class="label muted">§4</span>Plushies</h2><p>Spot clean with a damp cloth and a little gentle soap, then let them air dry. No washing machines; they’re sewn by hand.</p></section>
-    <section class="pol-sec" id="normal"><h2 class="h3"><span class="label muted">§5</span>What’s normal</h2><p>Small brush marks, a fingerprint pressed into the clay, a slightly different shade from the photos. Those are signs of the hand. A crack, a loose part or paint lifting isn’t normal; write to me.</p></section>
+    <section class="pol-sec" id="normal"><h2 class="h3"><span class="label muted">§5</span>What’s normal</h2><p>Small brush marks, a fingerprint pressed into the clay, a slightly different shade from the photos. Those are signs of the hand. A crack, a loose part, or paint lifting isn’t normal; write to me.</p></section>
     <section class="pol-sec" id="repairs"><h2 class="h3"><span class="label muted">§6</span>Repairs</h2><p>If one of my pieces gets knocked off a shelf, write to me. I can often mend my own work. [Placeholder: SH-22]</p></section>
     <p class="pol-contact">Questions? <a class="link" href="mailto:studio@chaniford.com">studio@chaniford.com</a> or <a class="link ext" href="#">message me on Facebook</a>. Other policies: <a class="link" href="shipping.html">Shipping &amp; returns</a> · <a class="link" href="care.html">Care</a> · <a class="link" href="#">Privacy</a> · <a class="link" href="#">Terms</a></p>
   </div>
@@ -1960,7 +1960,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
 
 // Browsing and social behaviour for the mockups: the studio notice, search, the photo
 // gallery, the full-screen viewer (inspection and story), share pictures, the sightings
-// map, notify forms, calendar files and the purchase bar. Each part does nothing on pages
+// map, notify forms, calendar files, and the purchase bar. Each part does nothing on pages
 // that don't have its markup.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -2358,7 +2358,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   // Care and shipping: folded on phones, open on wider screens
   if (matchMedia('(min-width: 48em)').matches) $$('details.acc').forEach((x) => { x.open = true; });
 
-  // Markets: a calendar file for Apple Calendar, Outlook and Google
+  // Markets: a calendar file for Apple Calendar, Outlook, and Google
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ics]');
     if (!b) return;
@@ -2407,7 +2407,7 @@ const WORKS = {"041":{"title":"Krampus Figure","price":95,"stock":1,"medium":"Cl
   }
 })();
 
-// Header behaviour for the mockups (the theme's header-autohide, menu-sheet and back-to-top
+// Header behaviour for the mockups (the theme's header-autohide, menu-sheet, and back-to-top
 // components): the bar steps aside while you scroll down and comes back when you scroll up,
 // the menu opens like night spreading from the Menu tab, and on long pages a Top tag rides
 // the right-hand cloud.
